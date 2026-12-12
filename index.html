@@ -419,16 +419,6 @@
     .catalog-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; color: #847a7d; font-size: 10px; }
     .credits-note { margin: 20px auto 0; color: #756c6f; font-size: 9px; text-align: center; }
     .credits-note a { color: #aa9da0; text-decoration: none; }
-    .account-status { display: flex; align-items: center; gap: 9px; margin: 0 0 18px; padding: 11px 12px; border: 1px solid rgba(255,255,255,.09); border-radius: 13px; background: rgba(255,255,255,.035); color: #b9afb1; font-size: 10px; }
-    .status-light { width: 7px; height: 7px; border-radius: 50%; background: #d99262; box-shadow: 0 0 0 4px rgba(217,146,98,.1); }
-    .account-status.is-connected .status-light { background: #79c7a6; box-shadow: 0 0 0 4px rgba(121,199,166,.1); }
-    .account-status.is-error .status-light { background: #f06473; box-shadow: 0 0 0 4px rgba(240,100,115,.13); }
-    .account-config-actions { margin-bottom: 17px; }
-    .account-config-actions a, .account-footnote a { color: #fa8590; text-decoration: none; }
-    .account-divider { display: flex; align-items: center; gap: 11px; margin: 17px 0; color: #82787b; font-size: 9px; }
-    .account-divider::before, .account-divider::after { height: 1px; flex: 1; background: rgba(255,255,255,.08); content: ""; }
-    .account-footnote { margin: 16px 0 0; color: #948a8d; font-size: 9px; line-height: 1.6; }
-    #accountDialog { width: min(520px,calc(100% - 28px)); }
     @media (max-width: 1100px) { .discover-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
     @media (max-width: 760px) {
       .topbar { flex-wrap: wrap; gap: 7px; padding: 9px 10px 8px 12px; }
@@ -468,7 +458,6 @@
     .card-action:hover, .pick-add:hover, .icon-button:hover { border-color: rgba(132,44,58,.32); background: rgba(83,24,36,.26); color: #d29aa0; }
     .era-bar { background: linear-gradient(90deg,#a35b64,#782332 58%,#531823); }
     .genre-option input:checked + span { border-color: rgba(137,46,61,.38); background: rgba(91,26,39,.25); color: #d3999f; }
-    .account-config-actions a, .account-footnote a { color: #bd7a82; }
     .status-light { background: #a16a4f; box-shadow: 0 0 0 4px rgba(161,106,79,.1); }
     .account-status.is-error .status-light { background: #a53e49; box-shadow: 0 0 0 4px rgba(165,62,73,.12); }
     .feature-hero { position: relative; display: grid; grid-template-columns: minmax(0,1.08fr) minmax(310px,.92fr); align-items: stretch; gap: clamp(18px,3vw,42px); min-height: 452px; margin-top: 22px; padding: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,.075); border-left: 3px solid #541722; border-radius: 4px 22px 4px 22px; background: linear-gradient(115deg,#1d191a 0%,#1b1718 53%,#221719 100%); box-shadow: 0 30px 80px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.025); }
@@ -522,6 +511,60 @@
       .hero-feature { min-height: 280px; }
       .hero-feature-caption { padding: 14px; }
     }
+
+    /* Slow oxblood currents sit beneath the glass throughout the journal. */
+    :root { color-scheme: dark; --ink:#f0e9e8; --ink-soft:#c6bbbe; --muted:#a29699; --line:rgba(255,235,237,.11); --glass:rgba(24,20,22,.48); --glass-strong:rgba(29,24,26,.68); --accent:#a33b4b; --accent-dark:#712330; --shadow:0 22px 58px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.075); }
+    body { position:relative; isolation:isolate; overflow-x:hidden; color:var(--ink); background:#090809 !important; }
+    body::before, body::after { content:""; position:fixed; z-index:0; inset:-28%; pointer-events:none; will-change:transform,background-position; }
+    body::before { background:radial-gradient(ellipse at 22% 40%,rgba(108,9,30,.52),transparent 39%),radial-gradient(ellipse at 76% 59%,rgba(61,8,18,.56),transparent 41%),linear-gradient(119deg,transparent 17%,rgba(83,8,22,.22) 35%,transparent 48%,rgba(124,12,34,.24) 70%,transparent 86%); background-size:145% 145%; filter:blur(34px); animation:oxblood-drift 68s ease-in-out infinite alternate; }
+    body::after { inset:-36%; opacity:.32; background:radial-gradient(ellipse at 76% 30%,rgba(127,15,38,.35),transparent 35%),radial-gradient(ellipse at 29% 76%,rgba(84,11,27,.34),transparent 38%),repeating-radial-gradient(ellipse at 50% 50%,transparent 0 15%,rgba(112,13,32,.12) 15.3% 16.2%,transparent 16.7% 26%); filter:blur(42px); animation:oxblood-drift-two 84s ease-in-out infinite alternate; }
+    @keyframes oxblood-drift { 0% { transform:translate3d(-3%,1%,0) rotate(-4deg) scale(1.04); background-position:0% 50%; } 50% { transform:translate3d(2%,-2%,0) rotate(3deg) scale(1.1); background-position:75% 35%; } 100% { transform:translate3d(5%,2%,0) rotate(7deg) scale(1.06); background-position:100% 65%; } }
+    @keyframes oxblood-drift-two { 0% { transform:translate3d(4%,-2%,0) rotate(8deg) scale(1.08); } 50% { transform:translate3d(-3%,3%,0) rotate(-4deg) scale(1.13); } 100% { transform:translate3d(-5%,-2%,0) rotate(-9deg) scale(1.06); } }
+    .app-shell { position:relative; z-index:1; }
+    .glass, .movie-card, .pick-card, .stat-card, .insight-card, .discover-section, .library-panel, .shared-banner, .share-stat, .topbar {
+      border-color:rgba(255,239,240,.105) !important; background:rgba(25,21,23,.43) !important;
+      box-shadow:0 16px 42px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,245,246,.065) !important;
+      -webkit-backdrop-filter:blur(27px) saturate(135%); backdrop-filter:blur(27px) saturate(135%);
+    }
+    .feature-hero { background:rgba(25,21,23,.38) !important; }
+    .hero-feature { background-color:rgba(54,15,23,.33); }
+    .topbar { background:rgba(18,16,17,.52) !important; }
+    .brand-mark, .stat-icon, .insight-icon, .empty-art { border-color:rgba(255,255,255,.12); background:linear-gradient(145deg,rgba(73,33,40,.53),rgba(25,21,23,.43)); color:#c08289; box-shadow:inset 0 1px 0 rgba(255,255,255,.075); }
+    .nav-link { color:#b3a9ab; transition:transform .25s cubic-bezier(.2,.7,.2,1),background .25s,color .25s,box-shadow .25s; }
+    .nav-link:hover { transform:translateY(-2px); background:rgba(101,34,45,.25); color:#f5e9eb; box-shadow:0 8px 20px rgba(0,0,0,.19),inset 0 1px 0 rgba(255,255,255,.07); }
+    .nav-link.active { color:#e2afb4; }
+    .button, .icon-button, .card-action, .pick-add, .filter-chip, .browse-modes, .browse-mode, .genre-tab, .check-pill, .genre-option span, .search-input, .sort-select, .share-link, .field input, .field select, .field textarea {
+      border-color:rgba(255,239,240,.12) !important; background-color:rgba(244,225,228,.055) !important; color:#e9dfe0;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.045);
+    }
+    .button:hover, .icon-button:hover, .card-action:hover, .pick-add:hover, .filter-chip:hover, .browse-mode:hover, .genre-tab:hover { background-color:rgba(111,31,45,.23) !important; color:#f7e9eb; }
+    .button-primary { border-color:rgba(183,83,99,.24) !important; background:linear-gradient(135deg,#78212f,#54131f 72%,#3d1018) !important; color:#fff7f7; }
+    .button-primary:hover { background:linear-gradient(135deg,#8b2a39,#661b28 72%,#49131d) !important; }
+    .filter-chip.active, .browse-mode.active, .genre-tab.active { border-color:rgba(160,61,77,.34) !important; background:rgba(108,27,43,.32) !important; color:#e3a7ad; }
+    .filter-chip, .browse-mode, .genre-tab, .card-action, .pick-add, .button { transition:transform .24s cubic-bezier(.2,.7,.2,1),background .24s,border-color .24s,box-shadow .24s,color .24s; }
+    .filter-chip:hover, .browse-mode:hover, .genre-tab:hover, .card-action:hover, .pick-add:hover { transform:translateY(-2px); }
+    .movie-content, .pick-info { background:rgba(20,17,18,.32); }
+    .movie-title, .insight-title-row h3, .section-heading h2, .stat-value, .chart-center strong { color:#f0e9e8; }
+    .movie-year, .genre-line, .note-preview, .section-note, .insight-title-row p, .stat-label, .legend-item, .era-label, .era-count, .pick-year, .footer { color:#a79c9f; }
+    .legend-count { color:#e4d9db; }
+    .search-input::placeholder, .field input::placeholder, .field textarea::placeholder { color:#81777a; }
+    .era-track, .donut-track { background-color:rgba(255,255,255,.075); stroke:rgba(255,255,255,.075); }
+    .field label, .field-label { color:#c8bdbf; }
+    .field input, .field select, .field textarea { background:rgba(10,9,10,.3) !important; }
+    .field select option, .sort-select option { background:#211b1d; color:#f0e9e8; }
+    .card-action.is-done { color:#a8c7b3; }
+    .pick-add:disabled { color:#a8c7b3; }
+    .poster-art-fallback { background-image:radial-gradient(ellipse at 25% 28%,rgba(207,94,108,.43),transparent 34%),linear-gradient(145deg,#4a1a25,#191517 64%,#0d0b0c) !important; }
+    .poster-art-fallback::after { border-color:rgba(225,151,159,.22); box-shadow:0 0 0 16px rgba(158,49,65,.12),0 0 0 33px rgba(120,32,47,.1); }
+    dialog { border-color:rgba(255,239,240,.14) !important; background:rgba(25,21,23,.78) !important; }
+    .dialog-heading p, .helper { color:#a79c9f; }
+    .privacy-callout { background:rgba(102,29,42,.25); color:#dfc2c5; }
+    .nav-link:focus-visible, .button:focus-visible, .filter-chip:focus-visible, .browse-mode:focus-visible, .genre-tab:focus-visible { outline-color:rgba(185,80,96,.66); }
+    .movie-card:hover, .pick-card:hover { box-shadow:0 22px 44px rgba(0,0,0,.34),0 0 24px rgba(97,19,35,.15) !important; }
+    .topbar .nav-link, .top-actions .button { -webkit-backdrop-filter:blur(15px); backdrop-filter:blur(15px); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    }
   </style>
 </head>
 <body>
@@ -537,7 +580,6 @@
         <a class="nav-link" href="#insights"><span>03</span>Film taste</a>
       </nav>
       <div class="top-actions">
-        <button class="button" id="accountButton" type="button" title="Account and cloud sync"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M4 16.5c.8-2.3 2.8-3.5 6-3.5s5.2 1.2 6 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span class="button-text" id="accountButtonLabel">Account</span></button>
         <button class="button" id="exportButton" type="button" title="Download a backup of your collection"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.5v8m0 0 3-3m-3 3-3-3M4 13v2.5h12V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="button-text">Backup</span></button>
         <button class="button" id="shareButton" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M13.5 6.5 7 10l6.5 3.5M15 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM6 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm9 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="button-text">Share</span></button>
         <button class="button button-primary" id="addMovieButton" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="button-text">Add a film</span></button>
@@ -555,7 +597,7 @@
             <a class="button button-primary" href="#discover">Browse the film index <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <a class="button hero-secondary" href="#collection">My shelf</a>
           </div>
-          <div class="hero-endnote"><span>30 titles to begin with</span><span>WATCH&nbsp; · &nbsp;KEEP&nbsp; · &nbsp;REMEMBER</span></div>
+          <div class="hero-endnote"><span>60 titles to begin with</span><span>WATCH&nbsp; · &nbsp;KEEP&nbsp; · &nbsp;REMEMBER</span></div>
         </div>
         <article class="hero-feature" aria-label="Featured film: Spirited Away">
           <img class="hero-feature-poster" id="featurePoster" src="https://image.tmdb.org/t/p/w500/39wmItIWsg5sclIeL6BydRtzJFl.jpg" alt="Spirited Away movie poster" fetchpriority="high">
@@ -621,7 +663,7 @@
         </div>
         <div class="genre-rail" id="browseGenres" role="group" aria-label="Filter suggestions by genre"></div>
         <div class="discover-grid" id="discoverGrid" aria-live="polite"></div>
-        <div class="catalog-footer"><span id="catalogCount">30 films on this shelf</span><span>Curated for the love of cinema</span></div>
+        <div class="catalog-footer"><span id="catalogCount">60 films on this shelf</span><span>Curated for the love of cinema</span></div>
       </section>
     </main>
 
@@ -659,41 +701,17 @@
     </div>
   </dialog>
 
-  <dialog id="accountDialog" aria-labelledby="accountDialogTitle">
-    <div class="dialog-inner">
-      <div class="dialog-heading"><div><h2 id="accountDialogTitle">Your account</h2><p>Sign in to keep this journal in sync across your devices.</p></div><button class="icon-button" type="button" data-close="accountDialog" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
-      <div class="account-status" id="accountStatus"><span class="status-light"></span><span>Local only · this browser</span></div>
-      <form id="accountConfigForm">
-        <div class="form-grid">
-          <div class="field field-full"><label for="supabaseUrl">Supabase project URL</label><input id="supabaseUrl" type="url" placeholder="https://your-project.supabase.co" autocomplete="url"></div>
-          <div class="field field-full"><label for="supabaseKey">Publishable key (or legacy anon key)</label><input id="supabaseKey" type="password" placeholder="sb_publishable_…" autocomplete="off"><span class="helper">This public key is safe in a browser when row security is enabled. Never paste a service_role or secret key here.</span></div>
-        </div>
-        <div class="dialog-actions account-config-actions"><span class="helper"><a href="https://supabase.com/dashboard" target="_blank" rel="noreferrer">Open Supabase dashboard ↗</a></span><div class="dialog-actions-right"><button class="button button-primary" id="saveSupabaseConfig" type="submit">Save project setup</button></div></div>
-      </form>
-      <div class="account-divider"><span>Then sign in to sync</span></div>
-      <form id="accountAuthForm">
-        <div class="form-grid">
-          <div class="field field-full"><label for="accountEmail">Email address</label><input id="accountEmail" type="email" autocomplete="email" placeholder="you@example.com" required></div>
-          <div class="field field-full"><label for="accountPassword">Password</label><input id="accountPassword" type="password" minlength="6" autocomplete="current-password" placeholder="At least 6 characters" required></div>
-        </div>
-        <div class="dialog-actions"><button class="button hidden" id="signOutButton" type="button">Sign out</button><div class="dialog-actions-right"><button class="button" id="signInButton" type="button">Sign in</button><button class="button button-primary" id="signUpButton" type="submit">Create account</button></div></div>
-      </form>
-      <p class="account-footnote">Your watchlist stays available in this browser if you’re offline. Account sync needs the one-time database setup from <a href="supabase/SETUP.md" target="_blank">the setup guide</a>.</p>
-    </div>
-  </dialog>
 
   <div class="credits-note"><span>Movie poster images via <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">TMDB</a> · This app is not endorsed or certified by TMDB.</span></div>
 
   <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     (() => {
       "use strict";
       const STORAGE_KEY = "frame-film-journal-v1";
-      const SUPABASE_CONFIG_KEY = "frame-film-journal-supabase-config-v1";
       const GENRES = ["Action", "Adventure", "Animation", "Comedy", "Crime", "Documentary", "Drama", "Family", "Fantasy", "Horror", "Mystery", "Romance", "Sci-fi", "Thriller", "War", "Western"];
-      const GENRE_COLORS = ["#7180f2", "#a08af2", "#db88ad", "#f0aa83", "#e2ca77", "#80c6b0", "#64adc6", "#91a0aa", "#b79683", "#d87c7c", "#7e97d8", "#bf91c9", "#8897ef", "#e0926f", "#7fbb9a", "#c2a56c"];
+      const GENRE_COLORS = ["#b85a66", "#8d4251", "#b27454", "#98764e", "#c58c78", "#7b646b", "#be6f80", "#9d6870", "#9e8565", "#835561", "#ba8e6f", "#a64b58", "#d09b91", "#6f6464", "#a3746c", "#c4a976"];
       const POSTER_BACKGROUNDS = [
         "linear-gradient(145deg,#465a86,#96a2c2 55%,#dfc2aa)", "linear-gradient(145deg,#456f69,#a5c2a7 56%,#ecd2a5)", "linear-gradient(145deg,#755479,#c38daa 55%,#edc0ae)",
         "linear-gradient(145deg,#2c4d64,#7199a7 53%,#e6c89c)", "linear-gradient(145deg,#7a493f,#c8876d 55%,#f0d2a1)", "linear-gradient(145deg,#494777,#8382b5 54%,#dec8d8)",
@@ -701,36 +719,66 @@
         "linear-gradient(145deg,#334c58,#83a5a3 55%,#e0d2b7)", "linear-gradient(145deg,#685a3b,#b99b68 55%,#e8d5ab)", "linear-gradient(145deg,#4b4367,#9386b5 55%,#d5c6dc)"
       ];
       const PICKS = [
-        { title: "In the Mood for Love", year: 2000, genres: ["Romance", "Drama"] },
+        { title: "In the Mood for Love", year: 2000, genres: ["Romance", "Drama"], poster: "https://image.tmdb.org/t/p/w500/iYypPT4bhqXfq1b6EnmxvRt6b2Y.jpg" },
         { title: "Spirited Away", year: 2001, genres: ["Animation", "Fantasy"], poster: "https://image.tmdb.org/t/p/w500/39wmItIWsg5sclIeL6BydRtzJFl.jpg" },
         { title: "The Godfather", year: 1972, genres: ["Crime", "Drama"], poster: "https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg" },
         { title: "Arrival", year: 2016, genres: ["Sci-fi", "Drama"], poster: "https://image.tmdb.org/t/p/w500/x2FJsf1ElAgr63Y3PNPtJrcmpoe.jpg" },
-        { title: "Casablanca", year: 1942, genres: ["Romance", "Drama"] },
+        { title: "Casablanca", year: 1942, genres: ["Romance", "Drama"], poster: "https://image.tmdb.org/t/p/w500/5K7cOHoay2mZusSLezBOY0Qxh8a.jpg" },
         { title: "Parasite", year: 2019, genres: ["Thriller", "Drama"], poster: "https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg" },
-        { title: "Before Sunrise", year: 1995, genres: ["Romance", "Drama"] },
-        { title: "The Grand Budapest Hotel", year: 2014, genres: ["Comedy", "Adventure"] },
-        { title: "Alien", year: 1979, genres: ["Sci-fi", "Horror"] },
-        { title: "Moonlight", year: 2016, genres: ["Drama", "Romance"] },
-        { title: "Rear Window", year: 1954, genres: ["Mystery", "Thriller"] },
-        { title: "Coco", year: 2017, genres: ["Animation", "Family"] },
+        { title: "Before Sunrise", year: 1995, genres: ["Romance", "Drama"], poster: "https://image.tmdb.org/t/p/w500/kf1Jb1c2JAOqjuzA3H4oDM263uB.jpg" },
+        { title: "The Grand Budapest Hotel", year: 2014, genres: ["Comedy", "Adventure"], poster: "https://image.tmdb.org/t/p/w500/eWdyYQreja6JGCzqHWXpWHDrrPo.jpg" },
+        { title: "Alien", year: 1979, genres: ["Sci-fi", "Horror"], poster: "https://image.tmdb.org/t/p/w500/vfrQk5IPloGg1v9Rzbh2Eg3VGyM.jpg" },
+        { title: "Moonlight", year: 2016, genres: ["Drama", "Romance"], poster: "https://image.tmdb.org/t/p/w500/A9KPbYTQvWsp51Lgz85ukVkFrKf.jpg" },
+        { title: "Rear Window", year: 1954, genres: ["Mystery", "Thriller"], poster: "https://image.tmdb.org/t/p/w500/ILVF0eJxHMddjxeQhswFtpMtqx.jpg" },
+        { title: "Coco", year: 2017, genres: ["Animation", "Family"], poster: "https://image.tmdb.org/t/p/w500/gGEsBPAijhVUFoiNpgZXqRVWJt2.jpg" },
         { title: "The Matrix", year: 1999, genres: ["Sci-fi", "Action"], poster: "https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg" },
-        { title: "Perfect Days", year: 2023, genres: ["Drama"] },
+        { title: "Perfect Days", year: 2023, genres: ["Drama"], poster: "https://image.tmdb.org/t/p/w500/hQyTooR8UthIcRRmBsY9ROxQWJV.jpg" },
         { title: "Get Out", year: 2017, genres: ["Horror", "Thriller"], poster: "https://image.tmdb.org/t/p/w500/tFXcEccSQMf3lfhfXKSU9iRBpa3.jpg" },
         { title: "Pulp Fiction", year: 1994, genres: ["Crime", "Drama"], poster: "https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg" },
         { title: "La La Land", year: 2016, genres: ["Romance", "Drama"], poster: "https://image.tmdb.org/t/p/w500/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg" },
-        { title: "The Princess Bride", year: 1987, genres: ["Adventure", "Romance"] },
-        { title: "Tokyo Story", year: 1953, genres: ["Drama"] },
-        { title: "Everything Everywhere All at Once", year: 2022, genres: ["Sci-fi", "Adventure"] },
+        { title: "The Princess Bride", year: 1987, genres: ["Adventure", "Romance"], poster: "https://image.tmdb.org/t/p/w500/7DVvPfYpSNO6xim2Z7vtOu5aqp7.jpg" },
+        { title: "Tokyo Story", year: 1953, genres: ["Drama"], poster: "https://image.tmdb.org/t/p/w500/g2YbTYKpY7N2o3hwiP9V4yf88EF.jpg" },
+        { title: "Everything Everywhere All at Once", year: 2022, genres: ["Sci-fi", "Adventure"], poster: "https://image.tmdb.org/t/p/w500/w3LxiVYdWWRvEVdn5RYq6jIqkb1.jpg" },
         { title: "Whiplash", year: 2014, genres: ["Drama"], poster: "https://image.tmdb.org/t/p/w500/7fn624j5lj3xTme2SgiLCeuedmO.jpg" },
-        { title: "Mad Max: Fury Road", year: 2015, genres: ["Action", "Adventure"] },
-        { title: "The Thing", year: 1982, genres: ["Horror", "Sci-fi"] },
-        { title: "Chungking Express", year: 1994, genres: ["Romance", "Drama"] },
-        { title: "The Truman Show", year: 1998, genres: ["Drama", "Comedy"] },
-        { title: "Portrait of a Lady on Fire", year: 2019, genres: ["Romance", "Drama"] },
-        { title: "The Seventh Seal", year: 1957, genres: ["Drama", "Fantasy"] },
+        { title: "Mad Max: Fury Road", year: 2015, genres: ["Action", "Adventure"], poster: "https://image.tmdb.org/t/p/w500/8tZYtuWezp8JbcsvHYO0O46tFbo.jpg" },
+        { title: "The Thing", year: 1982, genres: ["Horror", "Sci-fi"], poster: "https://image.tmdb.org/t/p/w500/tzGY49kseSE9QAKk47uuDGwnSCu.jpg" },
+        { title: "Chungking Express", year: 1994, genres: ["Romance", "Drama"], poster: "https://image.tmdb.org/t/p/w500/yQUjZTzwgskqOJdr3jhwQ4yTkvb.jpg" },
+        { title: "The Truman Show", year: 1998, genres: ["Drama", "Comedy"], poster: "https://image.tmdb.org/t/p/w500/vuza0WqY239yBXOadKlGwJsZJFE.jpg" },
+        { title: "Portrait of a Lady on Fire", year: 2019, genres: ["Romance", "Drama"], poster: "https://image.tmdb.org/t/p/w500/2LquGwEhbg3soxSCs9VNyh5VJd9.jpg" },
+        { title: "The Seventh Seal", year: 1957, genres: ["Drama", "Fantasy"], poster: "https://image.tmdb.org/t/p/w500/wcZ28PzSsfETQ9jIwy0fZZcVjL5.jpg" },
         { title: "Jaws", year: 1975, genres: ["Thriller", "Adventure"], poster: "https://image.tmdb.org/t/p/w500/lxM6kqilAdpdhqUl2biYp5frUxE.jpg" },
-        { title: "The Social Network", year: 2010, genres: ["Drama"] },
-        { title: "The Handmaiden", year: 2016, genres: ["Thriller", "Romance"] }
+        { title: "The Social Network", year: 2010, genres: ["Drama"], poster: "https://image.tmdb.org/t/p/w500/n0ybibhJtQ5icDqTp8eRytcIHJx.jpg" },
+        { title: "The Handmaiden", year: 2016, genres: ["Thriller", "Romance"], poster: "https://image.tmdb.org/t/p/w500/8MnMGO3oALkaiavehLmsKwvBU8S.jpg" },
+        { title: "The Dark Knight", year: 2008, genres: ["Action", "Crime"], poster: "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg" },
+        { title: "Inception", year: 2010, genres: ["Sci-fi", "Action"], poster: "https://image.tmdb.org/t/p/w500/qmDpIHrmpJINaRKAfWQfftjCdyi.jpg" },
+        { title: "Interstellar", year: 2014, genres: ["Sci-fi", "Adventure"], poster: "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" },
+        { title: "The Shawshank Redemption", year: 1994, genres: ["Drama", "Crime"], poster: "https://image.tmdb.org/t/p/w500/9O7gLzmreU0nGkIB6K3BsJbzvNv.jpg" },
+        { title: "Forrest Gump", year: 1994, genres: ["Drama", "Romance"], poster: "https://image.tmdb.org/t/p/w500/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg" },
+        { title: "Fight Club", year: 1999, genres: ["Drama", "Thriller"], poster: "https://image.tmdb.org/t/p/w500/bptfVGEQuv6vDTIMVCHjJ9Dz8PX.jpg" },
+        { title: "Eternal Sunshine of the Spotless Mind", year: 2004, genres: ["Romance", "Sci-fi"], poster: "https://image.tmdb.org/t/p/w500/5MwkWH9tYHv3mV9OdYTMR5qreIz.jpg" },
+        { title: "The Shining", year: 1980, genres: ["Horror", "Drama"], poster: "https://image.tmdb.org/t/p/w500/9fgh3Ns1iRzlQNYuJyK0ARQZU7w.jpg" },
+        { title: "Blade Runner 2049", year: 2017, genres: ["Sci-fi", "Drama"], poster: "https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg" },
+        { title: "Joker", year: 2019, genres: ["Crime", "Drama"], poster: "https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg" },
+        { title: "Amélie", year: 2001, genres: ["Romance", "Comedy"], poster: "https://image.tmdb.org/t/p/w500/oTKduWL2tpIKEmkAqF4mFEAWAsv.jpg" },
+        { title: "The Silence of the Lambs", year: 1991, genres: ["Thriller", "Crime"], poster: "https://image.tmdb.org/t/p/w500/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg" },
+        { title: "WALL·E", year: 2008, genres: ["Animation", "Sci-fi"], poster: "https://image.tmdb.org/t/p/w500/hbhFnRzzg6ZDmm8YAmxBnQpQIPh.jpg" },
+        { title: "Up", year: 2009, genres: ["Animation", "Adventure"], poster: "https://image.tmdb.org/t/p/w500/mFvoEwSfLqbcWwFsDjQebn9bzFe.jpg" },
+        { title: "Ratatouille", year: 2007, genres: ["Animation", "Comedy"], poster: "https://image.tmdb.org/t/p/w500/t3vaWRPSf6WjDSamIkKDs1iQWna.jpg" },
+        { title: "Toy Story 3", year: 2010, genres: ["Animation", "Family"], poster: "https://image.tmdb.org/t/p/w500/j0iPLV1DZb03SwubhRSI5ztP3lZ.jpg" },
+        { title: "Star Wars", year: 1977, genres: ["Sci-fi", "Adventure"], poster: "https://image.tmdb.org/t/p/w500/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg" },
+        { title: "The Lord of the Rings: The Return of the King", year: 2003, genres: ["Fantasy", "Adventure"], poster: "https://image.tmdb.org/t/p/w500/j6NCjU6Zh7SkfieN5zDaoTmBn4m.jpg" },
+        { title: "No Country for Old Men", year: 2007, genres: ["Crime", "Thriller"], poster: "https://image.tmdb.org/t/p/w500/6d5XOczc226jECq0LIX0siKtgHR.jpg" },
+        { title: "The Departed", year: 2006, genres: ["Crime", "Thriller"], poster: "https://image.tmdb.org/t/p/w500/nT97ifVT2J1yMQmeq20Qblg61T.jpg" },
+        { title: "Her", year: 2013, genres: ["Romance", "Sci-fi"], poster: "https://image.tmdb.org/t/p/w500/lEIaL12hSkqqe83kgADkbUqEnvk.jpg" },
+        { title: "Drive", year: 2011, genres: ["Crime", "Drama"], poster: "https://image.tmdb.org/t/p/w500/602vevIURmpDfzbnv5Ubi6wIkQm.jpg" },
+        { title: "The Prestige", year: 2006, genres: ["Drama", "Mystery"], poster: "https://image.tmdb.org/t/p/w500/tRNlZbgNCNOpLpbPEz5L8G8A0JN.jpg" },
+        { title: "Your Name.", year: 2016, genres: ["Animation", "Romance"], poster: "https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6babgKnONONX.jpg" },
+        { title: "Oldboy", year: 2003, genres: ["Thriller", "Mystery"], poster: "https://image.tmdb.org/t/p/w500/pWDtjs568ZfOTMbURQBYuT4Qxka.jpg" },
+        { title: "Memories of Murder", year: 2003, genres: ["Crime", "Drama"], poster: "https://image.tmdb.org/t/p/w500/e6UerqvmagoFJ5ozzDWvtFfGDTE.jpg" },
+        { title: "In Bruges", year: 2008, genres: ["Comedy", "Crime"], poster: "https://image.tmdb.org/t/p/w500/jMiBBqk72VRo1Y9OU9h2gkwIEbU.jpg" },
+        { title: "Black Swan", year: 2010, genres: ["Drama", "Thriller"], poster: "https://image.tmdb.org/t/p/w500/rH19vkjAzCZ0HIUvrgB3rowm68h.jpg" },
+        { title: "The Lighthouse", year: 2019, genres: ["Horror", "Drama"], poster: "https://image.tmdb.org/t/p/w500/3nk9UoepYmv1G9oP18q6JJCeYwN.jpg" },
+        { title: "The Apartment", year: 1960, genres: ["Comedy", "Romance"], poster: "https://image.tmdb.org/t/p/w500/8d9Jr2bM97Qk6O5rB6BL6R8Kd5x.jpg" },
       ];
       const ERA_GROUPS = [
         { label: "Before 1960", short: "Pre-60s", from: 0, to: 1959 },
@@ -754,10 +802,6 @@
       let pickMode = "all";
       let pickGenre = "All";
       let sharedSnapshot = null;
-      let supabaseClient = null;
-      let activeUser = null;
-      let activeUserId = null;
-      let cloudSyncTimer = null;
       let library = loadLibrary();
       let lastSavedLibraryState = snapshotLibraryState(library);
 
@@ -792,7 +836,7 @@
           return Array.isArray(data) ? data.map(normalizeMovie).filter(Boolean) : [];
         } catch { return []; }
       }
-      function storageKeyForCurrentUser() { return activeUserId ? `${STORAGE_KEY}:account:${activeUserId}` : STORAGE_KEY; }
+      function storageKeyForCurrentUser() { return STORAGE_KEY; }
       function activeLibrary() { return library.filter(movie => !movie.deletedAt); }
       function persist() {
         if (sharedSnapshot) return;
@@ -803,7 +847,7 @@
           return !previous || previous !== current ? { ...movie, updatedAt: now } : movie;
         });
         lastSavedLibraryState = snapshotLibraryState(library);
-        try { localStorage.setItem(storageKeyForCurrentUser(), JSON.stringify(library)); scheduleCloudSync(); }
+        try { localStorage.setItem(storageKeyForCurrentUser(), JSON.stringify(library)); }
         catch { toast("Your browser couldn’t save this update. Try freeing some storage space."); }
       }
       function snapshotLibraryState(items) { return new Map(items.map(movie => [movie.id, JSON.stringify({ ...movie, updatedAt: "" })])); }
@@ -826,7 +870,7 @@
         const topLine = document.createElement("span"); topLine.className = "poster-topline"; topLine.textContent = movie.status === "watched" ? "In the memory" : "On your list"; poster.append(topLine);
         if (movie.poster) {
           const img = document.createElement("img"); img.src = movie.poster; img.alt = `Poster for ${movie.title}`; img.loading = "lazy";
-          img.addEventListener("error", () => img.remove(), { once: true }); poster.prepend(img);
+          img.addEventListener("error", () => { img.remove(); poster.classList.add("poster-art-fallback"); }, { once: true }); poster.prepend(img);
         }
         const posterTitle = document.createElement("span"); posterTitle.className = "poster-title"; posterTitle.textContent = movie.title; poster.append(posterTitle);
         const year = document.createElement("span"); year.className = "poster-year"; year.textContent = movie.year ? String(movie.year) : "A FILM TO REMEMBER"; poster.append(year);
@@ -938,7 +982,7 @@
         picks.forEach((pick, index) => {
           const card = document.createElement("article"); card.className = "pick-card"; card.style.animationDelay = `${Math.min(index * 24, 200)}ms`;
           const poster = document.createElement("div"); poster.className = "pick-poster"; poster.style.setProperty("--poster-bg", POSTER_BACKGROUNDS[(hashNumber(pick.title) + index) % POSTER_BACKGROUNDS.length]);
-          if (pick.poster) { const img = document.createElement("img"); img.src = pick.poster; img.alt = `Movie poster for ${pick.title}`; img.loading = "lazy"; img.addEventListener("error", () => img.remove(), { once: true }); poster.append(img); }
+          if (pick.poster) { const img = document.createElement("img"); img.src = pick.poster; img.alt = `Movie poster for ${pick.title}`; img.loading = "lazy"; img.addEventListener("error", () => { img.remove(); poster.classList.add("poster-art-fallback"); }, { once: true }); poster.append(img); }
           const title = document.createElement("span"); title.className = "pick-title"; title.textContent = pick.title; poster.append(title);
           const info = document.createElement("div"); info.className = "pick-info"; const year = document.createElement("span"); year.className = "pick-year"; year.textContent = `${pick.year} · ${pick.genres.slice(0, 2).join(" / ")}`; const add = document.createElement("button"); add.type = "button"; add.className = "pick-add"; add.setAttribute("aria-label", `Add ${pick.title} to your watchlist`); add.title = `Add ${pick.title} to watchlist`; add.append(svgIcon("plus")); add.addEventListener("click", () => addPick(pick)); info.append(year, add); card.append(poster, info); grid.append(card);
         });
@@ -958,126 +1002,6 @@
         button.setAttribute("aria-label", saved ? "Spirited Away is on your watchlist" : "Add Spirited Away to your watchlist");
         button.title = saved ? "Already on your watchlist" : "Add Spirited Away to your watchlist";
         button.replaceChildren(svgIcon(saved ? "check" : "plus"));
-      }
-      function setAccountStatus(message, kind = "local") {
-        const status = $("#accountStatus"); status.classList.toggle("is-connected", kind === "connected"); status.classList.toggle("is-error", kind === "error");
-        status.lastElementChild.textContent = message;
-        $("#syncSummary").textContent = kind === "connected" ? "Cloud synced" : kind === "syncing" ? "Syncing…" : activeUser ? "Saved on this device · sync paused" : "Saved in this browser";
-        $("#accountButtonLabel").textContent = activeUser ? "Synced" : "Account";
-        $("#signOutButton").classList.toggle("hidden", !activeUser);
-      }
-      function readSupabaseConfig() {
-        try { const value = JSON.parse(localStorage.getItem(SUPABASE_CONFIG_KEY) || "null"); return value && value.url && value.key ? value : null; }
-        catch { return null; }
-      }
-      function initializeSupabase(config = readSupabaseConfig()) {
-        if (!config || !window.supabase?.createClient) return false;
-        try {
-          supabaseClient = window.supabase.createClient(config.url, config.key);
-          $("#supabaseUrl").value = config.url; $("#supabaseKey").value = config.key;
-          supabaseClient.auth.onAuthStateChange((_event, session) => { window.setTimeout(() => handleAuthSession(session), 0); });
-          supabaseClient.auth.getSession().then(({ data, error }) => { if (error) { setAccountStatus(`Couldn’t restore your sign-in: ${error.message}`, "error"); return; } handleAuthSession(data.session); });
-          setAccountStatus("Project connected · sign in to start syncing");
-          return true;
-        } catch (error) { setAccountStatus(`Project setup could not start: ${error.message}`, "error"); return false; }
-      }
-      function movieToCloudRow(movie) {
-        return {
-          user_id: activeUserId, id: movie.id, title: movie.title, year: movie.year || null,
-          genres: movie.genres, status: movie.status, favorite: movie.favorite, reason: movie.reason,
-          rating: movie.rating, watched_at: movie.watchedAt || null, poster: movie.poster || "",
-          created_at: movie.createdAt, updated_at: movie.updatedAt, deleted_at: movie.deletedAt || null
-        };
-      }
-      function mergeMovieLists(localRows, remoteRows) {
-        const merged = new Map();
-        [...localRows, ...remoteRows].forEach(movie => {
-          const current = merged.get(movie.id);
-          const movieTime = Date.parse(movie.updatedAt) || 0; const currentTime = Date.parse(current?.updatedAt) || 0;
-          if (!current || movieTime >= currentTime) merged.set(movie.id, movie);
-        });
-        return [...merged.values()].sort((a,b) => b.createdAt.localeCompare(a.createdAt));
-      }
-      async function syncLibrary(includeGuest = false) {
-        if (!supabaseClient || !activeUserId || sharedSnapshot) return;
-        setAccountStatus("Syncing your film journal…", "syncing");
-        try {
-          const { data, error } = await supabaseClient.from("movie_entries").select("*").eq("user_id", activeUserId);
-          if (error) throw error;
-          const remoteRows = (data || []).map(normalizeMovie).filter(Boolean);
-          const accountKey = storageKeyForCurrentUser();
-          const hasAccountCopy = localStorage.getItem(accountKey) !== null;
-          const localRows = hasAccountCopy ? loadLibraryFrom(accountKey) : (includeGuest ? loadLibrary() : library);
-          library = mergeMovieLists(localRows, remoteRows);
-          localStorage.setItem(accountKey, JSON.stringify(library));
-          if (library.length) {
-            const { error: writeError } = await supabaseClient.from("movie_entries").upsert(library.map(movieToCloudRow), { onConflict: "user_id,id" });
-            if (writeError) throw writeError;
-          }
-          lastSavedLibraryState = snapshotLibraryState(library); render(); setAccountStatus(`Synced as ${activeUser?.email || "your account"}`, "connected");
-        } catch (error) {
-          setAccountStatus(`Cloud sync needs setup: ${error.message}`, "error");
-        }
-      }
-      function scheduleCloudSync() {
-        if (!supabaseClient || !activeUserId || sharedSnapshot || !library.length) return;
-        window.clearTimeout(cloudSyncTimer);
-        cloudSyncTimer = window.setTimeout(async () => {
-          try {
-            const { data, error: readError } = await supabaseClient.from("movie_entries").select("*").eq("user_id", activeUserId);
-            if (readError) throw readError;
-            const remoteRows = (data || []).map(normalizeMovie).filter(Boolean);
-            library = mergeMovieLists(library, remoteRows);
-            localStorage.setItem(storageKeyForCurrentUser(), JSON.stringify(library));
-            lastSavedLibraryState = snapshotLibraryState(library);
-            const { error } = await supabaseClient.from("movie_entries").upsert(library.map(movieToCloudRow), { onConflict: "user_id,id" });
-            if (error) throw error;
-            render();
-            setAccountStatus(`Synced as ${activeUser?.email || "your account"}`, "connected");
-          } catch (error) { setAccountStatus(`Saved here · sync issue: ${error.message}`, "error"); }
-        }, 900);
-      }
-      async function handleAuthSession(session) {
-        if (sharedSnapshot) return;
-        const user = session?.user || null;
-        if (user && user.id !== activeUserId) {
-          const accountKey = `${STORAGE_KEY}:account:${user.id}`;
-          const isFirstAccountUse = localStorage.getItem(accountKey) === null;
-          activeUser = user; activeUserId = user.id; library = isFirstAccountUse ? loadLibrary() : loadLibraryFrom(accountKey);
-          lastSavedLibraryState = snapshotLibraryState(library); render(); await syncLibrary(isFirstAccountUse); return;
-        }
-        if (!user && activeUserId) {
-          activeUser = null; activeUserId = null; library = loadLibrary(); lastSavedLibraryState = snapshotLibraryState(library); render(); setAccountStatus("Signed out · saved in this browser"); return;
-        }
-        if (user) { activeUser = user; setAccountStatus(`Signed in as ${user.email || "your account"}`, "connected"); }
-      }
-      function saveSupabaseSetup(event) {
-        event.preventDefault();
-        const url = safeString($("#supabaseUrl").value, 300); const key = safeString($("#supabaseKey").value, 500);
-        try { const parsed = new URL(url); if (parsed.protocol !== "https:" || !key || key.length < 20) throw new Error(); }
-        catch { toast("Enter your HTTPS project URL and publishable or anon key."); return; }
-        localStorage.setItem(SUPABASE_CONFIG_KEY, JSON.stringify({ url, key }));
-        if (!initializeSupabase({ url, key })) { toast("Supabase could not start. Check the project URL and public key."); return; }
-        setAccountStatus("Project connected · sign in to start syncing"); toast("Supabase setup saved in this browser.");
-      }
-      async function signIn() {
-        if (!supabaseClient) { toast("Save your Supabase project URL and publishable key first."); return; }
-        const email = $("#accountEmail").value.trim(); const password = $("#accountPassword").value;
-        if (!email || !password) { toast("Enter your email and password first."); return; }
-        try { const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
-          if (error) toast(error.message); else toast("You’re signed in. Syncing your journal…");
-        } catch (error) { toast(`Couldn’t sign in: ${error.message}`); }
-      }
-      async function signUp(event) {
-        event.preventDefault();
-        if (!supabaseClient) { toast("Save your Supabase project URL and publishable key first."); return; }
-        const email = $("#accountEmail").value.trim(); const password = $("#accountPassword").value;
-        try {
-          const { data, error } = await supabaseClient.auth.signUp({ email, password, options: { emailRedirectTo: `${location.origin}${location.pathname}` } });
-          if (error) toast(error.message);
-          else if (!data.session) toast("Check your email to confirm your account, then sign in here.");
-          else toast("Account created. Your film journal is syncing.");
-        } catch (error) { toast(`Couldn’t create the account: ${error.message}`); }
       }
       function toast(message) { const node = document.createElement("div"); node.className = "toast"; node.textContent = message; $("#toastRegion").append(node); window.setTimeout(() => node.remove(), 3200); }
       function openEditor(movie = null, suggested = null) {
@@ -1188,24 +1112,20 @@
       }
       function init() {
         buildGenreOptions(); buildBrowseGenres(); parseSharedView(); render();
-        if (!initializeSupabase()) setAccountStatus("Local only · add a Supabase project to sync");
+        localStorage.removeItem("frame-film-journal-supabase-config-v1");
+        $("#syncSummary").textContent = "Saved in this browser";
         $$(".filter-chip").forEach(button => button.addEventListener("click", () => { filter = button.dataset.filter; $$(".filter-chip").forEach(chip => { const active = chip === button; chip.classList.toggle("active", active); chip.setAttribute("aria-pressed", String(active)); }); renderCollection(); }));
         $("#searchInput").addEventListener("input", event => { searchTerm = event.target.value.trim(); renderCollection(); });
         $("#pickSearch").addEventListener("input", event => { pickSearchTerm = event.target.value.trim(); renderPicks(); });
         $$(".browse-mode").forEach(button => button.addEventListener("click", () => { pickMode = button.dataset.mode; pickOffset = 0; $$(".browse-mode").forEach(mode => { const active = mode === button; mode.classList.toggle("active", active); mode.setAttribute("aria-pressed", String(active)); }); renderPicks(); }));
         $("#sortSelect").addEventListener("change", renderCollection);
-        $("#accountButton").addEventListener("click", () => $("#accountDialog").showModal());
-        $("#accountConfigForm").addEventListener("submit", saveSupabaseSetup);
-        $("#accountAuthForm").addEventListener("submit", signUp);
-        $("#signInButton").addEventListener("click", signIn);
-        $("#signOutButton").addEventListener("click", async () => { if (!supabaseClient) return; const { error } = await supabaseClient.auth.signOut(); if (error) toast(error.message); else { toast("You’re signed out. Your local shelf is ready."); closeDialog("accountDialog"); } });
         $("#addMovieButton").addEventListener("click", () => openEditor());
         $("#featureAdd").addEventListener("click", () => { const pick = PICKS.find(movie => movie.title === "Spirited Away"); if (pick) addPick(pick); });
         $("#featurePoster").addEventListener("error", event => { event.currentTarget.hidden = true; }, { once: true });
         $("#movieForm").addEventListener("submit", handleSave);
         $("#deleteMovieButton").addEventListener("click", event => deleteMovie(event.currentTarget.dataset.id));
         $$("[data-close]").forEach(button => button.addEventListener("click", () => closeDialog(button.dataset.close)));
-        [genreDialog, shareDialog, $("#accountDialog")].forEach(dialog => dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); }));
+        [genreDialog, shareDialog].forEach(dialog => dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); }));
         $("#shareButton").addEventListener("click", () => { if (!activeLibrary().length) { toast("Add a film first, then you can share your shelf."); return; } setShareUI(); shareDialog.showModal(); });
         $("#copySharedLinkButton").addEventListener("click", () => { try { copyText(shareUrlFor()); } catch { toast("This shelf is too large to share as one link."); } });
         $("#copyShareButton").addEventListener("click", () => { const value = $("#shareLink").value; if (value.startsWith("http")) copyText(value); else toast(value); });
