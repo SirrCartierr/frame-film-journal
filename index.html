@@ -393,8 +393,10 @@
     .toast { border-color: rgba(255,255,255,.12); background: rgba(38,34,35,.96); }
     .discover-section { position: relative; margin-top: 17px; padding: 28px; overflow: hidden; }
     .discover-section::before { position: absolute; top: -90px; right: -90px; width: 260px; height: 260px; border-radius: 50%; background: rgba(173,48,62,.1); filter: blur(35px); content: ""; pointer-events: none; }
-    .discover-heading { position: relative; }
+    .discover-heading { position: relative; align-items: end; }
+    .discover-heading-actions { display: flex; flex: none; gap: 8px; }
     .browse-tools { display: grid; grid-template-columns: minmax(220px,.72fr) minmax(0,1.28fr); align-items: center; gap: 14px; margin: 22px 0 13px; }
+    .browse-controls { display: flex; min-width: 0; align-items: center; gap: 8px; }
     .browse-search { min-width: 0; }
     .browse-search .search-input { height: 46px; border-radius: 15px; }
     .browse-modes { display: flex; flex-wrap: wrap; gap: 5px; padding: 4px; border: 1px solid rgba(255,255,255,.07); border-radius: 15px; background: rgba(8,8,9,.2); }
@@ -408,16 +410,32 @@
     .pick-card { border-radius: 18px; animation: pick-in .42s both; transition: transform .28s cubic-bezier(.2,.7,.2,1), border-color .25s, box-shadow .25s; }
     .pick-card:hover { transform: translateY(-6px) scale(1.012); }
     @keyframes pick-in { from { opacity: 0; transform: translateY(9px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    .pick-poster { min-height: 225px; padding: 14px; background-position: center 24%; background-size: cover; }
+    .pick-poster { min-height: 0; aspect-ratio: 2 / 3; padding: 14px; background-position: center 24%; background-size: cover; }
     .pick-poster::before { z-index: 0; background: linear-gradient(180deg,rgba(0,0,0,.04) 8%,rgba(0,0,0,.12) 43%,rgba(7,6,7,.91) 100%); }
     .pick-poster img { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(.2,.7,.2,1), filter .45s; }
     .pick-card:hover .pick-poster img { transform: scale(1.055); filter: saturate(1.08); }
     .pick-title { position: relative; z-index: 1; max-width: 88%; color: #fff; font-size: 15px !important; line-height: 1.08 !important; text-shadow: 0 2px 15px rgba(0,0,0,.65) !important; }
-    .pick-info { min-height: 48px; padding: 10px 12px; }
+    .pick-info { display: grid; gap: 5px; min-height: 94px; padding: 10px 12px; }
+    .pick-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pick-year { font-size: 10px; }
+    .pick-rating { color: #d3a877; font-size: 10px; font-weight: 700; }
+    .pick-genres { overflow: hidden; color: #a99da0; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+    .pick-overview { display: -webkit-box; min-height: 30px; margin: 0; overflow: hidden; color: #aaa0a2; font-size: 9px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .pick-add-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pick-add-label { color: #8e8184; font-size: 9px; }
     .pick-add { width: 31px; height: 31px; border-radius: 11px; color: #ff8b95; }
     .pick-add:disabled { cursor: default; opacity: .68; }
+    .catalog-status { min-height: 18px; margin: 0 0 10px; color: #a79c9f; font-size: 10px; }
+    .catalog-status.is-error { color: #d48a91; }
+    .catalog-empty { grid-column: 1 / -1; padding: 36px 20px; border: 1px dashed rgba(255,239,240,.12); border-radius: 18px; color: #aaa0a2; font-size: 12px; text-align: center; }
+    .load-more-row { display: flex; justify-content: center; margin-top: 18px; }
+    .load-more-row[hidden] { display: none; }
     .catalog-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; color: #847a7d; font-size: 10px; }
-    .credits-note { margin: 20px auto 0; color: #756c6f; font-size: 9px; text-align: center; }
+    .tmdb-dialog-note { margin: 0; padding: 12px 14px; border: 1px solid rgba(163,59,75,.22); border-radius: 13px; background: rgba(103,29,43,.17); color: #c5b7ba; font-size: 10px; line-height: 1.6; }
+    .tmdb-dialog-note a { color: #d6a2a8; }
+    .tmdb-connected { margin: 0; color: #b8c5b9; font-size: 10px; }
+    .credits-note { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 20px auto 0; color: #8c8184; font-size: 10px; line-height: 1.55; text-align: left; }
+    .tmdb-logo { display: block; width: 78px; height: auto; flex: none; }
     .credits-note a { color: #aa9da0; text-decoration: none; }
     @media (max-width: 1100px) { .discover-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
     @media (max-width: 760px) {
@@ -430,10 +448,11 @@
       .browse-modes { overflow-x: auto; flex-wrap: nowrap; }
       .browse-mode { flex: none; }
       .discover-section { padding: 17px; }
-      .pick-poster { min-height: 190px; }
+      .pick-poster { min-height: 0; }
       .discover-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .catalog-footer { font-size: 9px; }
     }
+    @media (max-width: 560px) { .discover-heading { align-items: start; flex-direction: column; } .discover-heading-actions { width: 100%; } .discover-heading-actions .button { flex: 1; justify-content: center; } .browse-controls { align-items: stretch; flex-direction: column; } .browse-controls .sort-select { width: 100%; } }
     @media (max-width: 410px) {
       .topbar { gap: 5px; }
       .top-actions .button { min-width: 34px; padding-inline: 8px; }
@@ -560,6 +579,9 @@
     .privacy-callout { background:rgba(102,29,42,.25); color:#dfc2c5; }
     .nav-link:focus-visible, .button:focus-visible, .filter-chip:focus-visible, .browse-mode:focus-visible, .genre-tab:focus-visible { outline-color:rgba(185,80,96,.66); }
     .movie-card:hover, .pick-card:hover { box-shadow:0 22px 44px rgba(0,0,0,.34),0 0 24px rgba(97,19,35,.15) !important; }
+    .catalog-empty, .catalog-status, .load-more-row .button { -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px); }
+    .tmdb-dialog-note { background:rgba(99,25,39,.24); }
+    .discover-heading-actions .button { white-space:nowrap; }
     .topbar .nav-link, .top-actions .button { -webkit-backdrop-filter:blur(15px); backdrop-filter:blur(15px); }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
@@ -596,12 +618,12 @@
             <a class="button button-primary" href="#discover">Browse the film index <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <a class="button hero-secondary" href="#collection">My shelf</a>
           </div>
-          <div class="hero-endnote"><span>64 titles to begin with</span><span>WATCH&nbsp; · &nbsp;KEEP&nbsp; · &nbsp;REMEMBER</span></div>
+          <div class="hero-endnote"><span>A living index of cinema</span><span>DISCOVER&nbsp; · &nbsp;KEEP&nbsp; · &nbsp;REMEMBER</span></div>
         </div>
-        <article class="hero-feature" aria-label="Featured film: Spirited Away">
-          <img class="hero-feature-poster" id="featurePoster" src="https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg" alt="Spirited Away movie poster" fetchpriority="high">
-          <div class="hero-feature-top"><span>FRAME SELECTION</span><span>NO. 001&nbsp; / &nbsp;2001</span></div>
-          <div class="hero-feature-caption"><div><p>THE FIRST FILM ON THE SHELF</p><h2>Spirited Away</h2><span>Animation&nbsp; / &nbsp;Fantasy</span></div><button class="feature-add" id="featureAdd" type="button" aria-label="Add Spirited Away to your watchlist" title="Add Spirited Away to your watchlist"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
+        <article class="hero-feature poster-art-fallback" aria-label="Tonight’s featured film">
+          <img class="hero-feature-poster" id="featurePoster" alt="Featured movie poster" fetchpriority="high" hidden>
+          <div class="hero-feature-top"><span>FRAME SELECTION</span><span id="featureOrdinal">TONIGHT’S PICK</span></div>
+          <div class="hero-feature-caption"><div><p id="featureKicker">A LIVING FILM INDEX</p><h2 id="featureTitle">A film worth finding</h2><span id="featureMeta">Connect to explore live cinema</span></div><button class="feature-add" id="featureAdd" type="button" aria-label="Connect to discover films" title="Connect to discover films" disabled><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
           <span class="hero-feature-edge" aria-hidden="true">F&nbsp; 001&nbsp; /&nbsp; A FILM TO KEEP</span>
         </article>
       </section>
@@ -653,16 +675,21 @@
       </div>
 
       <section class="discover-section glass" id="discover" aria-labelledby="discover-title">
-        <div class="section-heading discover-heading"><div><p class="section-kicker">Now showing · your personal cinema</p><h2 id="discover-title">Choose what’s next</h2><p class="section-note">Browse the shelf, save a film for later, and make it your own.</p></div><button class="button button-small" id="refreshPicksButton" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.2 8A6.5 6.5 0 0 0 5 5.2L3.5 6.7M3.8 12A6.5 6.5 0 0 0 15 14.8l1.5-1.5M3.5 3.8v2.9h2.9m10.1 9.5v-2.9h-2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Shuffle shelf</button></div>
+        <div class="section-heading discover-heading"><div><p class="section-kicker">Now showing · the living film index</p><h2 id="discover-title">Find what’s next</h2><p class="section-note">Search the world’s films, wander by genre, and keep the ones that stay.</p></div><div class="discover-heading-actions"><button class="button button-small" id="tmdbSettingsButton" type="button">Connect TMDB</button><button class="button button-small button-primary" id="refreshPicksButton" type="button" title="Choose a random film from the live index"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.2 8A6.5 6.5 0 0 0 5 5.2L3.5 6.7M3.8 12A6.5 6.5 0 0 0 15 14.8l1.5-1.5M3.5 3.8v2.9h2.9m10.1 9.5v-2.9h-2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Surprise me</button></div></div>
         <div class="browse-tools">
-          <label class="search-wrap browse-search"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.7" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input class="search-input" id="pickSearch" type="search" placeholder="Search titles, years, genres…" aria-label="Search movie suggestions"></label>
-          <div class="browse-modes" role="group" aria-label="Browse movie suggestions">
-            <button class="browse-mode active" type="button" data-mode="all" aria-pressed="true">All films</button><button class="browse-mode" type="button" data-mode="popular" aria-pressed="false">Crowd favourites</button><button class="browse-mode" type="button" data-mode="classics" aria-pressed="false">Classics</button><button class="browse-mode" type="button" data-mode="new" aria-pressed="false">Modern gems</button>
+          <label class="search-wrap browse-search"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.7" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 4 4m-4-4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input class="search-input" id="pickSearch" type="search" placeholder="Search the movie database…" aria-label="Search movies in TMDB"></label>
+          <div class="browse-controls">
+            <div class="browse-modes" role="group" aria-label="Browse the movie database">
+              <button class="browse-mode active" type="button" data-mode="all" aria-pressed="true">Discover</button><button class="browse-mode" type="button" data-mode="popular" aria-pressed="false">Popular</button><button class="browse-mode" type="button" data-mode="classics" aria-pressed="false">Classics</button><button class="browse-mode" type="button" data-mode="new" aria-pressed="false">Modern</button>
+            </div>
+            <label class="hidden" for="browseSort">Sort database results</label><select class="sort-select" id="browseSort" aria-label="Sort database results"><option value="popularity.desc">Popular first</option><option value="vote_average.desc">Highest rated</option><option value="primary_release_date.desc">Newest first</option><option value="primary_release_date.asc">Oldest first</option></select>
           </div>
         </div>
-        <div class="genre-rail" id="browseGenres" role="group" aria-label="Filter suggestions by genre"></div>
+        <div class="genre-rail hidden" id="browseGenres" role="group" aria-label="Filter live movie results by genre"></div>
+        <p class="catalog-status" id="catalogStatus" role="status" aria-live="polite"></p>
         <div class="discover-grid" id="discoverGrid" aria-live="polite"></div>
-        <div class="catalog-footer"><span id="catalogCount">64 films on this shelf</span><span>Curated for the love of cinema</span></div>
+        <div class="load-more-row" id="loadMoreRow" hidden><button class="button button-small" id="loadMoreMovies" type="button">Load more films</button></div>
+        <div class="catalog-footer"><span id="catalogCount">Connect to browse the live movie index</span><span>Posters and film data by TMDB</span></div>
       </section>
     </main>
 
@@ -690,6 +717,21 @@
     </div>
   </dialog>
 
+  <dialog id="tmdbDialog" aria-labelledby="tmdbDialogTitle">
+    <div class="dialog-inner">
+      <div class="dialog-heading"><div><h2 id="tmdbDialogTitle">Connect the film index</h2><p>Use your TMDB read token to browse live films, posters, and genres.</p></div><button class="icon-button" type="button" data-close="tmdbDialog" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+      <form id="tmdbForm">
+        <div class="form-grid">
+          <p class="tmdb-dialog-note field-full">Create a free TMDB account and copy your <strong>API Read Access Token</strong> from <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noreferrer">TMDB API settings ↗</a>. The token is saved only in this browser and is never added to this GitHub project or your movie backups.</p>
+          <div class="field field-full"><label for="tmdbToken">API Read Access Token</label><input id="tmdbToken" name="token" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your TMDB access token" required><span class="helper">This static website sends it directly to api.themoviedb.org to load the film catalog.</span></div>
+          <p class="tmdb-connected field-full hidden" id="tmdbConnectedNotice">TMDB is connected on this browser.</p>
+          <p class="catalog-status is-error field-full" id="tmdbError" role="alert"></p>
+        </div>
+        <div class="dialog-actions"><button class="button hidden" id="disconnectTmdbButton" type="button">Disconnect</button><div class="dialog-actions-right"><button class="button" type="button" data-close="tmdbDialog">Cancel</button><button class="button button-primary" id="saveTmdbButton" type="submit">Connect catalog</button></div></div>
+      </form>
+    </div>
+  </dialog>
+
   <dialog id="shareDialog" aria-labelledby="shareDialogTitle">
     <div class="dialog-inner">
       <div class="dialog-heading"><div><h2 id="shareDialogTitle">Share your shelf</h2><p>Let someone see the films you love and the notes you’ve saved.</p></div><button class="icon-button" type="button" data-close="shareDialog" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
@@ -701,7 +743,7 @@
   </dialog>
 
 
-  <div class="credits-note"><span>Movie poster images via <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">TMDB</a> and <a href="https://en.wikipedia.org/" target="_blank" rel="noreferrer">Wikipedia</a> · This app is not endorsed or certified by TMDB.</span></div>
+  <div class="credits-note"><img class="tmdb-logo" src="https://www.themoviedb.org/assets/2/v4/logos/primary-blue.svg" alt="TMDB logo"><span>Film data and posters via <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">The Movie Database (TMDB)</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</span></div>
 
   <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
 
@@ -709,79 +751,14 @@
     (() => {
       "use strict";
       const STORAGE_KEY = "frame-film-journal-v1";
-      const GENRES = ["Action", "Adventure", "Animation", "Comedy", "Crime", "Documentary", "Drama", "Family", "Fantasy", "Horror", "Mystery", "Romance", "Sci-fi", "Thriller", "War", "Western"];
-      const GENRE_COLORS = ["#b85a66", "#8d4251", "#b27454", "#98764e", "#c58c78", "#7b646b", "#be6f80", "#9d6870", "#9e8565", "#835561", "#ba8e6f", "#a64b58", "#d09b91", "#6f6464", "#a3746c", "#c4a976"];
+      const TMDB_TOKEN_KEY = "frame-film-journal-tmdb-token-v1";
+      const GENRES = ["Action", "Adventure", "Animation", "Comedy", "Crime", "Documentary", "Drama", "Family", "Fantasy", "History", "Horror", "Music", "Mystery", "Romance", "Sci-fi", "TV Movie", "Thriller", "War", "Western"];
+      const GENRE_COLORS = ["#b85a66", "#8d4251", "#b27454", "#98764e", "#c58c78", "#7b646b", "#be6f80", "#9d6870", "#9e8565", "#9c7059", "#835561", "#b58b65", "#ba8e6f", "#a64b58", "#d09b91", "#846a68", "#6f6464", "#a3746c", "#c4a976"];
       const POSTER_BACKGROUNDS = [
         "linear-gradient(145deg,#465a86,#96a2c2 55%,#dfc2aa)", "linear-gradient(145deg,#456f69,#a5c2a7 56%,#ecd2a5)", "linear-gradient(145deg,#755479,#c38daa 55%,#edc0ae)",
         "linear-gradient(145deg,#2c4d64,#7199a7 53%,#e6c89c)", "linear-gradient(145deg,#7a493f,#c8876d 55%,#f0d2a1)", "linear-gradient(145deg,#494777,#8382b5 54%,#dec8d8)",
         "linear-gradient(145deg,#536b42,#a1ac68 55%,#e1bd81)", "linear-gradient(145deg,#3c536d,#849bb0 55%,#dcbba9)", "linear-gradient(145deg,#694a5c,#bd8c98 55%,#ecd1bb)",
         "linear-gradient(145deg,#334c58,#83a5a3 55%,#e0d2b7)", "linear-gradient(145deg,#685a3b,#b99b68 55%,#e8d5ab)", "linear-gradient(145deg,#4b4367,#9386b5 55%,#d5c6dc)"
-      ];
-      const PICKS = [
-        { title: "In the Mood for Love", year: 2000, genres: ["Romance", "Drama"], poster: "https://image.tmdb.org/t/p/w500/iYypPT4bhqXfq1b6EnmxvRt6b2Y.jpg" },
-        { title: "Spirited Away", year: 2001, genres: ["Animation", "Fantasy"], poster: "https://image.tmdb.org/t/p/w500/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg" },
-        { title: "The Godfather", year: 1972, genres: ["Crime", "Drama"], poster: "https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg" },
-        { title: "Arrival", year: 2016, genres: ["Sci-fi", "Drama"], poster: "https://image.tmdb.org/t/p/w500/x2FJsf1ElAgr63Y3PNPtJrcmpoe.jpg" },
-        { title: "Casablanca", year: 1942, genres: ["Romance", "Drama"], poster: "https://image.tmdb.org/t/p/w500/5K7cOHoay2mZusSLezBOY0Qxh8a.jpg" },
-        { title: "Parasite", year: 2019, genres: ["Thriller", "Drama"], poster: "https://image.tmdb.org/t/p/w500/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg" },
-        { title: "Before Sunrise", year: 1995, genres: ["Romance", "Drama"], poster: "https://image.tmdb.org/t/p/w500/kf1Jb1c2JAOqjuzA3H4oDM263uB.jpg" },
-        { title: "The Grand Budapest Hotel", year: 2014, genres: ["Comedy", "Adventure"], poster: "https://image.tmdb.org/t/p/w500/eWdyYQreja6JGCzqHWXpWHDrrPo.jpg" },
-        { title: "Alien", year: 1979, genres: ["Sci-fi", "Horror"], poster: "https://image.tmdb.org/t/p/w500/vfrQk5IPloGg1v9Rzbh2Eg3VGyM.jpg" },
-        { title: "Moonlight", year: 2016, genres: ["Drama", "Romance"], poster: "https://image.tmdb.org/t/p/w500/A9KPbYTQvWsp51Lgz85ukVkFrKf.jpg" },
-        { title: "Rear Window", year: 1954, genres: ["Mystery", "Thriller"], poster: "https://image.tmdb.org/t/p/w500/ILVF0eJxHMddjxeQhswFtpMtqx.jpg" },
-        { title: "Coco", year: 2017, genres: ["Animation", "Family"], poster: "https://image.tmdb.org/t/p/w500/gGEsBPAijhVUFoiNpgZXqRVWJt2.jpg" },
-        { title: "The Matrix", year: 1999, genres: ["Sci-fi", "Action"], poster: "https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg" },
-        { title: "Perfect Days", year: 2023, genres: ["Drama"], poster: "https://image.tmdb.org/t/p/w500/hQyTooR8UthIcRRmBsY9ROxQWJV.jpg" },
-        { title: "Get Out", year: 2017, genres: ["Horror", "Thriller"], poster: "https://image.tmdb.org/t/p/w500/tFXcEccSQMf3lfhfXKSU9iRBpa3.jpg" },
-        { title: "Pulp Fiction", year: 1994, genres: ["Crime", "Drama"], poster: "https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg" },
-        { title: "La La Land", year: 2016, genres: ["Romance", "Drama"], poster: "https://image.tmdb.org/t/p/w500/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg" },
-        { title: "The Princess Bride", year: 1987, genres: ["Adventure", "Romance"], poster: "https://image.tmdb.org/t/p/w500/7zbFmxy3DqKYL2M8Hop6uylp2Uy.jpg" },
-        { title: "Tokyo Story", year: 1953, genres: ["Drama"], poster: "https://image.tmdb.org/t/p/w500/aRe9m2K3IGhgruRc9yHUYxQIhI4.jpg" },
-        { title: "Everything Everywhere All at Once", year: 2022, genres: ["Sci-fi", "Adventure"], poster: "https://image.tmdb.org/t/p/w500/w3LxiVYdWWRvEVdn5RYq6jIqkb1.jpg" },
-        { title: "Whiplash", year: 2014, genres: ["Drama"], poster: "https://image.tmdb.org/t/p/w500/7fn624j5lj3xTme2SgiLCeuedmO.jpg" },
-        { title: "Mad Max: Fury Road", year: 2015, genres: ["Action", "Adventure"], poster: "https://image.tmdb.org/t/p/w500/8tZYtuWezp8JbcsvHYO0O46tFbo.jpg" },
-        { title: "The Thing", year: 1982, genres: ["Horror", "Sci-fi"], poster: "https://image.tmdb.org/t/p/w500/tzGY49kseSE9QAKk47uuDGwnSCu.jpg" },
-        { title: "Chungking Express", year: 1994, genres: ["Romance", "Drama"], poster: "https://image.tmdb.org/t/p/w500/43I9DcNoCzpyzK8JCkJYpHqHqGG.jpg" },
-        { title: "The Truman Show", year: 1998, genres: ["Drama", "Comedy"], poster: "https://image.tmdb.org/t/p/w500/vuza0WqY239yBXOadKlGwJsZJFE.jpg" },
-        { title: "Portrait of a Lady on Fire", year: 2019, genres: ["Romance", "Drama"], poster: "https://image.tmdb.org/t/p/w500/2LquGwEhbg3soxSCs9VNyh5VJd9.jpg" },
-        { title: "The Seventh Seal", year: 1957, genres: ["Drama", "Fantasy"], poster: "https://upload.wikimedia.org/wikipedia/en/6/69/Seventhsealposter.jpg" },
-        { title: "Jaws", year: 1975, genres: ["Thriller", "Adventure"], poster: "https://image.tmdb.org/t/p/w500/lxM6kqilAdpdhqUl2biYp5frUxE.jpg" },
-        { title: "The Social Network", year: 2010, genres: ["Drama"], poster: "https://image.tmdb.org/t/p/w500/n0ybibhJtQ5icDqTp8eRytcIHJx.jpg" },
-        { title: "The Handmaiden", year: 2016, genres: ["Thriller", "Romance"], poster: "https://image.tmdb.org/t/p/w500/8MnMGO3oALkaiavehLmsKwvBU8S.jpg" },
-        { title: "The Dark Knight", year: 2008, genres: ["Action", "Crime"], poster: "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg" },
-        { title: "Inception", year: 2010, genres: ["Sci-fi", "Action"], poster: "https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg" },
-        { title: "Interstellar", year: 2014, genres: ["Sci-fi", "Adventure"], poster: "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" },
-        { title: "The Shawshank Redemption", year: 1994, genres: ["Drama", "Crime"], poster: "https://image.tmdb.org/t/p/w500/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg" },
-        { title: "Forrest Gump", year: 1994, genres: ["Drama", "Romance"], poster: "https://image.tmdb.org/t/p/w500/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg" },
-        { title: "Fight Club", year: 1999, genres: ["Drama", "Thriller"], poster: "https://image.tmdb.org/t/p/w500/bptfVGEQuv6vDTIMVCHjJ9Dz8PX.jpg" },
-        { title: "Eternal Sunshine of the Spotless Mind", year: 2004, genres: ["Romance", "Sci-fi"], poster: "https://image.tmdb.org/t/p/w500/5MwkWH9tYHv3mV9OdYTMR5qreIz.jpg" },
-        { title: "The Shining", year: 1980, genres: ["Horror", "Drama"], poster: "https://image.tmdb.org/t/p/w500/xazWoLealQwEgqZ89MLZklLZD3k.jpg" },
-        { title: "Blade Runner 2049", year: 2017, genres: ["Sci-fi", "Drama"], poster: "https://image.tmdb.org/t/p/w500/gajva2L0rPYkEWjzgFlBXCAVBE5.jpg" },
-        { title: "Joker", year: 2019, genres: ["Crime", "Drama"], poster: "https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg" },
-        { title: "Amélie", year: 2001, genres: ["Romance", "Comedy"], poster: "https://image.tmdb.org/t/p/w500/oTKduWL2tpIKEmkAqF4mFEAWAsv.jpg" },
-        { title: "The Silence of the Lambs", year: 1991, genres: ["Thriller", "Crime"], poster: "https://image.tmdb.org/t/p/w500/uS9m8OBk1A8eM9I042bx8XXpqAq.jpg" },
-        { title: "WALL·E", year: 2008, genres: ["Animation", "Sci-fi"], poster: "https://image.tmdb.org/t/p/w500/hbhFnRzzg6ZDmm8YAmxBnQpQIPh.jpg" },
-        { title: "Up", year: 2009, genres: ["Animation", "Adventure"], poster: "https://image.tmdb.org/t/p/w500/mFvoEwSfLqbcWwFsDjQebn9bzFe.jpg" },
-        { title: "Ratatouille", year: 2007, genres: ["Animation", "Comedy"], poster: "https://image.tmdb.org/t/p/w500/t3vaWRPSf6WjDSamIkKDs1iQWna.jpg" },
-        { title: "Toy Story 3", year: 2010, genres: ["Animation", "Family"], poster: "https://image.tmdb.org/t/p/w500/j0iPLV1DZb03SwubhRSI5ztP3lZ.jpg" },
-        { title: "Star Wars", year: 1977, genres: ["Sci-fi", "Adventure"], poster: "https://image.tmdb.org/t/p/w500/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg" },
-        { title: "The Lord of the Rings: The Return of the King", year: 2003, genres: ["Fantasy", "Adventure"], poster: "https://upload.wikimedia.org/wikipedia/en/4/48/Lord_Rings_Return_King.jpg" },
-        { title: "No Country for Old Men", year: 2007, genres: ["Crime", "Thriller"], poster: "https://image.tmdb.org/t/p/w500/6d5XOczc226jECq0LIX0siKtgHR.jpg" },
-        { title: "The Departed", year: 2006, genres: ["Crime", "Thriller"], poster: "https://image.tmdb.org/t/p/w500/nT97ifVT2J1yMQmeq20Qblg61T.jpg" },
-        { title: "Her", year: 2013, genres: ["Romance", "Sci-fi"], poster: "https://image.tmdb.org/t/p/w500/lEIaL12hSkqqe83kgADkbUqEnvk.jpg" },
-        { title: "Drive", year: 2011, genres: ["Crime", "Drama"], poster: "https://image.tmdb.org/t/p/w500/602vevIURmpDfzbnv5Ubi6wIkQm.jpg" },
-        { title: "The Prestige", year: 2006, genres: ["Drama", "Mystery"], poster: "https://image.tmdb.org/t/p/w500/tRNlZbgNCNOpLpbPEz5L8G8A0JN.jpg" },
-        { title: "Your Name.", year: 2016, genres: ["Animation", "Romance"], poster: "https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6babgKnONONX.jpg" },
-        { title: "Oldboy", year: 2003, genres: ["Thriller", "Mystery"], poster: "https://image.tmdb.org/t/p/w500/pWDtjs568ZfOTMbURQBYuT4Qxka.jpg" },
-        { title: "Memories of Murder", year: 2003, genres: ["Crime", "Drama"], poster: "https://image.tmdb.org/t/p/w500/jcgUjx1QcupGzjntTVlnQ15lHqy.jpg" },
-        { title: "In Bruges", year: 2008, genres: ["Comedy", "Crime"], poster: "https://upload.wikimedia.org/wikipedia/en/e/ee/In_Bruges_poster.png" },
-        { title: "Black Swan", year: 2010, genres: ["Drama", "Thriller"], poster: "https://image.tmdb.org/t/p/w500/rH19vkjAzCZ0HIUvrgB3rowm68h.jpg" },
-        { title: "The Lighthouse", year: 2019, genres: ["Horror", "Drama"], poster: "https://image.tmdb.org/t/p/w500/3nk9UoepYmv1G9oP18q6JJCeYwN.jpg" },
-        { title: "The Apartment", year: 1960, genres: ["Comedy", "Romance"], poster: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/The_Apartment_%281960_poster%29.jpg/330px-The_Apartment_%281960_poster%29.jpg" },
-        { title: "The Green Mile", year: 1999, genres: ["Drama", "Fantasy"], poster: "https://image.tmdb.org/t/p/w500/8VG8fDNiy50H4FedGwdSVUPoaJe.jpg" },
-        { title: "The Help", year: 2011, genres: ["Drama"], poster: "https://image.tmdb.org/t/p/w500/3kmfoWWEc9Vtyuaf9v5VipRgdjx.jpg" },
-        { title: "The Maze Runner", year: 2014, genres: ["Action", "Mystery"], poster: "https://image.tmdb.org/t/p/w500/ode14q7WtDugFDp78fo9lCsmay9.jpg" },
-        { title: "The Batman", year: 2022, genres: ["Crime", "Mystery", "Thriller"], poster: "https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg" },
       ];
       const ERA_GROUPS = [
         { label: "Before 1960", short: "Pre-60s", from: 0, to: 1959 },
@@ -797,13 +774,25 @@
       const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
       const movieGrid = $("#movieGrid");
       const genreDialog = $("#movieDialog");
+      const tmdbDialog = $("#tmdbDialog");
       const shareDialog = $("#shareDialog");
       let filter = "all";
       let searchTerm = "";
-      let pickOffset = 0;
       let pickSearchTerm = "";
       let pickMode = "all";
-      let pickGenre = "All";
+      let pickGenreId = 0;
+      let tmdbToken = readTmdbToken();
+      let tmdbGenres = [];
+      let catalogMovies = [];
+      let catalogPage = 0;
+      let catalogTotalPages = 0;
+      let catalogTotalResults = 0;
+      let catalogLoading = false;
+      let catalogError = "";
+      let catalogRequestId = 0;
+      let catalogSort = "popularity.desc";
+      let featuredMovie = null;
+      let searchTimer = 0;
       let sharedSnapshot = null;
       let library = loadLibrary();
       let lastSavedLibraryState = snapshotLibraryState(library);
@@ -968,44 +957,224 @@
         const knownEras = eraCounts.filter(Boolean).length;
         $("#eraFoot").textContent = watched.length ? `${knownEras} ${knownEras === 1 ? "era represented" : "eras represented"} · Based on release year${watched.some(m => !m.year) ? "; add missing years for a fuller picture." : "."}` : "Your decades will appear here after you log a watched film.";
       }
+      function readTmdbToken() {
+        try { return localStorage.getItem(TMDB_TOKEN_KEY) || ""; } catch { return ""; }
+      }
+      function tmdbGenreName(name) { return name === "Science Fiction" ? "Sci-fi" : name; }
+      function toCatalogMovie(raw) {
+        const title = safeString(raw?.title, 100);
+        const tmdbId = Number(raw?.id);
+        if (!title || !Number.isFinite(tmdbId)) return null;
+        const genres = (Array.isArray(raw.genre_ids) ? raw.genre_ids : []).map(id => tmdbGenreName(tmdbGenres.find(genre => genre.id === id)?.name || "")).filter(name => GENRES.includes(name));
+        const releaseDate = safeString(raw.release_date, 20);
+        return {
+          id: `tmdb-${tmdbId}`, tmdbId, title,
+          year: Number.parseInt(releaseDate.slice(0, 4), 10) || "",
+          genres: [...new Set(genres)], genreIds: Array.isArray(raw.genre_ids) ? raw.genre_ids : [],
+          poster: raw.poster_path ? `https://image.tmdb.org/t/p/w500${raw.poster_path}` : "",
+          overview: safeString(raw.overview, 900), voteAverage: Number(raw.vote_average) || 0,
+          popularity: Number(raw.popularity) || 0, releaseDate
+        };
+      }
+      async function requestTmdb(path, params = {}, token = tmdbToken) {
+        const query = new URLSearchParams(params);
+        const response = await fetch(`https://api.themoviedb.org/3${path}?${query}`, {
+          headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
+          credentials: "omit"
+        });
+        if (response.status === 401) throw new Error("TMDB didn’t accept that token. Check that you copied the API Read Access Token.");
+        if (response.status === 403) throw new Error("TMDB denied this request. Check your account’s API access.");
+        if (response.status === 429) throw new Error("TMDB is receiving too many requests. Wait a moment and try again.");
+        if (!response.ok) throw new Error(`TMDB request failed (${response.status}). Try again in a moment.`);
+        return response.json();
+      }
+      function setCatalogStatus(message = "", isError = false) {
+        const status = $("#catalogStatus");
+        status.textContent = message;
+        status.classList.toggle("is-error", isError);
+      }
+      function renderEmptyCatalog(title, description, connect = false) {
+        const grid = $("#discoverGrid"); grid.replaceChildren();
+        const empty = document.createElement("div"); empty.className = "catalog-empty";
+        const heading = document.createElement("strong"); heading.textContent = title;
+        const text = document.createElement("p"); text.textContent = description; text.style.margin = "7px 0 0";
+        empty.append(heading, text);
+        if (connect) {
+          const button = document.createElement("button"); button.type = "button"; button.className = "button button-small"; button.style.marginTop = "16px"; button.textContent = "Connect TMDB";
+          button.addEventListener("click", openTmdbDialog); empty.append(button);
+        }
+        grid.append(empty);
+      }
       function renderPicks() {
         const grid = $("#discoverGrid"); grid.replaceChildren();
-        const popularTitles = new Set(["Spirited Away", "The Godfather", "Parasite", "The Matrix", "Get Out", "Pulp Fiction", "La La Land", "Whiplash", "Jaws", "The Grand Budapest Hotel", "Arrival", "Coco"]);
-        const term = pickSearchTerm.toLowerCase();
-        let available = PICKS.filter(pick => !activeLibrary().some(movie => movie.title.toLowerCase() === pick.title.toLowerCase()));
-        if (pickMode === "popular") available = available.filter(pick => popularTitles.has(pick.title));
-        if (pickMode === "classics") available = available.filter(pick => pick.year < 1990);
-        if (pickMode === "new") available = available.filter(pick => pick.year >= 2010);
-        if (pickGenre !== "All") available = available.filter(pick => pick.genres.includes(pickGenre));
-        if (term) available = available.filter(pick => `${pick.title} ${pick.year} ${pick.genres.join(" ")}`.toLowerCase().includes(term));
-        const rotated = available.length ? [...available.slice(pickOffset % available.length), ...available.slice(0, pickOffset % available.length)] : [];
-        const picks = rotated.slice(0, 12);
-        $("#catalogCount").textContent = `${available.length} ${available.length === 1 ? "film" : "films"} ${available.length ? "to discover" : "match this search"}`;
-        if (!picks.length) { const note = document.createElement("p"); note.className = "section-note"; note.textContent = activeLibrary().length >= PICKS.length && !term ? "You’ve saved every film on this shelf. Add one of your own." : "No films match those filters. Try another genre or search."; grid.append(note); return; }
-        picks.forEach((pick, index) => {
+        if (!tmdbToken) {
+          $("#catalogCount").textContent = "Live catalog connection needed";
+          $("#loadMoreRow").hidden = true;
+          renderEmptyCatalog("Your film index is ready to open", "Connect TMDB once to search its live movie catalog, browse every genre, and load new posters as often as you like.", true);
+          return;
+        }
+        const selectedGenre = tmdbGenres.find(genre => genre.id === pickGenreId);
+        let visibleMovies = catalogMovies.filter(movie => !pickSearchTerm || !selectedGenre || movie.genreIds.includes(selectedGenre.id));
+        if (pickSearchTerm && ["primary_release_date.desc", "primary_release_date.asc", "vote_average.desc", "popularity.desc"].includes(catalogSort)) {
+          const sign = catalogSort.endsWith(".asc") ? 1 : -1;
+          const field = catalogSort.startsWith("primary_release_date") ? "releaseDate" : catalogSort.startsWith("vote_average") ? "voteAverage" : "popularity";
+          visibleMovies.sort((a, b) => (a[field] > b[field] ? 1 : a[field] < b[field] ? -1 : 0) * sign);
+        }
+        $("#catalogCount").textContent = visibleMovies.length
+          ? `Showing ${visibleMovies.length.toLocaleString()} of ${catalogTotalResults.toLocaleString()} films`
+          : catalogLoading ? "Finding films…" : "No films in this result";
+        if (!visibleMovies.length) {
+          if (!catalogLoading) renderEmptyCatalog("No films in this frame", "Try a different search or genre. TMDB adds new films and images to the catalog every day.");
+          $("#loadMoreRow").hidden = true;
+          return;
+        }
+        visibleMovies.forEach((pick, index) => {
+          const alreadySaved = activeLibrary().some(movie => movie.id === pick.id || movie.title.toLowerCase() === pick.title.toLowerCase());
           const card = document.createElement("article"); card.className = "pick-card"; card.style.animationDelay = `${Math.min(index * 24, 200)}ms`;
           const poster = document.createElement("div"); poster.className = "pick-poster"; poster.style.setProperty("--poster-bg", POSTER_BACKGROUNDS[(hashNumber(pick.title) + index) % POSTER_BACKGROUNDS.length]);
-          if (pick.poster) { const img = document.createElement("img"); img.src = pick.poster; img.alt = `Movie poster for ${pick.title}`; img.loading = "lazy"; img.addEventListener("error", () => { img.remove(); poster.classList.add("poster-art-fallback"); }, { once: true }); poster.append(img); }
+          const img = document.createElement("img"); img.src = pick.poster; img.alt = `Movie poster for ${pick.title}`; img.loading = "lazy"; img.addEventListener("error", () => { img.remove(); poster.classList.add("poster-art-fallback"); }, { once: true }); poster.append(img);
           const title = document.createElement("span"); title.className = "pick-title"; title.textContent = pick.title; poster.append(title);
-          const info = document.createElement("div"); info.className = "pick-info"; const year = document.createElement("span"); year.className = "pick-year"; year.textContent = `${pick.year} · ${pick.genres.slice(0, 2).join(" / ")}`; const add = document.createElement("button"); add.type = "button"; add.className = "pick-add"; add.setAttribute("aria-label", `Add ${pick.title} to your watchlist`); add.title = `Add ${pick.title} to watchlist`; add.append(svgIcon("plus")); add.addEventListener("click", () => addPick(pick)); info.append(year, add); card.append(poster, info); grid.append(card);
+          const info = document.createElement("div"); info.className = "pick-info";
+          const meta = document.createElement("div"); meta.className = "pick-meta";
+          const year = document.createElement("span"); year.className = "pick-year"; year.textContent = pick.year || "Release year unknown";
+          const rating = document.createElement("span"); rating.className = "pick-rating"; rating.textContent = pick.voteAverage ? `★ ${pick.voteAverage.toFixed(1)}` : "New to the index"; meta.append(year, rating);
+          const genres = document.createElement("span"); genres.className = "pick-genres"; genres.textContent = pick.genres.join(" · ") || "Genre not listed";
+          const overview = document.createElement("p"); overview.className = "pick-overview"; overview.textContent = pick.overview || "No synopsis has been added to the movie entry yet.";
+          const addRow = document.createElement("div"); addRow.className = "pick-add-row";
+          const addLabel = document.createElement("span"); addLabel.className = "pick-add-label"; addLabel.textContent = alreadySaved ? "Already on your shelf" : "Keep this film";
+          const add = document.createElement("button"); add.type = "button"; add.className = "pick-add"; add.disabled = alreadySaved; add.setAttribute("aria-label", alreadySaved ? `${pick.title} is on your shelf` : `Add ${pick.title} to your watchlist`); add.title = alreadySaved ? "Already on your shelf" : `Add ${pick.title} to watchlist`; add.append(svgIcon(alreadySaved ? "check" : "plus")); if (alreadySaved) add.classList.add("is-added"); add.addEventListener("click", () => addPick(pick));
+          addRow.append(addLabel, add); info.append(meta, genres, overview, addRow); card.append(poster, info); grid.append(card);
         });
+        $("#loadMoreRow").hidden = catalogLoading || catalogPage >= catalogTotalPages || catalogMovies.length >= catalogTotalResults;
+        $("#loadMoreMovies").disabled = catalogLoading;
+      }
+      async function fetchCatalog(page = 1, { append = false, randomize = false } = {}) {
+        if (!tmdbToken) { renderPicks(); return; }
+        const requestId = ++catalogRequestId;
+        catalogLoading = true; catalogError = "";
+        setCatalogStatus(append ? "Loading the next reel…" : "Finding films in the live index…");
+        if (!append && !catalogMovies.length) {
+          const grid = $("#discoverGrid"); grid.replaceChildren();
+          const loading = document.createElement("div"); loading.className = "catalog-empty"; loading.textContent = "The projector is warming up…"; grid.append(loading);
+        }
+        renderPicks();
+        try {
+          const term = pickSearchTerm.trim();
+          const params = { language: "en-US", page: String(page), include_adult: "false" };
+          let endpoint = "/discover/movie";
+          if (term) {
+            endpoint = "/search/movie"; params.query = term;
+          } else {
+            params.sort_by = catalogSort;
+            if (pickGenreId) params.with_genres = String(pickGenreId);
+            if (pickMode === "popular") { params.sort_by = "popularity.desc"; params["vote_count.gte"] = "500"; }
+            if (pickMode === "classics") { params["primary_release_date.lte"] = "1989-12-31"; }
+            if (pickMode === "new") { params["primary_release_date.gte"] = `${new Date().getFullYear() - 4}-01-01`; }
+            if (catalogSort === "vote_average.desc" && pickMode !== "popular") params["vote_count.gte"] = "100";
+          }
+          const data = await requestTmdb(endpoint, params);
+          if (requestId !== catalogRequestId) return;
+          let results = (Array.isArray(data.results) ? data.results : []).map(toCatalogMovie).filter(movie => movie?.poster);
+          const chosenGenre = tmdbGenres.find(genre => genre.id === pickGenreId);
+          if (term && chosenGenre) results = results.filter(movie => movie.genreIds.includes(chosenGenre.id));
+          if (term && pickMode === "classics") results = results.filter(movie => movie.year && movie.year < 1990);
+          if (term && pickMode === "new") results = results.filter(movie => movie.year && movie.year >= new Date().getFullYear() - 4);
+          catalogMovies = append ? [...catalogMovies, ...results.filter(movie => !catalogMovies.some(existing => existing.id === movie.id))] : results;
+          catalogPage = Number(data.page) || page; catalogTotalPages = Math.min(Number(data.total_pages) || 0, 500); catalogTotalResults = Number(data.total_results) || catalogMovies.length;
+          if (!featuredMovie || !append || randomize) featuredMovie = randomize && results.length ? results[Math.floor(Math.random() * results.length)] : results[0] || null;
+          catalogLoading = false; catalogError = ""; setCatalogStatus();
+          buildBrowseGenres(); renderPicks(); renderFeaturePick();
+          if (!results.length && catalogMovies.length === 0) renderEmptyCatalog("No films in this frame", "Try a different search or genre. TMDB adds new films and images to the catalog every day.");
+        } catch (error) {
+          if (requestId !== catalogRequestId) return;
+          catalogLoading = false; catalogError = error.message || "Couldn’t reach TMDB.";
+          setCatalogStatus(catalogError, true); renderPicks();
+          if (!tmdbToken) renderEmptyCatalog("Connect to the movie index", "Your saved shelf is still here. Add a TMDB token to browse live films.", true);
+        }
       }
       function buildBrowseGenres() {
-        const root = $("#browseGenres");
-        ["All", ...GENRES.slice(0, 12)].forEach(genre => {
-          const button = document.createElement("button"); button.type = "button"; button.className = `genre-tab${genre === pickGenre ? " active" : ""}`; button.textContent = genre; button.dataset.genre = genre; button.setAttribute("aria-pressed", String(genre === pickGenre));
-          button.addEventListener("click", () => { pickGenre = genre; $$(".genre-tab").forEach(tab => { const active = tab === button; tab.classList.toggle("active", active); tab.setAttribute("aria-pressed", String(active)); }); renderPicks(); }); root.append(button);
+        const root = $("#browseGenres"); root.replaceChildren();
+        if (!tmdbToken || !tmdbGenres.length) { root.classList.add("hidden"); return; }
+        root.classList.remove("hidden");
+        const options = [{ id: 0, name: "All" }, ...tmdbGenres];
+        options.forEach(genre => {
+          const name = tmdbGenreName(genre.name);
+          const button = document.createElement("button"); button.type = "button"; button.className = `genre-tab${genre.id === pickGenreId ? " active" : ""}`; button.textContent = name; button.dataset.genre = String(genre.id); button.setAttribute("aria-pressed", String(genre.id === pickGenreId));
+          button.addEventListener("click", () => { pickGenreId = genre.id; $$(".genre-tab").forEach(tab => { const active = tab === button; tab.classList.toggle("active", active); tab.setAttribute("aria-pressed", String(active)); }); fetchCatalog(1); }); root.append(button);
         });
       }
-      function render() { renderCollection(); updateStats(); updateCharts(); renderPicks(); renderFeaturePick(); }
       function renderFeaturePick() {
-        const button = $("#featureAdd"); if (!button) return;
-        const saved = activeLibrary().some(movie => movie.title.toLowerCase() === "spirited away");
+        const button = $("#featureAdd"); const poster = $("#featurePoster"); const feature = $(".hero-feature");
+        if (!button || !poster || !feature) return;
+        feature.classList.toggle("poster-art-fallback", !featuredMovie);
+        if (!featuredMovie) {
+          poster.hidden = true; poster.removeAttribute("src");
+          $("#featureTitle").textContent = tmdbToken ? "A film worth finding" : "A film worth finding";
+          $("#featureMeta").textContent = tmdbToken ? "Search or choose a genre below" : "Connect to explore live cinema";
+          $("#featureKicker").textContent = "A LIVING FILM INDEX";
+          $("#featureOrdinal").textContent = "TONIGHT’S PICK";
+          button.disabled = false; button.setAttribute("aria-label", "Connect to discover films"); button.title = "Connect to discover films"; button.replaceChildren(svgIcon("plus"));
+          return;
+        }
+        poster.src = featuredMovie.poster; poster.alt = `Movie poster for ${featuredMovie.title}`; poster.hidden = false;
+        $("#featureTitle").textContent = featuredMovie.title;
+        $("#featureMeta").textContent = [featuredMovie.year, featuredMovie.genres.slice(0, 2).join(" / ")].filter(Boolean).join(" · ") || "A film from TMDB";
+        $("#featureKicker").textContent = featuredMovie.voteAverage ? `TMDB RATING · ${featuredMovie.voteAverage.toFixed(1)}` : "FOUND IN THE FILM INDEX";
+        $("#featureOrdinal").textContent = featuredMovie.year ? `FRAME / ${featuredMovie.year}` : "FRAME SELECTION";
+        const saved = activeLibrary().some(movie => movie.id === featuredMovie.id || movie.title.toLowerCase() === featuredMovie.title.toLowerCase());
         button.disabled = saved; button.classList.toggle("is-added", saved);
-        button.setAttribute("aria-label", saved ? "Spirited Away is on your watchlist" : "Add Spirited Away to your watchlist");
-        button.title = saved ? "Already on your watchlist" : "Add Spirited Away to your watchlist";
+        button.setAttribute("aria-label", saved ? `${featuredMovie.title} is on your shelf` : `Add ${featuredMovie.title} to your watchlist`);
+        button.title = saved ? "Already on your shelf" : `Add ${featuredMovie.title} to your watchlist`;
         button.replaceChildren(svgIcon(saved ? "check" : "plus"));
       }
+      function openTmdbDialog() {
+        $("#tmdbError").textContent = "";
+        $("#tmdbConnectedNotice").classList.toggle("hidden", !tmdbToken);
+        $("#disconnectTmdbButton").classList.toggle("hidden", !tmdbToken);
+        $("#saveTmdbButton").textContent = tmdbToken ? "Update token" : "Connect catalog";
+        tmdbDialog.showModal();
+      }
+      async function connectTmdb(event) {
+        event.preventDefault();
+        const token = safeString($("#tmdbToken").value, 800);
+        if (!token) return;
+        const saveButton = $("#saveTmdbButton"); saveButton.disabled = true; saveButton.textContent = "Checking token…"; $("#tmdbError").textContent = "";
+        try {
+          const data = await requestTmdb("/genre/movie/list", { language: "en-US" }, token);
+          if (!Array.isArray(data.genres) || !data.genres.length) throw new Error("TMDB connected, but no movie genres were returned.");
+          try { localStorage.setItem(TMDB_TOKEN_KEY, token); } catch { throw new Error("This browser could not save the token. Check browser storage settings."); }
+          tmdbToken = token; tmdbGenres = data.genres.filter(genre => GENRES.includes(tmdbGenreName(genre.name)));
+          catalogMovies = []; catalogPage = 0; catalogTotalPages = 0; catalogTotalResults = 0; featuredMovie = null;
+          $("#tmdbToken").value = ""; $("#tmdbSettingsButton").textContent = "TMDB settings";
+          buildBrowseGenres(); closeDialog("tmdbDialog"); toast("TMDB connected. Your live film index is ready.");
+          await fetchCatalog(1);
+        } catch (error) { $("#tmdbError").textContent = error.message || "Couldn’t connect to TMDB."; }
+        finally { saveButton.disabled = false; saveButton.textContent = tmdbToken ? "Update token" : "Connect catalog"; }
+      }
+      function disconnectTmdb() {
+        try { localStorage.removeItem(TMDB_TOKEN_KEY); } catch {}
+        tmdbToken = ""; tmdbGenres = []; catalogMovies = []; catalogPage = 0; catalogTotalPages = 0; catalogTotalResults = 0; featuredMovie = null; catalogRequestId++;
+        $("#tmdbToken").value = ""; $("#tmdbSettingsButton").textContent = "Connect TMDB"; $("#tmdbError").textContent = "";
+        buildBrowseGenres(); renderPicks(); renderFeaturePick(); closeDialog("tmdbDialog"); toast("TMDB disconnected. Your movie shelf stays saved.");
+      }
+      async function loadTmdbCatalog() {
+        try {
+          const data = await requestTmdb("/genre/movie/list", { language: "en-US" });
+          tmdbGenres = (Array.isArray(data.genres) ? data.genres : []).filter(genre => GENRES.includes(tmdbGenreName(genre.name)));
+          $("#tmdbSettingsButton").textContent = "TMDB settings"; buildBrowseGenres(); await fetchCatalog(1);
+        } catch (error) {
+          catalogError = error.message || "Couldn’t reach TMDB.";
+          setCatalogStatus(catalogError, true); renderPicks(); renderFeaturePick();
+        }
+      }
+      async function surprisePick() {
+        if (!tmdbToken) { openTmdbDialog(); return; }
+        const maxPage = Math.max(1, Math.min(catalogTotalPages || 1, 500));
+        const page = Math.floor(Math.random() * maxPage) + 1;
+        await fetchCatalog(page, { randomize: true });
+        if (featuredMovie) toast(`Tonight’s frame: ${featuredMovie.title}`);
+      }
+      function render() { renderCollection(); updateStats(); updateCharts(); renderPicks(); renderFeaturePick(); }
       function toast(message) { const node = document.createElement("div"); node.className = "toast"; node.textContent = message; $("#toastRegion").append(node); window.setTimeout(() => node.remove(), 3200); }
       function openEditor(movie = null, suggested = null) {
         if (sharedSnapshot) return;
@@ -1029,8 +1198,8 @@
       }
       function addPick(pick) {
         if (sharedSnapshot) return;
-        if (activeLibrary().some(m => m.title.toLowerCase() === pick.title.toLowerCase())) { toast("That film is already in your collection."); return; }
-        library.unshift(normalizeMovie({ ...pick, id: crypto.randomUUID(), status: "watchlist", createdAt: new Date().toISOString() })); persist(); render(); toast(`${pick.title} added to your watchlist.`);
+        if (activeLibrary().some(m => m.id === pick.id || m.title.toLowerCase() === pick.title.toLowerCase())) { toast("That film is already in your collection."); return; }
+        library.unshift(normalizeMovie({ ...pick, id: pick.id || crypto.randomUUID(), status: "watchlist", createdAt: new Date().toISOString() })); persist(); render(); toast(`${pick.title} added to your watchlist.`);
       }
       function handleSave(event) {
         event.preventDefault(); if (sharedSnapshot) return;
@@ -1118,24 +1287,30 @@
         $("#syncSummary").textContent = "Saved in this browser";
         $$(".filter-chip").forEach(button => button.addEventListener("click", () => { filter = button.dataset.filter; $$(".filter-chip").forEach(chip => { const active = chip === button; chip.classList.toggle("active", active); chip.setAttribute("aria-pressed", String(active)); }); renderCollection(); }));
         $("#searchInput").addEventListener("input", event => { searchTerm = event.target.value.trim(); renderCollection(); });
-        $("#pickSearch").addEventListener("input", event => { pickSearchTerm = event.target.value.trim(); renderPicks(); });
-        $$(".browse-mode").forEach(button => button.addEventListener("click", () => { pickMode = button.dataset.mode; pickOffset = 0; $$(".browse-mode").forEach(mode => { const active = mode === button; mode.classList.toggle("active", active); mode.setAttribute("aria-pressed", String(active)); }); renderPicks(); }));
+        $("#pickSearch").addEventListener("input", event => { pickSearchTerm = event.target.value.trim(); window.clearTimeout(searchTimer); searchTimer = window.setTimeout(() => fetchCatalog(1), 320); });
+        $$(".browse-mode").forEach(button => button.addEventListener("click", () => { pickMode = button.dataset.mode; $$(".browse-mode").forEach(mode => { const active = mode === button; mode.classList.toggle("active", active); mode.setAttribute("aria-pressed", String(active)); }); fetchCatalog(1); }));
+        $("#browseSort").addEventListener("change", event => { catalogSort = event.target.value; fetchCatalog(1); });
         $("#sortSelect").addEventListener("change", renderCollection);
         $("#addMovieButton").addEventListener("click", () => openEditor());
-        $("#featureAdd").addEventListener("click", () => { const pick = PICKS.find(movie => movie.title === "Spirited Away"); if (pick) addPick(pick); });
-        $("#featurePoster").addEventListener("error", event => { event.currentTarget.hidden = true; }, { once: true });
+        $("#featureAdd").addEventListener("click", () => featuredMovie ? addPick(featuredMovie) : openTmdbDialog());
+        $("#featurePoster").addEventListener("error", event => { event.currentTarget.hidden = true; $(".hero-feature").classList.add("poster-art-fallback"); });
         $("#movieForm").addEventListener("submit", handleSave);
+        $("#tmdbForm").addEventListener("submit", connectTmdb);
+        $("#tmdbSettingsButton").addEventListener("click", openTmdbDialog);
+        $("#disconnectTmdbButton").addEventListener("click", disconnectTmdb);
+        $("#loadMoreMovies").addEventListener("click", () => fetchCatalog(catalogPage + 1, { append: true }));
         $("#deleteMovieButton").addEventListener("click", event => deleteMovie(event.currentTarget.dataset.id));
         $$("[data-close]").forEach(button => button.addEventListener("click", () => closeDialog(button.dataset.close)));
-        [genreDialog, shareDialog].forEach(dialog => dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); }));
+        [genreDialog, tmdbDialog, shareDialog].forEach(dialog => dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); }));
         $("#shareButton").addEventListener("click", () => { if (!activeLibrary().length) { toast("Add a film first, then you can share your shelf."); return; } setShareUI(); shareDialog.showModal(); });
         $("#copySharedLinkButton").addEventListener("click", () => { try { copyText(shareUrlFor()); } catch { toast("This shelf is too large to share as one link."); } });
         $("#copyShareButton").addEventListener("click", () => { const value = $("#shareLink").value; if (value.startsWith("http")) copyText(value); else toast(value); });
         $("#exportButton").addEventListener("click", exportBackup);
         $("#importButton").addEventListener("click", () => $("#importFile").click());
         $("#importFile").addEventListener("change", event => { const file = event.target.files?.[0]; if (file) importBackup(file); });
-        $("#refreshPicksButton").addEventListener("click", () => { pickOffset += 6; renderPicks(); });
+        $("#refreshPicksButton").addEventListener("click", surprisePick);
         $$(".nav-link").forEach(link => link.addEventListener("click", () => { $$(".nav-link").forEach(item => item.classList.toggle("active", item === link)); }));
+        if (tmdbToken) loadTmdbCatalog(); else renderFeaturePick();
       }
       init();
     })();
