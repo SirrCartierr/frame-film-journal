@@ -6,7 +6,7 @@ Frame is a simple movie browser and personal watchlist. It uses a charcoal and d
 
 - Search TMDB’s live catalog of over 1,000 movies.
 - Browse by genre, popularity, rating, and release date; get a random pick.
-- Open any poster for a full movie page with its poster, overview, genre, year, and rating.
+- Open any poster for a movie page with its overview, full cast, ratings, and YouTube trailer.
 - Add, edit, remove, search, filter, and sort movies in your list.
 - Mark movies watched, add favourites and ratings, and write a note.
 - Compare watched films by genre and release era.
@@ -18,6 +18,8 @@ Frame is a simple movie browser and personal watchlist. It uses a charcoal and d
 Create a TMDB account, request API access, and copy the **API Read Access Token** from [TMDB API settings](https://www.themoviedb.org/settings/api). In Frame, choose **Connect TMDB**, paste the token, and connect. The app checks it before saving.
 
 Frame is hosted as a static GitHub Pages app, so it has no private server to hide an API token. The token is stored in this browser only, sent directly to TMDB when loading movie data, and is not included in GitHub, collection backups, or share links. Use your own token on a device you trust. Disconnect it anytime from **TMDB settings**.
+
+IMDb ratings use an optional OMDb key saved in the browser’s **Connect TMDB** settings. Rotten Tomatoes scores may be missing; Popcornmeter access requires a separate Rotten Tomatoes data license. Trailer links come from TMDB’s YouTube videos when available, with a YouTube search link as a fallback.
 
 ## Run locally
 
