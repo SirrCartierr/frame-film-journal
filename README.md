@@ -23,4 +23,4 @@ In the repository, open **Settings → Pages**, choose **Deploy from a branch**,
 
 The share feature encodes a snapshot in the link itself. It is not password-protected; anyone who receives it can view its titles and notes. Shared snapshots do not update when the original collection changes.
 
-Most movie poster images are served by TMDB; In Bruges and The Apartment use Wikipedia image links. Users may also add their own HTTPS poster image links to personal entries. This app is not endorsed or certified by TMDB.
+Most movie poster images are served by TMDB; The Seventh Seal, The Lord of the Rings: The Return of the King, In Bruges, and The Apartment use Wikipedia image links. Users may also add their own HTTPS poster image links to personal entries. This app is not endorsed or certified by TMDB.
