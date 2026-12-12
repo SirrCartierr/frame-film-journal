@@ -1,14 +1,14 @@
 # Frame — a personal film journal
 
-Frame is a responsive movie discovery shelf and personal film journal. It uses a charcoal and deep-red liquid-glass interface with slow moving background waves, and works as a static website.
+Frame is a simple movie browser and personal watchlist. It uses a charcoal and dark-red glass interface with slow moving waves, and works as a static website.
 
 ## Features
 
-- Search and browse TMDB’s live movie catalog instead of relying on a fixed suggestion list.
-- Discover by genre, search titles, sort by popularity, rating, or release date, load more results, and ask for a random film.
-- See current posters, release years, genres, ratings, and short summaries; add a film to your shelf in one click.
-- Add, edit, remove, search, filter, and sort films in your personal shelf.
-- Mark films watched, add favourites and ratings, record the date watched, and write a personal note.
+- Search TMDB’s live catalog of over 1,000 movies.
+- Browse by genre, popularity, rating, and release date; get a random pick.
+- Open any poster for a full movie page with its poster, overview, genre, year, and rating.
+- Add, edit, remove, search, filter, and sort movies in your list.
+- Mark movies watched, add favourites and ratings, and write a note.
 - Compare watched films by genre and release era.
 - Save your collection in this browser, download a JSON backup, and restore it later.
 - Share a read-only snapshot with a link. Anyone with the link can see the titles and notes in that snapshot.
