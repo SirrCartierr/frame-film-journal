@@ -433,6 +433,13 @@
     .catalog-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; color: #847a7d; font-size: 10px; }
     .tmdb-dialog-note { margin: 0; padding: 12px 14px; border: 1px solid rgba(163,59,75,.22); border-radius: 13px; background: rgba(103,29,43,.17); color: #c5b7ba; font-size: 10px; line-height: 1.6; }
     .tmdb-dialog-note a { color: #d6a2a8; }
+    .ratings-settings { display:grid; gap:12px; margin-top:21px; padding-top:20px; border-top:1px solid rgba(255,255,255,.09); }
+    .ratings-settings .ratings-heading { margin:0; }
+    .ratings-settings .ratings-heading h3 { margin:0; color:#eee5e5; font-size:15px; }
+    .ratings-settings .ratings-heading p { margin:5px 0 0; color:#a79c9f; font-size:10px; }
+    .ratings-settings .dialog-actions { margin:0; }
+    .ratings-settings .helper { margin:0; font-size:10px; }
+    .ratings-settings .helper a { color:#d6a2a8; }
     .tmdb-connected { margin: 0; color: #b8c5b9; font-size: 10px; }
     .credits-note { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 20px auto 0; color: #8c8184; font-size: 10px; line-height: 1.55; text-align: left; }
     .tmdb-logo { display: block; width: 78px; height: auto; flex: none; }
@@ -613,14 +620,34 @@
     .detail-meta span + span::before { margin-right:14px; color:#68404a; content:"·"; }
     .detail-overview { max-width:670px; margin:23px 0 0; color:#c5bbbd; font-size:15px; line-height:1.75; }
     .detail-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:26px; }
+    .detail-scores { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:14px; }
+    .detail-score { display:grid; gap:8px; min-height:105px; padding:17px 19px; border:1px solid rgba(255,255,255,.09); border-radius:4px 16px 4px 16px; background:rgba(25,21,23,.44); -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px); }
+    .detail-score span { color:#988d90; font-size:11px; }
+    .detail-score strong { color:#f2e9e9; font-size:23px; font-weight:680; letter-spacing:-.04em; }
+    .detail-score a { width:max-content; color:#b1747c; font-size:10px; text-decoration:none; }
+    .detail-score a:hover { color:#e0a4aa; text-decoration:underline; }
+    .detail-score-note { grid-column:1/-1; margin:0; color:#807679; font-size:10px; line-height:1.5; }
     .detail-panels { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; margin-top:14px; }
+    .detail-cast-panel { margin-top:14px; padding:19px 21px; border:1px solid rgba(255,255,255,.09); border-radius:4px 17px 4px 17px; background:rgba(25,21,23,.4); }
+    .detail-cast-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .detail-cast-heading h2 { margin:0; color:#e9dfe0; font-size:14px; font-weight:650; }
+    .detail-cast-heading span { color:#92888a; font-size:10px; }
+    .detail-cast-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(125px,1fr)); gap:10px; margin-top:15px; }
+    .cast-card { min-width:0; overflow:hidden; border:1px solid rgba(255,255,255,.075); border-radius:3px 12px 3px 12px; background:rgba(5,5,6,.22); }
+    .cast-photo { display:block; width:100%; aspect-ratio:3/4; object-fit:cover; background:linear-gradient(145deg,#421720,#151112); }
+    .cast-photo-fallback { display:grid; width:100%; aspect-ratio:3/4; place-items:center; background:linear-gradient(145deg,#421720,#151112); color:#a77b80; font-size:28px; }
+    .cast-info { padding:9px; }
+    .cast-name, .cast-character { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .cast-name { color:#e9dfe0; font-size:11px; font-weight:650; }
+    .cast-character { margin-top:4px; color:#92888a; font-size:10px; }
+    .detail-cast-empty { margin:15px 0 0; color:#988d90; font-size:12px; }
     .detail-panel { min-height:120px; padding:19px 21px; border:1px solid rgba(255,255,255,.09); border-radius:4px 17px 4px 17px; background:rgba(25,21,23,.4); }
     .detail-panel h2 { margin:0; color:#e9dfe0; font-size:14px; font-weight:650; }
     .detail-panel p { margin:10px 0 0; color:#a99ea1; font-size:13px; line-height:1.65; white-space:pre-wrap; }
     .detail-empty { color:#81777a !important; }
     .detail-error { margin:16px 0 0; color:#c88d93; font-size:12px; }
     @media (max-width:700px) { .detail-hero { grid-template-columns:minmax(120px,.36fr) minmax(0,.64fr); gap:18px; padding:17px; } .detail-overview { margin-top:15px; font-size:13px; } .detail-actions { margin-top:18px; } }
-    @media (max-width:480px) { .detail-hero { grid-template-columns:1fr; } .detail-poster-wrap { width:min(58vw,230px); margin:auto; } .detail-meta { gap:6px 9px; font-size:11px; } .detail-meta span + span::before { margin-right:9px; } .detail-panels { grid-template-columns:1fr; } }
+    @media (max-width:480px) { .detail-hero { grid-template-columns:1fr; } .detail-poster-wrap { width:min(58vw,230px); margin:auto; } .detail-meta { gap:6px 9px; font-size:11px; } .detail-meta span + span::before { margin-right:9px; } .detail-panels { grid-template-columns:1fr; } .detail-scores { gap:7px; } .detail-score { min-height:88px; padding:12px; } .detail-score strong { font-size:19px; } .detail-cast-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   </style>
 </head>
 <body>
@@ -732,9 +759,16 @@
       <button class="detail-back" id="detailBackButton" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m12.5 4.5-5.5 5.5 5.5 5.5M7.5 10h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
       <article class="detail-hero">
         <div class="detail-poster-wrap"><img class="detail-poster hidden" id="detailPoster" alt=""><span class="detail-poster-fallback" id="detailPosterFallback" aria-hidden="true"></span></div>
-        <div class="detail-copy"><p class="detail-eyebrow" id="detailEyebrow">MOVIE DETAILS</p><h1 id="detailTitle">Movie</h1><div class="detail-meta" id="detailMeta"></div><p class="detail-overview" id="detailOverview"></p><div class="detail-actions"><button class="button button-primary" id="detailWatchButton" type="button">Add to watchlist</button><button class="button" id="detailFavoriteButton" type="button">Add favourite</button><button class="button hidden" id="detailEditButton" type="button">Edit</button></div><p class="detail-error hidden" id="detailError" role="status"></p></div>
+        <div class="detail-copy"><p class="detail-eyebrow" id="detailEyebrow">MOVIE DETAILS</p><h1 id="detailTitle">Movie</h1><div class="detail-meta" id="detailMeta"></div><p class="detail-overview" id="detailOverview"></p><div class="detail-actions"><button class="button button-primary" id="detailWatchButton" type="button">Add to watchlist</button><button class="button" id="detailFavoriteButton" type="button">Add favourite</button><button class="button hidden" id="detailEditButton" type="button">Edit</button><a class="button" id="detailTrailerButton" href="https://www.youtube.com/results?search_query=movie+trailer" target="_blank" rel="noreferrer">Watch trailer ↗</a></div><p class="detail-error hidden" id="detailError" role="status"></p></div>
       </article>
+      <section class="detail-scores" aria-label="Movie ratings">
+        <article class="detail-score"><span>IMDb</span><strong id="imdbScore">—</strong><a id="imdbScoreLink" href="#" target="_blank" rel="noreferrer">IMDb ↗</a></article>
+        <article class="detail-score"><span>Rotten Tomatoes</span><strong id="tomatometerScore">—</strong><a id="tomatometerLink" href="#" target="_blank" rel="noreferrer">Tomatometer ↗</a></article>
+        <article class="detail-score"><span>Popcornmeter</span><strong id="popcornmeterScore">—</strong><a id="popcornmeterLink" href="#" target="_blank" rel="noreferrer">Audience ↗</a></article>
+        <p class="detail-score-note" id="ratingSourceNote">Ratings load when a ratings key is added.</p>
+      </section>
       <div class="detail-panels"><section class="detail-panel"><h2>My note</h2><p id="detailNote" class="detail-empty">Add a note after you watch.</p></section><section class="detail-panel"><h2>My rating</h2><p id="detailRating" class="detail-empty">Not rated</p></section></div>
+      <section class="detail-cast-panel"><div class="detail-cast-heading"><h2>Cast</h2><span id="detailCastCount"></span></div><div class="detail-cast-grid" id="detailCast"></div><p class="detail-cast-empty hidden" id="detailCastEmpty">Cast will appear here.</p></section>
     </section>
 
     <footer class="footer"><span><strong>frame</strong> · Your movie list</span><span><span id="syncSummary">Saved in this browser</span> · <a href="#collection">My list ↑</a></span></footer>
@@ -773,6 +807,13 @@
         </div>
         <div class="dialog-actions"><button class="button hidden" id="disconnectTmdbButton" type="button">Disconnect</button><div class="dialog-actions-right"><button class="button" type="button" data-close="tmdbDialog">Cancel</button><button class="button button-primary" id="saveTmdbButton" type="submit">Connect catalog</button></div></div>
       </form>
+      <form id="ratingsForm" class="ratings-settings">
+        <div class="dialog-heading ratings-heading"><div><h3>IMDb ratings</h3><p>Connect a free OMDb key. It stays in this browser.</p></div></div>
+        <p class="tmdb-dialog-note">Use for personal projects. Free tier: 1,000 requests per day.</p>
+        <div class="field field-full"><label for="omdbToken">OMDb API key</label><input id="omdbToken" name="key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste key"></div>
+        <div class="dialog-actions"><span class="tmdb-connected hidden" id="omdbConnectedNotice">Ratings key saved.</span><div class="dialog-actions-right"><button class="button hidden" id="disconnectOmdbButton" type="button">Remove key</button><button class="button button-primary" id="saveOmdbButton" type="submit">Save key</button></div></div>
+        <p class="helper">Get a key from <a href="https://www.omdbapi.com/apikey.aspx?at=freeAcct" target="_blank" rel="noreferrer">OMDb ↗</a>. <a href="https://www.rottentomatoes.com/help_desk/licensing" target="_blank" rel="noreferrer">Request Rotten Tomatoes access ↗</a> for Popcornmeter data.</p>
+      </form>
     </div>
   </dialog>
 
@@ -796,6 +837,7 @@
       "use strict";
       const STORAGE_KEY = "frame-film-journal-v1";
       const TMDB_TOKEN_KEY = "frame-film-journal-tmdb-token-v1";
+      const OMDB_TOKEN_KEY = "frame-film-journal-omdb-token-v1";
       const GENRES = ["Action", "Adventure", "Animation", "Comedy", "Crime", "Documentary", "Drama", "Family", "Fantasy", "History", "Horror", "Music", "Mystery", "Romance", "Sci-fi", "TV Movie", "Thriller", "War", "Western"];
       const GENRE_COLORS = ["#b85a66", "#8d4251", "#b27454", "#98764e", "#c58c78", "#7b646b", "#be6f80", "#9d6870", "#9e8565", "#9c7059", "#835561", "#b58b65", "#ba8e6f", "#a64b58", "#d09b91", "#846a68", "#6f6464", "#a3746c", "#c4a976"];
       const POSTER_BACKGROUNDS = [
@@ -826,6 +868,7 @@
       let pickMode = "all";
       let pickGenreId = 0;
       let tmdbToken = readTmdbToken();
+      let omdbToken = readOmdbToken();
       let tmdbGenres = [];
       let catalogMovies = [];
       let catalogPage = 0;
@@ -844,6 +887,8 @@
       let activeDetailMovie = null;
       let detailRequestId = 0;
       const detailMovieCache = new Map();
+      const detailDataCache = new Map();
+      const ratingsCache = new Map();
 
       function safeString(value, max = 800) { return typeof value === "string" ? value.trim().slice(0, max) : ""; }
       function normalizeMovie(raw) {
@@ -1013,6 +1058,9 @@
       function readTmdbToken() {
         try { return localStorage.getItem(TMDB_TOKEN_KEY) || ""; } catch { return ""; }
       }
+      function readOmdbToken() {
+        try { return localStorage.getItem(OMDB_TOKEN_KEY) || ""; } catch { return ""; }
+      }
       function tmdbGenreName(name) { return name === "Science Fiction" ? "Sci-fi" : name; }
       function toCatalogMovie(raw) {
         const title = safeString(raw?.title, 100);
@@ -1079,32 +1127,108 @@
         $("#detailError").classList.add("hidden"); $("#detailError").textContent = "";
         $("#detailWatchButton").dataset.id = saved?.id || routeId || "";
         document.title = hasMovie ? movie.title + " · Frame" : "Movie details · Frame";
+        $("#detailTrailerButton").href = "https://www.youtube.com/results?search_query=" + encodeURIComponent((movie?.title || "movie") + " official trailer");
+        $("#detailTrailerButton").textContent = "Find trailer on YouTube ↗";
+        $("#imdbScore").textContent = "—"; $("#tomatometerScore").textContent = "—"; $("#popcornmeterScore").textContent = "—";
+        $("#imdbScoreLink").href = "#"; $("#tomatometerLink").href = "#"; $("#popcornmeterLink").href = "#";
+        $("#ratingSourceNote").textContent = omdbToken ? "Ratings load when available." : "Add an OMDb key in settings for IMDb.";
+      }
+      function renderTrailer(videos, movie) {
+        const trailer = (Array.isArray(videos) ? videos : [])
+          .filter(video => video.site === "YouTube" && video.key)
+          .sort((a, b) => Number(b.type === "Trailer") - Number(a.type === "Trailer") || Number(b.official) - Number(a.official))[0];
+        const button = $("#detailTrailerButton");
+        if (trailer) { button.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(trailer.key); button.textContent = "Watch trailer ↗"; }
+        else { button.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent((movie?.title || "movie") + " official trailer"); button.textContent = "Find trailer on YouTube ↗"; }
+      }
+      function renderCast(cast) {
+        const root = $("#detailCast"); root.replaceChildren();
+        const list = Array.isArray(cast) ? cast : [];
+        $("#detailCastCount").textContent = list.length ? list.length + " actors" : "";
+        $("#detailCastEmpty").classList.toggle("hidden", list.length > 0);
+        $("#detailCastEmpty").textContent = tmdbToken ? "No cast listed." : "Connect TMDB to load cast.";
+        list.forEach(person => {
+          const card = document.createElement("article"); card.className = "cast-card";
+          if (person.profile_path) {
+            const image = document.createElement("img"); image.className = "cast-photo"; image.src = "https://image.tmdb.org/t/p/w185" + person.profile_path; image.alt = person.name || "Cast member"; image.loading = "lazy";
+            image.addEventListener("error", () => { const fallback = document.createElement("div"); fallback.className = "cast-photo-fallback"; fallback.textContent = (person.name || "?").slice(0, 1).toUpperCase(); image.replaceWith(fallback); }, { once: true }); card.append(image);
+          } else {
+            const fallback = document.createElement("div"); fallback.className = "cast-photo-fallback"; fallback.textContent = (person.name || "?").slice(0, 1).toUpperCase(); card.append(fallback);
+          }
+          const info = document.createElement("div"); info.className = "cast-info";
+          const name = document.createElement("span"); name.className = "cast-name"; name.textContent = person.name || "Unknown";
+          const role = document.createElement("span"); role.className = "cast-character"; role.textContent = person.character || "Cast";
+          info.append(name, role); card.append(info); root.append(card);
+        });
+      }
+      async function requestOmdbRatings(imdbId) {
+        const query = new URLSearchParams({ apikey: omdbToken, i: imdbId, tomatoes: "true", r: "json" });
+        const response = await fetch("https://www.omdbapi.com/?" + query, { headers: { Accept: "application/json" }, credentials: "omit" });
+        if (!response.ok) throw new Error("Couldn’t load ratings.");
+        const data = await response.json();
+        if (data.Response === "False") throw new Error(data.Error || "Couldn’t load ratings.");
+        return data;
+      }
+      function renderRatings(data, movie, imdbId) {
+        const ratings = Array.isArray(data?.Ratings) ? data.Ratings : [];
+        const rtCritic = ratings.find(item => /rotten tomatoes/i.test(item.Source || "") && !/audience|popcorn/i.test(item.Source || ""));
+        const rtAudience = ratings.find(item => /audience|popcorn/i.test(item.Source || ""))?.Value || data?.popcornmeter || "";
+        const imdb = data?.imdbRating && data.imdbRating !== "N/A" ? data.imdbRating + "/10" : "—";
+        $("#imdbScore").textContent = imdb;
+        if (imdbId) $("#imdbScoreLink").href = "https://www.imdb.com/title/" + encodeURIComponent(imdbId) + "/";
+        const rtSearch = "https://www.rottentomatoes.com/search?search=" + encodeURIComponent(data?.Title || movie?.title || "");
+        const rtLink = /^https:\/\/www\.rottentomatoes\.com\//i.test(data?.tomatoURL || "") ? data.tomatoURL : rtSearch;
+        const criticScore = rtCritic?.Value || (data?.tomatoMeter && data.tomatoMeter !== "N/A" ? data.tomatoMeter + "%" : "");
+        const audienceScore = rtAudience !== "" && rtAudience !== "N/A" ? String(rtAudience).includes("%") ? String(rtAudience) : String(rtAudience) + "%" : "";
+        $("#tomatometerScore").textContent = criticScore || "—";
+        $("#popcornmeterScore").textContent = audienceScore || "—";
+        $("#tomatometerLink").href = rtLink; $("#popcornmeterLink").href = rtLink;
+        $("#ratingSourceNote").textContent = "IMDb and available Rotten Tomatoes scores · OMDb. Missing scores need a separate RT data license.";
       }
       async function showMovieRoute(routeId) {
         const requestId = ++detailRequestId;
         const key = String(routeId || "");
         let movie = detailMovieFromLibrary(key, detailMovieCache.get(key) || null);
+        let rawDetails = null;
         let loadError = "";
-        if ((!movie?.title || !movie.overview) && tmdbToken) {
-          const numericId = Number(movie?.tmdbId) || Number(key.replace(/^tmdb-/, ""));
-          if (Number.isFinite(numericId) && numericId > 0) {
-            $("#detailTitle").textContent = "Loading…";
-            $("#detailOverview").textContent = "";
+        const numericId = Number(movie?.tmdbId) || Number(key.replace(/^tmdb-/, ""));
+        if (Number.isFinite(numericId) && numericId > 0) rawDetails = detailDataCache.get(numericId) || null;
+        if (!rawDetails && tmdbToken && Number.isFinite(numericId) && numericId > 0) {
+          $("#detailTitle").textContent = "Loading…";
+          $("#detailOverview").textContent = "";
             try {
-              const raw = await requestTmdb("/movie/" + numericId, { language: "en-US" });
+              rawDetails = await requestTmdb("/movie/" + numericId, { language: "en-US", append_to_response: "credits,videos,external_ids" });
               if (requestId !== detailRequestId) return;
-              const catalog = toCatalogMovie({ ...raw, genre_ids: (raw.genres || []).map(genre => genre.id) });
-              if (catalog) catalog.genres = [...new Set((raw.genres || []).map(genre => tmdbGenreName(genre.name)).filter(name => GENRES.includes(name)))];
-              movie = detailMovieFromLibrary(key, catalog);
-              if (movie) detailMovieCache.set(key, movie);
+              detailDataCache.set(numericId, rawDetails);
             } catch (error) {
               if (requestId !== detailRequestId) return;
               loadError = error.message || "Couldn’t load details.";
             }
-          }
+        }
+        if (rawDetails) {
+          const catalog = toCatalogMovie({ ...rawDetails, genre_ids: (rawDetails.genres || []).map(genre => genre.id) });
+          if (catalog) catalog.genres = [...new Set((rawDetails.genres || []).map(genre => tmdbGenreName(genre.name)).filter(name => GENRES.includes(name)))];
+          movie = detailMovieFromLibrary(key, catalog);
+          if (movie) detailMovieCache.set(key, movie);
         }
         if (requestId !== detailRequestId) return;
         renderMovieDetails(movie, key);
+        renderCast(rawDetails?.credits?.cast);
+        renderTrailer(rawDetails?.videos?.results, movie);
+        const imdbId = rawDetails?.external_ids?.imdb_id || "";
+        if (omdbToken && imdbId) {
+          $("#ratingSourceNote").textContent = "Loading ratings…";
+          try {
+            const ratings = ratingsCache.get(imdbId) || await requestOmdbRatings(imdbId);
+            if (requestId !== detailRequestId) return;
+            ratingsCache.set(imdbId, ratings); renderRatings(ratings, movie, imdbId);
+          } catch (error) {
+            if (requestId !== detailRequestId) return;
+            $("#ratingSourceNote").textContent = error.message || "Couldn’t load ratings. Check the OMDb key in settings.";
+          }
+        } else if (imdbId) {
+          $("#imdbScoreLink").href = "https://www.imdb.com/title/" + encodeURIComponent(imdbId) + "/";
+        }
         if (loadError) { $("#detailError").textContent = loadError; $("#detailError").classList.remove("hidden"); }
         if (!movie?.title) {
           $("#detailTitle").textContent = "Movie not found";
@@ -1117,7 +1241,6 @@
         $("main").classList.toggle("hidden", isMoviePage);
         $("#movieDetailPage").classList.toggle("hidden", !isMoviePage);
         $(".footer").classList.toggle("hidden", isMoviePage);
-        $(".credits-note").classList.toggle("hidden", isMoviePage);
         $$(".nav-link").forEach(link => link.classList.toggle("active", !isMoviePage && link.getAttribute("href") === (location.hash || "#discover")));
         if (match) {
           let id = match[1];
@@ -1278,6 +1401,10 @@
         $("#tmdbConnectedNotice").classList.toggle("hidden", !tmdbToken);
         $("#disconnectTmdbButton").classList.toggle("hidden", !tmdbToken);
         $("#saveTmdbButton").textContent = tmdbToken ? "Update token" : "Connect catalog";
+        $("#omdbToken").value = "";
+        $("#omdbConnectedNotice").classList.toggle("hidden", !omdbToken);
+        $("#disconnectOmdbButton").classList.toggle("hidden", !omdbToken);
+        $("#saveOmdbButton").textContent = omdbToken ? "Update key" : "Save key";
         tmdbDialog.showModal();
       }
       async function connectTmdb(event) {
@@ -1299,9 +1426,26 @@
       }
       function disconnectTmdb() {
         try { localStorage.removeItem(TMDB_TOKEN_KEY); } catch {}
-        tmdbToken = ""; tmdbGenres = []; catalogMovies = []; catalogPage = 0; catalogTotalPages = 0; catalogTotalResults = 0; featuredMovie = null; catalogRequestId++;
+        tmdbToken = ""; tmdbGenres = []; catalogMovies = []; catalogPage = 0; catalogTotalPages = 0; catalogTotalResults = 0; featuredMovie = null; catalogRequestId++; detailDataCache.clear();
         $("#tmdbToken").value = ""; $("#tmdbSettingsButton").textContent = "Connect TMDB"; $("#tmdbError").textContent = "";
         buildBrowseGenres(); renderPicks(); renderFeaturePick(); closeDialog("tmdbDialog"); toast("TMDB disconnected. Your movie shelf stays saved.");
+      }
+      function saveOmdbKey(event) {
+        event.preventDefault();
+        const key = safeString($("#omdbToken").value, 200);
+        if (!key) return;
+        try { localStorage.setItem(OMDB_TOKEN_KEY, key); }
+        catch { toast("This browser couldn’t save the key."); return; }
+        omdbToken = key; ratingsCache.clear(); $("#omdbToken").value = "";
+        $("#omdbConnectedNotice").classList.remove("hidden"); $("#disconnectOmdbButton").classList.remove("hidden"); $("#saveOmdbButton").textContent = "Update key";
+        toast("Ratings key saved in this browser.");
+        refreshCurrentDetail();
+      }
+      function disconnectOmdb() {
+        try { localStorage.removeItem(OMDB_TOKEN_KEY); } catch {}
+        omdbToken = ""; ratingsCache.clear(); $("#omdbToken").value = "";
+        $("#omdbConnectedNotice").classList.add("hidden"); $("#disconnectOmdbButton").classList.add("hidden"); $("#saveOmdbButton").textContent = "Save key";
+        toast("Ratings key removed."); refreshCurrentDetail();
       }
       async function loadTmdbCatalog() {
         try {
@@ -1368,7 +1512,7 @@
         if (sharedSnapshot || !id) return;
         const movie = library.find(m => m.id === id && !m.deletedAt); if (!movie) return;
         if (!window.confirm(`Remove “${movie.title}” from your collection?`)) return;
-        movie.deletedAt = new Date().toISOString(); persist(); render(); closeDialog("movieDialog"); toast("Film removed from your collection.");
+        movie.deletedAt = new Date().toISOString(); persist(); render(); closeDialog("movieDialog"); refreshCurrentDetail(); toast("Film removed from your collection.");
       }
       function encodeBase64Url(value) {
         const bytes = new TextEncoder().encode(value); let binary = "";
@@ -1462,8 +1606,10 @@
         $("#featurePoster").addEventListener("error", event => { event.currentTarget.hidden = true; $(".hero-feature").classList.add("poster-art-fallback"); });
         $("#movieForm").addEventListener("submit", handleSave);
         $("#tmdbForm").addEventListener("submit", connectTmdb);
+        $("#ratingsForm").addEventListener("submit", saveOmdbKey);
         $("#tmdbSettingsButton").addEventListener("click", openTmdbDialog);
         $("#disconnectTmdbButton").addEventListener("click", disconnectTmdb);
+        $("#disconnectOmdbButton").addEventListener("click", disconnectOmdb);
         $("#loadMoreMovies").addEventListener("click", () => fetchCatalog(catalogPage + 1, { append: true }));
         $("#deleteMovieButton").addEventListener("click", event => deleteMovie(event.currentTarget.dataset.id));
         $$("[data-close]").forEach(button => button.addEventListener("click", () => closeDialog(button.dataset.close)));
