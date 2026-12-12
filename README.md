@@ -1,6 +1,6 @@
 # Frame — a personal film journal
 
-Frame is a small, responsive movie watchlist and film journal. It runs as a static website with no account, API key, build step, or external JavaScript dependency.
+Frame is a responsive movie watchlist and film journal with a charcoal glass interface. It runs as a static website; account sync is optional and uses a Supabase project that you own.
 
 ## Features
 
@@ -10,11 +10,13 @@ Frame is a small, responsive movie watchlist and film journal. It runs as a stat
 - See watched-film charts by genre and release era.
 - Save the collection in the current browser, export a JSON backup, and restore it later.
 - Share a read-only snapshot with a link. Anyone with the link can see the film titles and personal notes in that snapshot.
-- Browse a small, built-in shelf of film suggestions without an external movie API.
+- Browse and search a curated film shelf, filter by genre or collection, and add suggestions to your watchlist.
+- Sign up or sign in with Supabase Auth and sync a personal copy across devices. Each account’s rows are protected by row level security.
+- Continue using the browser-saved shelf when cloud sync is not configured or the device is offline.
 
 ## Run locally
 
-Open `index.html` in a modern browser. The app stores its editable collection in that browser's local storage. Data does not automatically sync between devices or browsers.
+Open `index.html` in a modern browser. The app stores its editable collection in that browser's local storage. To enable accounts and cross-device sync, follow [`supabase/SETUP.md`](supabase/SETUP.md) and run [`supabase/setup.sql`](supabase/setup.sql) in your Supabase project.
 
 ## Publish with GitHub Pages
 
@@ -24,4 +26,4 @@ In the repository, open **Settings → Pages**, choose **Deploy from a branch**,
 
 The share feature encodes a snapshot in the link itself. The link is not password-protected; anyone who receives it can view the titles and notes it contains. Shared snapshots do not update when the original collection changes. Do not put anything in a note that you would not want included in a shared link.
 
-Film titles and release years in the suggestion shelf are examples only. Poster artwork is generated with CSS unless you add your own HTTPS image link.
+The suggestions are a curated catalog, and its poster images are served by TMDB. Users may also add their own HTTPS poster image links to personal entries. See the account setup guide for cloud sync configuration; do not put a Supabase service-role or secret key in the browser app.
