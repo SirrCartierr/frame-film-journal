@@ -727,8 +727,11 @@
           if (!Array.isArray(decoded) || decoded.length > 500) throw new Error("Invalid shared shelf");
           sharedSnapshot = decoded.map(normalizeMovie).filter(Boolean); library = sharedSnapshot;
           document.body.classList.add("shared-mode"); $("#sharedBanner").classList.remove("hidden");
-          $("#collection-title").textContent = "A shared shelf"; $("#addMovieButton").classList.add("hidden"); $("#exportButton").classList.add("hidden"); $("#importButton").classList.add("hidden"); $("#discover").classList.add("hidden");
-          $(".library-toolbar").classList.add("hidden"); $("#collectionCount").textContent = `${library.length} films`;
+          const collectionHeading = $("#collection-title");
+          if (collectionHeading.firstChild) collectionHeading.firstChild.textContent = "A shared shelf ";
+          else collectionHeading.prepend(document.createTextNode("A shared shelf "));
+          $("#addMovieButton").classList.add("hidden"); $("#exportButton").classList.add("hidden"); $("#importButton").classList.add("hidden"); $("#discover").classList.add("hidden");
+          $(".library-toolbar").classList.add("hidden");
         } catch { toast("This share link looks incomplete or invalid."); }
       }
       async function copyText(value) {
