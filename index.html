@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9edf3">
+  <meta name="description" content="A personal film journal for the movies you want to watch, the ones you love, and why they stay with you.">
+  <title>Frame — your personal film journal</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1a1d25;
+      --ink-soft: #515866;
+      --muted: #7e8591;
+      --line: rgba(54, 65, 85, .11);
+      --glass: rgba(255, 255, 255, .57);
+      --glass-strong: rgba(255, 255, 255, .78);
+      --accent: #596cf5;
+      --accent-dark: #4656d7;
+      --lavender: #a89bff;
+      --mint: #9de2d5;
+      --rose: #f5b8c7;
+      --shadow: 0 24px 70px rgba(71, 82, 112, .11), inset 0 1px 0 rgba(255,255,255,.82);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --max: 1440px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 105px; }
+    body {
+      min-width: 320px; min-height: 100vh; margin: 0; color: var(--ink);
+      background:
+        radial-gradient(ellipse at 10% 5%, rgba(206, 218, 255, .85), transparent 32%),
+        radial-gradient(ellipse at 91% 18%, rgba(235, 214, 255, .75), transparent 31%),
+        radial-gradient(ellipse at 54% 79%, rgba(197, 239, 229, .66), transparent 37%),
+        linear-gradient(145deg, #eef1f5 0%, #e8ebf1 46%, #e9edf0 100%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid rgba(89,108,245,.42); outline-offset: 3px; }
+    a { color: inherit; }
+    .app-shell { width: min(var(--max), 100% - 64px); margin: 0 auto; padding: 22px 0 56px; }
+    .glass {
+      border: 1px solid rgba(255,255,255,.7);
+      background: var(--glass);
+      box-shadow: var(--shadow);
+      -webkit-backdrop-filter: blur(26px) saturate(150%);
+      backdrop-filter: blur(26px) saturate(150%);
+    }
+    .topbar { position: sticky; z-index: 10; top: 12px; display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 18px; padding: 10px 14px 10px 20px; border-radius: 23px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgba(255,255,255,.9); border-radius: 13px; background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(217,224,255,.68)); box-shadow: 0 5px 15px rgba(82,95,180,.13), inset 0 1px 0 white; color: var(--accent); font-size: 18px; font-weight: 750; letter-spacing: -.08em; }
+    .brand-name { display: block; font-size: 15px; font-weight: 760; letter-spacing: -.04em; }
+    .brand-caption { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; font-weight: 570; letter-spacing: .11em; text-transform: uppercase; }
+    .topnav { display: flex; align-items: center; gap: 9px; }
+    .nav-link { padding: 10px 13px; border-radius: 999px; color: #6d7482; font-size: 13px; font-weight: 620; text-decoration: none; transition: background .2s, color .2s; }
+    .nav-link:hover { background: rgba(255,255,255,.58); color: var(--ink); }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 8px; padding: 0 15px; border: 1px solid rgba(255,255,255,.78); border-radius: 999px; background: rgba(255,255,255,.46); box-shadow: inset 0 1px 0 rgba(255,255,255,.75); color: #424957; cursor: pointer; font-size: 12px; font-weight: 680; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-1px); background: rgba(255,255,255,.82); box-shadow: 0 7px 20px rgba(61,72,106,.1), inset 0 1px 0 white; }
+    .button-primary { border-color: rgba(255,255,255,.28); background: linear-gradient(140deg, #7180ff, #5668eb 65%, #4f60dc); box-shadow: 0 8px 19px rgba(83,99,230,.23), inset 0 1px 0 rgba(255,255,255,.38); color: #fff; }
+    .button-primary:hover { background: linear-gradient(140deg, #6373f9, #4c5edc); box-shadow: 0 10px 24px rgba(83,99,230,.3), inset 0 1px 0 rgba(255,255,255,.38); }
+    .button svg, .icon { width: 16px; height: 16px; flex: none; }
+    .button-small { min-height: 35px; padding-inline: 12px; font-size: 11px; }
+    .hero { position: relative; display: grid; min-height: 315px; grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr); align-items: center; gap: 32px; margin-top: 28px; padding: 42px 48px; overflow: hidden; border-radius: 32px; }
+    .hero::before { position: absolute; top: -190px; right: -80px; width: 510px; height: 510px; border: 1px solid rgba(255,255,255,.63); border-radius: 50%; background: radial-gradient(circle at 40% 38%, rgba(255,255,255,.55), rgba(255,255,255,.04) 60%, transparent 68%); box-shadow: inset 0 0 70px rgba(255,255,255,.2), 0 0 0 28px rgba(255,255,255,.11), 0 0 0 58px rgba(255,255,255,.065); content: ""; pointer-events: none; }
+    .hero::after { position: absolute; right: 18%; bottom: -240px; width: 390px; height: 390px; border-radius: 50%; background: rgba(185,213,255,.45); filter: blur(2px); content: ""; pointer-events: none; }
+    .hero-copy, .hero-orbit { position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 17px; color: #6973b4; font-size: 11px; font-weight: 720; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg, #9aa6ff, #6a7bf1); box-shadow: 0 0 0 4px rgba(111,127,243,.1); }
+    h1 { max-width: 700px; margin: 0; font-size: clamp(38px, 5.4vw, 69px); font-weight: 720; letter-spacing: -.075em; line-height: .98; }
+    h1 span { color: #6573df; }
+    .hero-description { max-width: 585px; margin: 18px 0 0; color: #666e7d; font-size: 15px; line-height: 1.7; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
+    .hero-orbit { display: grid; min-height: 207px; place-items: center; }
+    .orbit-ring { position: absolute; width: 196px; height: 196px; border: 1px solid rgba(255,255,255,.72); border-radius: 50%; box-shadow: 0 0 0 13px rgba(255,255,255,.16), 0 0 0 27px rgba(255,255,255,.1); }
+    .orbit-ring::before, .orbit-ring::after { position: absolute; border: 1px solid rgba(255,255,255,.45); border-radius: 50%; content: ""; inset: 19px; }
+    .orbit-ring::after { inset: 43px; }
+    .orbit-center { position: relative; display: grid; width: 113px; height: 113px; place-items: center; border: 1px solid rgba(255,255,255,.84); border-radius: 36px; background: linear-gradient(150deg, rgba(255,255,255,.86), rgba(224,230,255,.47)); box-shadow: 0 16px 35px rgba(85,98,155,.16), inset 0 1px 0 white; color: var(--accent); transform: rotate(-8deg); }
+    .orbit-center svg { width: 52px; height: 52px; transform: rotate(8deg); }
+    .orbit-label { position: absolute; right: -10px; bottom: 4px; padding: 9px 13px; border: 1px solid rgba(255,255,255,.78); border-radius: 999px; background: rgba(255,255,255,.63); box-shadow: 0 8px 20px rgba(70,81,119,.11); color: #60697a; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .stats-row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 15px; }
+    .stat-card { display: flex; min-height: 92px; align-items: center; gap: 14px; padding: 17px 20px; border-radius: 20px; }
+    .stat-icon { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border: 1px solid rgba(255,255,255,.9); border-radius: 14px; background: linear-gradient(145deg, rgba(255,255,255,.9), rgba(222,228,255,.6)); color: #7280e8; box-shadow: 0 5px 14px rgba(80,93,162,.1); }
+    .stat-icon svg { width: 18px; height: 18px; }
+    .stat-value { display: block; font-size: 23px; font-weight: 740; letter-spacing: -.055em; line-height: 1; }
+    .stat-label { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; font-weight: 570; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin: 0 0 16px; }
+    .section-kicker { margin: 0 0 6px; color: #7780b9; font-size: 10px; font-weight: 740; letter-spacing: .13em; text-transform: uppercase; }
+    .section-heading h2 { margin: 0; font-size: 24px; font-weight: 710; letter-spacing: -.055em; }
+    .section-note { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .main-grid { display: grid; grid-template-columns: minmax(0, 1.58fr) minmax(290px, .72fr); align-items: start; gap: 16px; margin-top: 31px; }
+    .panel { border-radius: var(--radius-lg); }
+    .library-panel { padding: 25px; }
+    .library-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+    .filter-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-chip { min-height: 34px; padding: 0 12px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: #717887; cursor: pointer; font-size: 11px; font-weight: 660; transition: all .2s ease; }
+    .filter-chip:hover { background: rgba(255,255,255,.52); color: var(--ink); }
+    .filter-chip.active { border-color: rgba(255,255,255,.76); background: rgba(255,255,255,.76); box-shadow: 0 3px 9px rgba(71,82,112,.07), inset 0 1px 0 white; color: #4656d7; }
+    .search-row { display: flex; gap: 9px; }
+    .search-wrap { position: relative; flex: 1; }
+    .search-wrap svg { position: absolute; top: 50%; left: 14px; width: 16px; height: 16px; color: #9097a3; transform: translateY(-50%); pointer-events: none; }
+    .search-input, .sort-select { width: 100%; height: 42px; border: 1px solid rgba(255,255,255,.74); border-radius: 14px; background: rgba(255,255,255,.45); box-shadow: inset 0 1px 0 rgba(255,255,255,.68); color: var(--ink); font-size: 12px; }
+    .search-input { padding: 0 14px 0 39px; }
+    .search-input::placeholder { color: #969ca7; }
+    .sort-select { width: auto; min-width: 137px; padding: 0 29px 0 12px; cursor: pointer; }
+    .movie-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+    .movie-card { min-width: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.77); border-radius: 20px; background: rgba(255,255,255,.47); box-shadow: 0 7px 20px rgba(70,82,112,.07), inset 0 1px 0 rgba(255,255,255,.84); transition: transform .22s ease, box-shadow .22s ease; }
+    .movie-card:hover { transform: translateY(-3px); box-shadow: 0 14px 27px rgba(70,82,112,.13), inset 0 1px 0 rgba(255,255,255,.9); }
+    .poster { position: relative; display: grid; min-height: 184px; place-items: center; overflow: hidden; background: var(--poster-bg, linear-gradient(145deg,#aab8ff,#dbb8d0 58%,#f4d7bb)); isolation: isolate; }
+    .poster::before { position: absolute; z-index: -1; inset: 0; background: radial-gradient(circle at 22% 22%, rgba(255,255,255,.62), transparent 28%), linear-gradient(180deg, transparent 35%, rgba(14,19,36,.53)); content: ""; }
+    .poster::after { position: absolute; z-index: -1; right: -21px; bottom: -60px; width: 155px; height: 155px; border: 1px solid rgba(255,255,255,.27); border-radius: 50%; box-shadow: 0 0 0 16px rgba(255,255,255,.08), 0 0 0 33px rgba(255,255,255,.055); content: ""; }
+    .poster img { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .poster-title { max-width: 84%; margin-top: 26px; color: white; font-size: 19px; font-weight: 760; letter-spacing: -.05em; line-height: 1.04; text-align: center; text-shadow: 0 2px 13px rgba(18,21,37,.42); }
+    .poster-year { position: absolute; bottom: 12px; left: 14px; color: rgba(255,255,255,.86); font-size: 9px; font-weight: 750; letter-spacing: .14em; text-shadow: 0 1px 7px rgba(18,21,37,.5); }
+    .poster-topline { position: absolute; top: 11px; left: 12px; padding: 5px 8px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; background: rgba(255,255,255,.18); color: #fff; font-size: 8px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    .favorite-toggle { position: absolute; top: 9px; right: 9px; display: grid; width: 31px; height: 31px; place-items: center; border: 1px solid rgba(255,255,255,.54); border-radius: 50%; background: rgba(255,255,255,.4); color: white; cursor: pointer; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: transform .18s, background .18s; }
+    .favorite-toggle:hover { transform: scale(1.08); background: rgba(255,255,255,.68); }
+    .favorite-toggle.is-favorite { color: #f06f8b; }
+    .favorite-toggle svg { width: 15px; height: 15px; }
+    .movie-content { padding: 13px 14px 14px; }
+    .movie-title-row { display: flex; align-items: start; justify-content: space-between; gap: 7px; }
+    .movie-title { min-width: 0; margin: 0; overflow: hidden; font-size: 14px; font-weight: 720; letter-spacing: -.035em; text-overflow: ellipsis; white-space: nowrap; }
+    .movie-year { flex: none; padding-top: 2px; color: #9298a2; font-size: 10px; font-weight: 650; }
+    .genre-line { min-height: 17px; margin: 5px 0 0; overflow: hidden; color: #79808e; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+    .rating-line { min-height: 14px; margin: 5px 0 0; color: #c39243; font-size: 10px; letter-spacing: .08em; }
+    .rating-line span { margin-left: 4px; color: #8d929d; font-size: 9px; letter-spacing: 0; }
+    .note-preview { display: -webkit-box; min-height: 32px; margin: 9px 0 0; overflow: hidden; color: #646c79; font-size: 10px; line-height: 1.55; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .note-preview.is-empty { color: #9a9faa; font-style: italic; }
+    .movie-actions { display: flex; gap: 6px; margin-top: 12px; }
+    .card-action { display: inline-flex; min-height: 31px; flex: 1; align-items: center; justify-content: center; gap: 5px; padding: 0 8px; border: 1px solid rgba(255,255,255,.8); border-radius: 10px; background: rgba(255,255,255,.58); color: #687081; cursor: pointer; font-size: 9px; font-weight: 690; transition: background .18s, color .18s; }
+    .card-action:hover { background: #fff; color: #4d5ee1; }
+    .card-action.is-done { color: #469786; }
+    .card-action svg { width: 13px; height: 13px; }
+    .empty-state { grid-column: 1 / -1; display: grid; min-height: 260px; place-items: center; padding: 30px; border: 1px dashed rgba(107,119,149,.24); border-radius: 20px; text-align: center; }
+    .empty-art { display: grid; width: 64px; height: 64px; margin: 0 auto 13px; place-items: center; border: 1px solid rgba(255,255,255,.83); border-radius: 21px; background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(223,229,255,.55)); box-shadow: 0 8px 24px rgba(74,86,139,.11); color: #7b88ed; }
+    .empty-art svg { width: 28px; height: 28px; }
+    .empty-state h3 { margin: 0; font-size: 16px; font-weight: 720; letter-spacing: -.035em; }
+    .empty-state p { max-width: 310px; margin: 7px auto 16px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .side-column { display: grid; gap: 14px; }
+    .insight-card { padding: 22px; }
+    .insight-title-row { display: flex; align-items: start; justify-content: space-between; gap: 10px; }
+    .insight-title-row h3 { margin: 0; font-size: 15px; font-weight: 720; letter-spacing: -.035em; }
+    .insight-title-row p { margin: 5px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .insight-icon { display: grid; width: 32px; height: 32px; flex: none; place-items: center; border: 1px solid rgba(255,255,255,.84); border-radius: 11px; background: rgba(255,255,255,.55); color: #7482e9; }
+    .insight-icon svg { width: 16px; height: 16px; }
+    .chart-wrap { position: relative; display: grid; min-height: 176px; place-items: center; margin: 10px 0 0; }
+    .donut-chart { width: 156px; height: 156px; overflow: visible; transform: rotate(-90deg); }
+    .donut-track { fill: none; stroke: rgba(112,123,151,.1); stroke-width: 17; }
+    .donut-segment { fill: none; stroke-width: 17; stroke-linecap: round; transition: stroke-dasharray .45s ease, stroke-dashoffset .45s ease; }
+    .chart-center { position: absolute; display: grid; place-items: center; text-align: center; pointer-events: none; }
+    .chart-center strong { font-size: 29px; font-weight: 760; letter-spacing: -.065em; line-height: 1; }
+    .chart-center span { margin-top: 5px; color: var(--muted); font-size: 9px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+    .chart-empty { position: absolute; inset: 0; display: grid; place-items: center; color: #999fac; font-size: 10px; text-align: center; }
+    .legend-list { display: grid; gap: 8px; margin: 3px 0 0; padding: 0; list-style: none; }
+    .legend-item { display: flex; align-items: center; justify-content: space-between; gap: 9px; color: #69717f; font-size: 10px; }
+    .legend-label { display: inline-flex; min-width: 0; align-items: center; gap: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .legend-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; }
+    .legend-count { color: #373d49; font-weight: 720; }
+    .era-chart { display: grid; gap: 10px; margin-top: 20px; }
+    .era-row { display: grid; grid-template-columns: 58px minmax(0,1fr) 22px; align-items: center; gap: 8px; }
+    .era-label { color: #78808d; font-size: 9px; font-weight: 650; }
+    .era-track { height: 8px; overflow: hidden; border-radius: 99px; background: rgba(112,123,151,.1); }
+    .era-bar { height: 100%; min-width: 0; border-radius: inherit; background: linear-gradient(90deg, #9eabff, #6a7af0 58%, #9b90ef); transition: width .45s ease; }
+    .era-count { color: #5c6371; font-size: 9px; font-weight: 700; text-align: right; }
+    .insight-foot { margin: 15px 0 0; padding-top: 11px; border-top: 1px solid rgba(73,83,109,.08); color: #9298a3; font-size: 9px; line-height: 1.55; }
+    .discover-section { margin-top: 30px; padding: 24px; border-radius: var(--radius-lg); }
+    .discover-grid { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 11px; }
+    .pick-card { overflow: hidden; border: 1px solid rgba(255,255,255,.77); border-radius: 17px; background: rgba(255,255,255,.43); box-shadow: 0 6px 18px rgba(70,82,112,.06), inset 0 1px 0 white; }
+    .pick-poster { position: relative; display: flex; min-height: 132px; align-items: end; padding: 12px; overflow: hidden; background: var(--poster-bg); isolation: isolate; }
+    .pick-poster::before { position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, transparent 20%, rgba(19,22,37,.67)); content: ""; }
+    .pick-poster span { color: #fff; font-size: 12px; font-weight: 720; letter-spacing: -.03em; line-height: 1.1; text-shadow: 0 1px 7px rgba(0,0,0,.35); }
+    .pick-info { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 9px; }
+    .pick-year { color: #7e8591; font-size: 9px; font-weight: 640; }
+    .pick-add { display: grid; width: 27px; height: 27px; flex: none; place-items: center; border: 1px solid rgba(255,255,255,.9); border-radius: 9px; background: rgba(255,255,255,.7); color: #596be8; cursor: pointer; transition: transform .15s, background .15s; }
+    .pick-add:hover { transform: scale(1.07); background: white; }
+    .pick-add:disabled { color: #70a69a; cursor: default; }
+    .pick-add svg { width: 14px; height: 14px; }
+    .footer { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: 24px; padding: 0 8px; color: #858c98; font-size: 10px; }
+    .footer strong { color: #586172; font-weight: 680; }
+    .footer a { color: #737c8b; text-decoration: none; }
+    .footer a:hover { color: var(--accent); }
+    dialog { width: min(590px, calc(100% - 28px)); max-height: min(90dvh, 850px); padding: 0; overflow: auto; border: 1px solid rgba(255,255,255,.82); border-radius: 27px; background: rgba(244,247,252,.86); box-shadow: 0 32px 90px rgba(41,50,77,.24), inset 0 1px 0 white; color: var(--ink); -webkit-backdrop-filter: blur(34px) saturate(150%); backdrop-filter: blur(34px) saturate(150%); }
+    dialog::backdrop { background: rgba(36,42,57,.25); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .dialog-inner { padding: 26px; }
+    .dialog-heading { display: flex; align-items: start; justify-content: space-between; gap: 15px; margin-bottom: 19px; }
+    .dialog-heading h2 { margin: 0; font-size: 24px; font-weight: 740; letter-spacing: -.055em; }
+    .dialog-heading p { margin: 6px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .icon-button { display: grid; width: 34px; height: 34px; flex: none; place-items: center; border: 1px solid rgba(255,255,255,.86); border-radius: 12px; background: rgba(255,255,255,.6); color: #6d7481; cursor: pointer; }
+    .icon-button:hover { background: white; }
+    .icon-button svg { width: 16px; height: 16px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .field { display: grid; gap: 6px; }
+    .field-full { grid-column: 1 / -1; }
+    .field label, .field-label { color: #626a78; font-size: 10px; font-weight: 720; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.9); border-radius: 12px; background: rgba(255,255,255,.65); box-shadow: inset 0 1px 2px rgba(55,67,94,.03); color: var(--ink); font-size: 12px; }
+    .field textarea { min-height: 87px; resize: vertical; line-height: 1.55; }
+    .field input::placeholder, .field textarea::placeholder { color: #a1a6b0; }
+    .helper { color: #9298a3; font-size: 9px; line-height: 1.5; }
+    .genre-options { display: flex; flex-wrap: wrap; gap: 6px; }
+    .genre-option { position: relative; }
+    .genre-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .genre-option span { display: inline-flex; min-height: 29px; align-items: center; padding: 0 10px; border: 1px solid rgba(255,255,255,.86); border-radius: 999px; background: rgba(255,255,255,.52); color: #767d89; cursor: pointer; font-size: 9px; font-weight: 640; transition: all .15s; }
+    .genre-option input:checked + span { border-color: rgba(97,112,235,.28); background: rgba(103,119,239,.12); color: #4f5fd3; }
+    .genre-option input:focus-visible + span { outline: 3px solid rgba(89,108,245,.42); outline-offset: 2px; }
+    .form-check-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .check-pill { display: inline-flex; align-items: center; gap: 7px; padding: 9px 11px; border: 1px solid rgba(255,255,255,.82); border-radius: 12px; background: rgba(255,255,255,.48); color: #656d7b; cursor: pointer; font-size: 10px; font-weight: 640; }
+    .check-pill input { accent-color: var(--accent); }
+    .rating-field { display: flex; align-items: center; gap: 7px; }
+    .rating-field select { max-width: 150px; }
+    .dialog-actions { display: flex; justify-content: space-between; gap: 9px; margin-top: 19px; padding-top: 16px; border-top: 1px solid rgba(74,83,105,.09); }
+    .dialog-actions-right { display: flex; gap: 8px; margin-left: auto; }
+    .share-field { display: flex; gap: 8px; margin-top: 15px; }
+    .share-link { min-width: 0; flex: 1; height: 41px; padding: 0 12px; border: 1px solid rgba(255,255,255,.88); border-radius: 12px; background: rgba(255,255,255,.6); color: #6d7482; font-size: 10px; }
+    .privacy-callout { margin-top: 15px; padding: 12px 13px; border: 1px solid rgba(237,190,147,.4); border-radius: 13px; background: rgba(255,229,196,.34); color: #80674c; font-size: 10px; line-height: 1.55; }
+    .share-summary { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 14px; }
+    .share-stat { padding: 11px; border: 1px solid rgba(255,255,255,.8); border-radius: 13px; background: rgba(255,255,255,.48); text-align: center; }
+    .share-stat strong { display: block; font-size: 18px; font-weight: 750; letter-spacing: -.04em; }
+    .share-stat span { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; }
+    .shared-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 -12px; padding: 11px 15px; border: 1px solid rgba(255,255,255,.78); border-radius: 15px; background: rgba(255,255,255,.58); color: #586171; font-size: 11px; }
+    .shared-banner strong { color: #5362da; }
+    .toast-region { position: fixed; z-index: 40; right: 22px; bottom: 22px; display: grid; gap: 8px; pointer-events: none; }
+    .toast { max-width: min(390px, calc(100vw - 44px)); padding: 12px 15px; border: 1px solid rgba(255,255,255,.79); border-radius: 14px; background: rgba(32,38,53,.84); box-shadow: 0 15px 35px rgba(30,36,53,.22); color: white; font-size: 11px; line-height: 1.45; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); animation: toast-in .2s ease both; }
+    @keyframes toast-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    .hidden { display: none !important; }
+    @media (max-width: 1100px) {
+      .app-shell { width: min(100% - 42px, var(--max)); }
+      .movie-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .discover-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .main-grid { grid-template-columns: minmax(0,1.35fr) minmax(260px,.75fr); }
+      .hero { padding-inline: 36px; }
+    }
+    @media (max-width: 760px) {
+      .app-shell { width: min(100% - 28px, 620px); padding-top: 12px; }
+      .topbar { top: 7px; min-height: 60px; padding-left: 13px; border-radius: 20px; }
+      .topnav { display: none; }
+      .brand-mark { width: 34px; height: 34px; }
+      .top-actions { gap: 6px; }
+      .top-actions .button { min-height: 38px; padding-inline: 11px; font-size: 10px; }
+      .top-actions .button .button-text { display: none; }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 5px; margin-top: 15px; padding: 32px 25px 20px; border-radius: 26px; }
+      .hero::before { top: auto; right: -174px; bottom: -154px; width: 390px; height: 390px; }
+      .hero-description { max-width: 470px; font-size: 13px; }
+      .hero-orbit { position: absolute; right: 16px; bottom: 11px; min-height: 130px; opacity: .73; transform: scale(.72); transform-origin: right bottom; }
+      .hero-copy { padding-bottom: 89px; }
+      .hero-actions { position: absolute; bottom: 20px; left: 25px; margin-top: 0; }
+      .hero-actions .button { min-height: 38px; padding-inline: 12px; font-size: 10px; }
+      h1 { max-width: 510px; font-size: clamp(38px, 10vw, 56px); }
+      .stats-row { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin-top: 9px; }
+      .stat-card { min-height: 72px; gap: 10px; padding: 12px; border-radius: 17px; }
+      .stat-icon { width: 34px; height: 34px; border-radius: 12px; }
+      .stat-value { font-size: 19px; }
+      .stat-label { font-size: 9px; }
+      .main-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 22px; }
+      .library-panel { padding: 17px; }
+      .section-heading h2 { font-size: 21px; }
+      .section-note { font-size: 10px; }
+      .library-toolbar { align-items: start; flex-direction: column; gap: 9px; }
+      .search-row { width: 100%; }
+      .sort-select { min-width: 112px; font-size: 10px; }
+      .filter-chip { min-height: 31px; padding-inline: 10px; font-size: 10px; }
+      .movie-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+      .poster { min-height: 154px; }
+      .poster-title { font-size: 16px; }
+      .movie-content { padding: 11px; }
+      .movie-title { font-size: 12px; }
+      .movie-actions { gap: 5px; }
+      .card-action { min-height: 29px; padding-inline: 5px; font-size: 8px; }
+      .side-column { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .insight-card { padding: 15px; border-radius: 21px; }
+      .insight-title-row h3 { font-size: 12px; }
+      .insight-title-row p { font-size: 9px; }
+      .insight-icon { width: 28px; height: 28px; }
+      .chart-wrap { min-height: 141px; }
+      .donut-chart { width: 126px; height: 126px; }
+      .chart-center strong { font-size: 24px; }
+      .era-row { grid-template-columns: 47px minmax(0,1fr) 17px; gap: 5px; }
+      .era-chart { gap: 11px; margin-top: 18px; }
+      .era-label, .era-count { font-size: 8px; }
+      .discover-section { margin-top: 14px; padding: 17px; }
+      .discover-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+      .pick-poster { min-height: 112px; padding: 9px; }
+      .pick-poster span { font-size: 10px; }
+      .footer { align-items: start; flex-direction: column; margin-top: 17px; }
+    }
+    @media (max-width: 410px) {
+      .app-shell { width: calc(100% - 20px); }
+      .brand-caption { font-size: 8px; }
+      .top-actions .button { min-width: 37px; padding: 0 9px; }
+      .hero { padding-inline: 19px; }
+      .hero-actions { left: 19px; }
+      .hero-copy { padding-bottom: 93px; }
+      .side-column { grid-template-columns: 1fr; }
+      .insight-card { padding: 17px; }
+      .chart-wrap { min-height: 156px; }
+      .donut-chart { width: 140px; height: 140px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field-full { grid-column: auto; }
+      .dialog-inner { padding: 20px; }
+      .dialog-actions { flex-direction: column; }
+      .dialog-actions-right { justify-content: end; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar glass">
+      <a class="brand" href="#top" aria-label="Frame home">
+        <span class="brand-mark" aria-hidden="true">f.</span>
+        <span><span class="brand-name">frame</span><span class="brand-caption">your film journal</span></span>
+      </a>
+      <nav class="topnav" aria-label="Main navigation">
+        <a class="nav-link" href="#collection">My collection</a>
+        <a class="nav-link" href="#insights">Insights</a>
+        <a class="nav-link" href="#discover">Find a film</a>
+      </nav>
+      <div class="top-actions">
+        <button class="button" id="exportButton" type="button" title="Download a backup of your collection"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.5v8m0 0 3-3m-3 3-3-3M4 13v2.5h12V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="button-text">Backup</span></button>
+        <button class="button" id="shareButton" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M13.5 6.5 7 10l6.5 3.5M15 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM6 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm9 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="button-text">Share</span></button>
+        <button class="button button-primary" id="addMovieButton" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="button-text">Add a film</span></button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero glass" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A quieter kind of movie night</p>
+          <h1 id="hero-title">Keep the films<br>that <span>stay with you.</span></h1>
+          <p class="hero-description">A little home for your watchlist, your favourites, and the thoughts you want to remember after the credits.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#collection">Open my collection <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="button" href="#insights">See my film taste</a>
+          </div>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <div class="orbit-ring"></div>
+          <div class="orbit-center"><svg viewBox="0 0 56 56" fill="none"><rect x="9" y="8" width="38" height="40" rx="9" stroke="currentColor" stroke-width="2.2"/><path d="M9 19h38M9 37h38M19 8l-5 11m18-11-5 11m18-11-5 11M19 48l-5-11m18 11-5-11m18 11-5-11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+          <span class="orbit-label">Your stories, in frames</span>
+        </div>
+      </section>
+
+      <div id="sharedBanner" class="shared-banner hidden"><span><strong>Shared collection</strong> · You’re viewing a read-only snapshot.</span><button class="button button-small" id="copySharedLinkButton" type="button">Share this shelf</button></div>
+
+      <section class="stats-row" aria-label="Collection summary">
+        <article class="stat-card glass"><span class="stat-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 3.5v13m5-13v13M4 7h3.5m5 0H16M4 13h3.5m5 0H16" stroke="currentColor" stroke-width="1.2"/></svg></span><span><strong class="stat-value" id="statTotal">0</strong><span class="stat-label">Films collected</span></span></article>
+        <article class="stat-card glass"><span class="stat-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10.5 7.2 15 17 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong class="stat-value" id="statWatched">0</strong><span class="stat-label">Watched & remembered</span></span></article>
+        <article class="stat-card glass"><span class="stat-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 17s-6.5-3.7-6.5-8.2A3.5 3.5 0 0 1 10 6.6a3.5 3.5 0 0 1 6.5 2.2C16.5 13.3 10 17 10 17Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span><strong class="stat-value" id="statFavorites">0</strong><span class="stat-label">All-time favourites</span></span></article>
+        <article class="stat-card glass"><span class="stat-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.3V10l2.6 1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span><strong class="stat-value" id="statMinutes">0h</strong><span class="stat-label">Time well spent</span></span></article>
+      </section>
+
+      <div class="main-grid">
+        <section class="panel library-panel glass" id="collection" aria-labelledby="collection-title">
+          <div class="section-heading">
+            <div><p class="section-kicker">Your personal archive</p><h2 id="collection-title">My collection <span id="collectionCount" class="section-note"></span></h2><p class="section-note">The films you’re saving for later and the ones you’ve already loved.</p></div>
+            <button class="button button-small" id="importButton" type="button" title="Restore a collection from a JSON backup"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 12.5v-8m0 0 3 3m-3-3-3 3M4 12.5V16h12v-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Restore backup</button>
+            <input class="hidden" id="importFile" type="file" accept="application/json,.json">
+          </div>
+          <div class="library-toolbar">
+            <div class="filter-list" role="group" aria-label="Filter collection">
+              <button class="filter-chip active" type="button" data-filter="all" aria-pressed="true">Everything</button>
+              <button class="filter-chip" type="button" data-filter="watchlist" aria-pressed="false">To watch</button>
+              <button class="filter-chip" type="button" data-filter="watched" aria-pressed="false">Watched</button>
+              <button class="filter-chip" type="button" data-filter="favorites" aria-pressed="false">Favourites</button>
+            </div>
+            <div class="search-row">
+              <label class="search-wrap"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.7" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input class="search-input" id="searchInput" type="search" placeholder="Find a film in your collection" aria-label="Search your collection"></label>
+              <label class="hidden" for="sortSelect">Sort films</label><select class="sort-select" id="sortSelect" aria-label="Sort films"><option value="recent">Recently added</option><option value="title">Title A–Z</option><option value="year-new">Year: newest</option><option value="year-old">Year: oldest</option><option value="rating">Highest rated</option></select>
+            </div>
+          </div>
+          <div id="movieGrid" class="movie-grid" aria-live="polite"></div>
+        </section>
+
+        <aside class="side-column" id="insights" aria-label="Film taste insights">
+          <section class="panel insight-card glass" aria-labelledby="genre-title">
+            <div class="insight-title-row"><div><h3 id="genre-title">Your genre mix</h3><p>What you’ve watched most</p></div><span class="insight-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3a7 7 0 1 0 7 7h-7V3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12.5 3.5v4h4A7 7 0 0 0 12.5 3.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span></div>
+            <div class="chart-wrap"><svg class="donut-chart" id="genreChart" viewBox="0 0 120 120" role="img" aria-label="Watched films by genre"><circle class="donut-track" cx="60" cy="60" r="40"></circle><g id="genreSegments"></g></svg><div class="chart-center"><strong id="genreChartTotal">0</strong><span>films watched</span></div><div id="genreEmpty" class="chart-empty">Watch a film to<br>start your genre mix.</div></div>
+            <ul class="legend-list" id="genreLegend" aria-label="Genre counts"></ul>
+            <p class="insight-foot">A film with more than one genre contributes to each part of its story.</p>
+          </section>
+          <section class="panel insight-card glass" aria-labelledby="era-title">
+            <div class="insight-title-row"><div><h3 id="era-title">A love across eras</h3><p>Release decades in your watched shelf</p></div><span class="insight-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 16V9.5h3V16m3 0V4h3v12m3 0v-8h3v8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <div class="era-chart" id="eraChart" role="img" aria-label="Watched films by release era"></div>
+            <p class="insight-foot" id="eraFoot">Your decades will appear here after you log a watched film.</p>
+          </section>
+        </aside>
+      </div>
+
+      <section class="discover-section glass" id="discover" aria-labelledby="discover-title">
+        <div class="section-heading"><div><p class="section-kicker">A few for the list</p><h2 id="discover-title">Find your next film</h2><p class="section-note">A hand-picked shelf to get your watchlist started. Add any title you haven’t seen yet.</p></div><button class="button button-small" id="refreshPicksButton" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.2 8A6.5 6.5 0 0 0 5 5.2L3.5 6.7M3.8 12A6.5 6.5 0 0 0 15 14.8l1.5-1.5M3.5 3.8v2.9h2.9m10.1 9.5v-2.9h-2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>More picks</button></div>
+        <div class="discover-grid" id="discoverGrid"></div>
+      </section>
+    </main>
+
+    <footer class="footer"><span><strong>frame</strong> · keep a little record of what moved you.</span><span>Saved in this browser · <a href="#collection">Back to your collection ↑</a></span></footer>
+  </div>
+
+  <dialog id="movieDialog" aria-labelledby="movieDialogTitle">
+    <div class="dialog-inner">
+      <div class="dialog-heading"><div><h2 id="movieDialogTitle">Add a film</h2><p>Save the title now, and add a little memory after the credits.</p></div><button class="icon-button" type="button" data-close="movieDialog" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+      <form id="movieForm">
+        <input id="movieId" name="id" type="hidden">
+        <div class="form-grid">
+          <div class="field field-full"><label for="movieTitle">Film title <span aria-hidden="true">*</span></label><input id="movieTitle" name="title" maxlength="100" required placeholder="e.g. In the Mood for Love"></div>
+          <div class="field"><label for="movieYear">Release year</label><input id="movieYear" name="year" type="number" min="1888" max="2100" inputmode="numeric" placeholder="e.g. 2000"></div>
+          <div class="field"><label for="movieStatus">Your shelf</label><select id="movieStatus" name="status"><option value="watchlist">To watch</option><option value="watched">Watched</option></select></div>
+          <div class="field field-full"><span class="field-label">Genres</span><div class="genre-options" id="genreOptions"></div><span class="helper">Pick as many as fit.</span></div>
+          <div class="field field-full"><label for="movieReason">Why did you watch it? What stayed with you?</label><textarea id="movieReason" name="reason" maxlength="800" placeholder="A scene, a feeling, who you watched it with…"></textarea><span class="helper">Your note is part of your private shelf. It will be included if you create a share link.</span></div>
+          <div class="field"><label for="movieRating">Your rating</label><select id="movieRating" name="rating"><option value="0">Not rated yet</option><option value="1">★☆☆☆☆ · 1 star</option><option value="2">★★☆☆☆ · 2 stars</option><option value="3">★★★☆☆ · 3 stars</option><option value="4">★★★★☆ · 4 stars</option><option value="5">★★★★★ · 5 stars</option></select></div>
+          <div class="field"><label for="movieWatchedDate">Date watched</label><input id="movieWatchedDate" name="watchedAt" type="date"></div>
+          <div class="field field-full"><label for="moviePoster">Poster image link <span class="helper">(optional · https only)</span></label><input id="moviePoster" name="poster" type="url" maxlength="500" placeholder="https://…"><span class="helper">Poster images are loaded from the image address you provide.</span></div>
+          <div class="field field-full"><div class="form-check-row"><label class="check-pill"><input id="movieFavorite" name="favorite" type="checkbox"> Mark as a favourite</label></div></div>
+        </div>
+        <div class="dialog-actions"><button class="button hidden" id="deleteMovieButton" type="button">Remove film</button><div class="dialog-actions-right"><button class="button" type="button" data-close="movieDialog">Cancel</button><button class="button button-primary" id="saveMovieButton" type="submit">Save film</button></div></div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="shareDialog" aria-labelledby="shareDialogTitle">
+    <div class="dialog-inner">
+      <div class="dialog-heading"><div><h2 id="shareDialogTitle">Share your shelf</h2><p>Let someone see the films you love and the notes you’ve saved.</p></div><button class="icon-button" type="button" data-close="shareDialog" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+      <div class="share-summary"><div class="share-stat"><strong id="shareTotal">0</strong><span>films</span></div><div class="share-stat"><strong id="shareWatched">0</strong><span>watched</span></div><div class="share-stat"><strong id="shareFavorites">0</strong><span>favourites</span></div></div>
+      <div class="privacy-callout"><strong>Anyone with this link can see your titles and personal notes.</strong> The link contains a snapshot of your list. It is not password-protected and won’t update when you edit your collection later.</div>
+      <div class="share-field"><input class="share-link" id="shareLink" readonly aria-label="Share link"><button class="button button-primary" id="copyShareButton" type="button">Copy link</button></div>
+      <div class="dialog-actions"><span class="helper">Your collection stays saved in this browser. Share links open a read-only copy.</span><div class="dialog-actions-right"><button class="button" type="button" data-close="shareDialog">Done</button></div></div>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+      const STORAGE_KEY = "frame-film-journal-v1";
+      const GENRES = ["Action", "Adventure", "Animation", "Comedy", "Crime", "Documentary", "Drama", "Family", "Fantasy", "Horror", "Mystery", "Romance", "Sci-fi", "Thriller", "War", "Western"];
+      const GENRE_COLORS = ["#7180f2", "#a08af2", "#db88ad", "#f0aa83", "#e2ca77", "#80c6b0", "#64adc6", "#91a0aa", "#b79683", "#d87c7c", "#7e97d8", "#bf91c9", "#8897ef", "#e0926f", "#7fbb9a", "#c2a56c"];
+      const POSTER_BACKGROUNDS = [
+        "linear-gradient(145deg,#465a86,#96a2c2 55%,#dfc2aa)", "linear-gradient(145deg,#456f69,#a5c2a7 56%,#ecd2a5)", "linear-gradient(145deg,#755479,#c38daa 55%,#edc0ae)",
+        "linear-gradient(145deg,#2c4d64,#7199a7 53%,#e6c89c)", "linear-gradient(145deg,#7a493f,#c8876d 55%,#f0d2a1)", "linear-gradient(145deg,#494777,#8382b5 54%,#dec8d8)",
+        "linear-gradient(145deg,#536b42,#a1ac68 55%,#e1bd81)", "linear-gradient(145deg,#3c536d,#849bb0 55%,#dcbba9)", "linear-gradient(145deg,#694a5c,#bd8c98 55%,#ecd1bb)",
+        "linear-gradient(145deg,#334c58,#83a5a3 55%,#e0d2b7)", "linear-gradient(145deg,#685a3b,#b99b68 55%,#e8d5ab)", "linear-gradient(145deg,#4b4367,#9386b5 55%,#d5c6dc)"
+      ];
+      const PICKS = [
+        { title: "In the Mood for Love", year: 2000, genres: ["Romance", "Drama"] },
+        { title: "Spirited Away", year: 2001, genres: ["Animation", "Fantasy"] },
+        { title: "The Godfather", year: 1972, genres: ["Crime", "Drama"] },
+        { title: "Arrival", year: 2016, genres: ["Sci-fi", "Drama"] },
+        { title: "Casablanca", year: 1942, genres: ["Romance", "Drama"] },
+        { title: "Parasite", year: 2019, genres: ["Thriller", "Drama"] },
+        { title: "Before Sunrise", year: 1995, genres: ["Romance", "Drama"] },
+        { title: "The Grand Budapest Hotel", year: 2014, genres: ["Comedy", "Adventure"] },
+        { title: "Alien", year: 1979, genres: ["Sci-fi", "Horror"] },
+        { title: "Moonlight", year: 2016, genres: ["Drama", "Romance"] },
+        { title: "Rear Window", year: 1954, genres: ["Mystery", "Thriller"] },
+        { title: "Coco", year: 2017, genres: ["Animation", "Family"] },
+        { title: "The Matrix", year: 1999, genres: ["Sci-fi", "Action"] },
+        { title: "Perfect Days", year: 2023, genres: ["Drama"] },
+        { title: "Get Out", year: 2017, genres: ["Horror", "Thriller"] },
+        { title: "Pulp Fiction", year: 1994, genres: ["Crime", "Drama"] },
+        { title: "La La Land", year: 2016, genres: ["Romance", "Drama"] },
+        { title: "The Princess Bride", year: 1987, genres: ["Adventure", "Romance"] },
+        { title: "Tokyo Story", year: 1953, genres: ["Drama"] },
+        { title: "Everything Everywhere All at Once", year: 2022, genres: ["Sci-fi", "Adventure"] },
+        { title: "Whiplash", year: 2014, genres: ["Drama"] },
+        { title: "Mad Max: Fury Road", year: 2015, genres: ["Action", "Adventure"] },
+        { title: "The Thing", year: 1982, genres: ["Horror", "Sci-fi"] },
+        { title: "Chungking Express", year: 1994, genres: ["Romance", "Drama"] },
+        { title: "The Truman Show", year: 1998, genres: ["Drama", "Comedy"] },
+        { title: "Portrait of a Lady on Fire", year: 2019, genres: ["Romance", "Drama"] },
+        { title: "The Seventh Seal", year: 1957, genres: ["Drama", "Fantasy"] },
+        { title: "Jaws", year: 1975, genres: ["Thriller", "Adventure"] },
+        { title: "The Social Network", year: 2010, genres: ["Drama"] },
+        { title: "The Handmaiden", year: 2016, genres: ["Thriller", "Romance"] }
+      ];
+      const ERA_GROUPS = [
+        { label: "Before 1960", short: "Pre-60s", from: 0, to: 1959 },
+        { label: "1960s–70s", short: "60s–70s", from: 1960, to: 1979 },
+        { label: "1980s", short: "80s", from: 1980, to: 1989 },
+        { label: "1990s", short: "90s", from: 1990, to: 1999 },
+        { label: "2000s", short: "00s", from: 2000, to: 2009 },
+        { label: "2010s", short: "10s", from: 2010, to: 2019 },
+        { label: "2020s", short: "20s", from: 2020, to: 2099 }
+      ];
+
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+      const movieGrid = $("#movieGrid");
+      const genreDialog = $("#movieDialog");
+      const shareDialog = $("#shareDialog");
+      let filter = "all";
+      let searchTerm = "";
+      let pickOffset = 0;
+      let sharedSnapshot = null;
+      let library = loadLibrary();
+
+      function safeString(value, max = 800) { return typeof value === "string" ? value.trim().slice(0, max) : ""; }
+      function normalizeMovie(raw) {
+        const title = safeString(raw?.title, 100);
+        if (!title) return null;
+        const yearValue = Number.parseInt(raw?.year, 10);
+        const year = Number.isFinite(yearValue) && yearValue >= 1888 && yearValue <= 2100 ? yearValue : "";
+        const genres = Array.isArray(raw?.genres) ? raw.genres.map(g => safeString(g, 24)).filter(g => GENRES.includes(g)) : [];
+        return {
+          id: safeString(raw?.id, 80) || crypto.randomUUID(), title, year, genres: [...new Set(genres)],
+          status: raw?.status === "watched" ? "watched" : "watchlist", favorite: Boolean(raw?.favorite),
+          reason: safeString(raw?.reason, 800), rating: Math.max(0, Math.min(5, Number.parseInt(raw?.rating, 10) || 0)),
+          watchedAt: safeString(raw?.watchedAt, 20), poster: validPoster(raw?.poster), createdAt: safeString(raw?.createdAt, 40) || new Date().toISOString()
+        };
+      }
+      function validPoster(value) {
+        const url = safeString(value, 500);
+        if (!url) return "";
+        try { const parsed = new URL(url); return parsed.protocol === "https:" ? parsed.href : ""; } catch { return ""; }
+      }
+      function loadLibrary() {
+        try {
+          const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          return Array.isArray(data) ? data.map(normalizeMovie).filter(Boolean) : [];
+        } catch { return []; }
+      }
+      function persist() {
+        if (sharedSnapshot) return;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(library)); }
+        catch { toast("Your browser couldn’t save this update. Try freeing some storage space."); }
+      }
+      function hashNumber(value) { let hash = 0; for (let i = 0; i < value.length; i++) hash = ((hash << 5) - hash + value.charCodeAt(i)) | 0; return Math.abs(hash); }
+      function posterBackground(movie) { return POSTER_BACKGROUNDS[hashNumber(movie.title) % POSTER_BACKGROUNDS.length]; }
+      function svgIcon(name) {
+        const paths = {
+          heart: '<path d="M10 17s-6.5-3.7-6.5-8.2A3.5 3.5 0 0 1 10 6.6a3.5 3.5 0 0 1 6.5 2.2C16.5 13.3 10 17 10 17Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+          check: '<path d="m4 10.5 4 4L16 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+          edit: '<path d="m12.8 4.2 3 3M5 15l-.5 3.5L8 18l9-9-3-3-9 9Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>',
+          plus: '<path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+          film: '<rect x="4" y="3.5" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 3.5v13m5-13v13M4 7h3.5m5 0H16M4 13h3.5m5 0H16" stroke="currentColor" stroke-width="1.2"/>'
+        };
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 20 20"); svg.setAttribute("fill", "none"); svg.setAttribute("aria-hidden", "true"); svg.innerHTML = paths[name] || paths.film; return svg;
+      }
+      function movieCard(movie) {
+        const card = document.createElement("article"); card.className = "movie-card";
+        const poster = document.createElement("div"); poster.className = "poster"; poster.style.setProperty("--poster-bg", posterBackground(movie));
+        const topLine = document.createElement("span"); topLine.className = "poster-topline"; topLine.textContent = movie.status === "watched" ? "In the memory" : "On your list"; poster.append(topLine);
+        if (movie.poster) {
+          const img = document.createElement("img"); img.src = movie.poster; img.alt = `Poster for ${movie.title}`; img.loading = "lazy";
+          img.addEventListener("error", () => img.remove(), { once: true }); poster.prepend(img);
+        }
+        const posterTitle = document.createElement("span"); posterTitle.className = "poster-title"; posterTitle.textContent = movie.title; poster.append(posterTitle);
+        const year = document.createElement("span"); year.className = "poster-year"; year.textContent = movie.year ? String(movie.year) : "A FILM TO REMEMBER"; poster.append(year);
+        const favorite = document.createElement("button"); favorite.type = "button"; favorite.className = `favorite-toggle${movie.favorite ? " is-favorite" : ""}`; favorite.setAttribute("aria-label", movie.favorite ? `Remove ${movie.title} from favourites` : `Mark ${movie.title} as a favourite`); favorite.setAttribute("aria-pressed", String(movie.favorite)); favorite.append(svgIcon("heart")); favorite.addEventListener("click", () => toggleFavorite(movie.id)); poster.append(favorite);
+        const content = document.createElement("div"); content.className = "movie-content";
+        const titleRow = document.createElement("div"); titleRow.className = "movie-title-row";
+        const title = document.createElement("h3"); title.className = "movie-title"; title.title = movie.title; title.textContent = movie.title; titleRow.append(title);
+        if (movie.year) { const yearLabel = document.createElement("span"); yearLabel.className = "movie-year"; yearLabel.textContent = movie.year; titleRow.append(yearLabel); }
+        content.append(titleRow);
+        const genres = document.createElement("p"); genres.className = "genre-line"; genres.textContent = movie.genres.length ? movie.genres.join(" · ") : "Add a genre to see it in your insights"; content.append(genres);
+        if (movie.rating) { const rating = document.createElement("p"); rating.className = "rating-line"; rating.textContent = `${"★".repeat(movie.rating)}${"☆".repeat(5 - movie.rating)}`; const ratingLabel = document.createElement("span"); ratingLabel.textContent = `${movie.rating}/5`; rating.append(ratingLabel); content.append(rating); }
+        const note = document.createElement("p"); note.className = `note-preview${movie.reason ? "" : " is-empty"}`; note.textContent = movie.reason || (movie.status === "watched" ? "Add a thought to remember this one." : "Waiting for your first watch."); content.append(note);
+        if (!sharedSnapshot) {
+          const actions = document.createElement("div"); actions.className = "movie-actions";
+          const statusButton = document.createElement("button"); statusButton.type = "button"; statusButton.className = `card-action${movie.status === "watched" ? " is-done" : ""}`; statusButton.append(svgIcon(movie.status === "watched" ? "check" : "film")); statusButton.append(document.createTextNode(movie.status === "watched" ? "Watched" : "Mark watched")); statusButton.setAttribute("aria-label", movie.status === "watched" ? `Move ${movie.title} back to watchlist` : `Mark ${movie.title} as watched`); statusButton.addEventListener("click", () => toggleWatched(movie.id)); actions.append(statusButton);
+          const editButton = document.createElement("button"); editButton.type = "button"; editButton.className = "card-action"; editButton.append(svgIcon("edit")); editButton.append(document.createTextNode("Edit")); editButton.setAttribute("aria-label", `Edit ${movie.title}`); editButton.addEventListener("click", () => openEditor(movie)); actions.append(editButton);
+          content.append(actions);
+        } else favorite.classList.add("hidden");
+        card.append(poster, content); return card;
+      }
+      function visibleMovies() {
+        const term = searchTerm.toLowerCase();
+        let items = library.filter(movie => {
+          const matchesFilter = filter === "all" || (filter === "favorites" ? movie.favorite : movie.status === filter);
+          const haystack = `${movie.title} ${movie.year} ${movie.genres.join(" ")} ${movie.reason}`.toLowerCase();
+          return matchesFilter && (!term || haystack.includes(term));
+        });
+        const sort = $("#sortSelect").value;
+        if (sort === "title") items.sort((a,b) => a.title.localeCompare(b.title));
+        else if (sort === "year-new") items.sort((a,b) => (b.year || 0) - (a.year || 0));
+        else if (sort === "year-old") items.sort((a,b) => (a.year || 9999) - (b.year || 9999));
+        else if (sort === "rating") items.sort((a,b) => b.rating - a.rating || b.createdAt.localeCompare(a.createdAt));
+        else items.sort((a,b) => b.createdAt.localeCompare(a.createdAt));
+        return items;
+      }
+      function renderCollection() {
+        movieGrid.replaceChildren();
+        const items = visibleMovies();
+        $("#collectionCount").textContent = library.length ? `· ${library.length}` : "";
+        if (!items.length) {
+          const empty = document.createElement("div"); empty.className = "empty-state";
+          const inner = document.createElement("div");
+          const art = document.createElement("div"); art.className = "empty-art"; art.append(svgIcon("film"));
+          const heading = document.createElement("h3"); const desc = document.createElement("p");
+          if (library.length && (searchTerm || filter !== "all")) { heading.textContent = "Nothing on this shelf yet"; desc.textContent = "Try another search or filter, or add a film that belongs here."; }
+          else { heading.textContent = "Your first frame is waiting"; desc.textContent = "Add a film you want to watch, or find an old favourite in the hand-picked shelf below."; }
+          const add = document.createElement("button"); add.type = "button"; add.className = "button button-primary button-small"; add.append(svgIcon("plus")); add.append(document.createTextNode("Add your first film")); add.addEventListener("click", () => openEditor());
+          inner.append(art, heading, desc, add); empty.append(inner); movieGrid.append(empty);
+        } else items.forEach(movie => movieGrid.append(movieCard(movie)));
+      }
+      function updateStats() {
+        const watched = library.filter(m => m.status === "watched");
+        $("#statTotal").textContent = library.length;
+        $("#statWatched").textContent = watched.length;
+        $("#statFavorites").textContent = library.filter(m => m.favorite).length;
+        const minutes = watched.length * 110;
+        $("#statMinutes").textContent = minutes >= 60 ? `${Math.floor(minutes / 60)}h` : `${minutes}m`;
+      }
+      function watchedEra(movie) { return movie.year ? ERA_GROUPS.findIndex(era => movie.year >= era.from && movie.year <= era.to) : -1; }
+      function updateCharts() {
+        const watched = library.filter(m => m.status === "watched");
+        $("#genreChartTotal").textContent = watched.length;
+        const genreCounts = new Map();
+        watched.forEach(movie => movie.genres.forEach(genre => genreCounts.set(genre, (genreCounts.get(genre) || 0) + 1)));
+        const sortedGenres = [...genreCounts.entries()].sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+        const segments = $("#genreSegments"); segments.replaceChildren();
+        const totalGenreMentions = sortedGenres.reduce((sum, [, count]) => sum + count, 0);
+        const circumference = 2 * Math.PI * 40;
+        let offset = 0;
+        sortedGenres.forEach(([genre, count], index) => {
+          const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle"); circle.setAttribute("class", "donut-segment"); circle.setAttribute("cx", "60"); circle.setAttribute("cy", "60"); circle.setAttribute("r", "40");
+          const length = totalGenreMentions ? circumference * count / totalGenreMentions : 0;
+          circle.setAttribute("stroke", GENRE_COLORS[GENRES.indexOf(genre) % GENRE_COLORS.length]); circle.setAttribute("stroke-dasharray", `${Math.max(0,length - 2)} ${circumference - Math.max(0,length - 2)}`); circle.setAttribute("stroke-dashoffset", String(-offset)); circle.setAttribute("aria-label", `${genre}: ${count}`); segments.append(circle); offset += length;
+        });
+        const legend = $("#genreLegend"); legend.replaceChildren();
+        sortedGenres.slice(0, 6).forEach(([genre, count]) => {
+          const item = document.createElement("li"); item.className = "legend-item"; const label = document.createElement("span"); label.className = "legend-label"; const dot = document.createElement("span"); dot.className = "legend-dot"; dot.style.background = GENRE_COLORS[GENRES.indexOf(genre) % GENRE_COLORS.length]; const text = document.createElement("span"); text.textContent = genre; label.append(dot, text); const num = document.createElement("span"); num.className = "legend-count"; num.textContent = count; item.append(label, num); legend.append(item);
+        });
+        $("#genreEmpty").classList.toggle("hidden", sortedGenres.length > 0);
+        $("#genreLegend").classList.toggle("hidden", sortedGenres.length === 0);
+        const eraCounts = ERA_GROUPS.map(() => 0);
+        watched.forEach(movie => { const index = watchedEra(movie); if (index >= 0) eraCounts[index]++; });
+        const eraChart = $("#eraChart"); eraChart.replaceChildren(); const maxEra = Math.max(1, ...eraCounts);
+        ERA_GROUPS.forEach((era, index) => {
+          const row = document.createElement("div"); row.className = "era-row";
+          const label = document.createElement("span"); label.className = "era-label"; label.title = era.label; label.textContent = era.short;
+          const track = document.createElement("span"); track.className = "era-track"; track.setAttribute("aria-hidden", "true"); const bar = document.createElement("span"); bar.className = "era-bar"; bar.style.width = `${eraCounts[index] ? Math.max(8, eraCounts[index] / maxEra * 100) : 0}%`; track.append(bar);
+          const count = document.createElement("span"); count.className = "era-count"; count.textContent = eraCounts[index]; row.title = `${era.label}: ${eraCounts[index]} watched`; row.append(label, track, count); eraChart.append(row);
+        });
+        const knownEras = eraCounts.filter(Boolean).length;
+        $("#eraFoot").textContent = watched.length ? `${knownEras} ${knownEras === 1 ? "era represented" : "eras represented"} · Based on release year${watched.some(m => !m.year) ? "; add missing years for a fuller picture." : "."}` : "Your decades will appear here after you log a watched film.";
+      }
+      function renderPicks() {
+        const grid = $("#discoverGrid"); grid.replaceChildren();
+        const available = PICKS.filter(pick => !library.some(movie => movie.title.toLowerCase() === pick.title.toLowerCase()));
+        const rotated = available.length ? [...available.slice(pickOffset % available.length), ...available.slice(0, pickOffset % available.length)] : [];
+        const picks = rotated.slice(0, 6);
+        if (!picks.length) { const note = document.createElement("p"); note.className = "section-note"; note.textContent = "You’ve saved every film on this little shelf. Add one of your own."; grid.append(note); return; }
+        picks.forEach((pick, index) => {
+          const card = document.createElement("article"); card.className = "pick-card";
+          const poster = document.createElement("div"); poster.className = "pick-poster"; poster.style.setProperty("--poster-bg", POSTER_BACKGROUNDS[(hashNumber(pick.title) + index) % POSTER_BACKGROUNDS.length]); const title = document.createElement("span"); title.textContent = pick.title; poster.append(title);
+          const info = document.createElement("div"); info.className = "pick-info"; const year = document.createElement("span"); year.className = "pick-year"; year.textContent = `${pick.year} · ${pick.genres[0]}`; const add = document.createElement("button"); add.type = "button"; add.className = "pick-add"; add.setAttribute("aria-label", `Add ${pick.title} to your watchlist`); add.append(svgIcon("plus")); add.addEventListener("click", () => addPick(pick)); info.append(year, add); card.append(poster, info); grid.append(card);
+        });
+      }
+      function render() { renderCollection(); updateStats(); updateCharts(); renderPicks(); }
+      function toast(message) { const node = document.createElement("div"); node.className = "toast"; node.textContent = message; $("#toastRegion").append(node); window.setTimeout(() => node.remove(), 3200); }
+      function openEditor(movie = null, suggested = null) {
+        if (sharedSnapshot) return;
+        const form = $("#movieForm"); form.reset();
+        $("#movieDialogTitle").textContent = movie ? "Edit your film" : "Add a film";
+        $("#saveMovieButton").textContent = movie ? "Save changes" : "Save film";
+        $("#movieId").value = movie?.id || ""; $("#movieTitle").value = movie?.title || suggested?.title || ""; $("#movieYear").value = movie?.year || suggested?.year || "";
+        $("#movieStatus").value = movie?.status || "watchlist"; $("#movieReason").value = movie?.reason || ""; $("#movieRating").value = movie?.rating || "0";
+        $("#movieWatchedDate").value = movie?.watchedAt || ""; $("#moviePoster").value = movie?.poster || ""; $("#movieFavorite").checked = Boolean(movie?.favorite);
+        $$(".genre-option input", $("#genreOptions")).forEach(input => { input.checked = movie ? movie.genres.includes(input.value) : Boolean(suggested?.genres.includes(input.value)); });
+        $("#deleteMovieButton").classList.toggle("hidden", !movie); $("#deleteMovieButton").dataset.id = movie?.id || "";
+        genreDialog.showModal(); window.setTimeout(() => $("#movieTitle").focus(), 20);
+      }
+      function closeDialog(id) { const dialog = document.getElementById(id); if (dialog?.open) dialog.close(); }
+      function toggleFavorite(id) { const movie = library.find(m => m.id === id); if (!movie) return; movie.favorite = !movie.favorite; persist(); render(); toast(movie.favorite ? "Added to your favourites." : "Removed from your favourites."); }
+      function toggleWatched(id) {
+        const movie = library.find(m => m.id === id); if (!movie) return;
+        movie.status = movie.status === "watched" ? "watchlist" : "watched";
+        if (movie.status === "watched" && !movie.watchedAt) movie.watchedAt = new Date().toISOString().slice(0,10);
+        persist(); render(); toast(movie.status === "watched" ? "Logged as watched. Add a note while it’s fresh." : "Moved back to your watchlist.");
+      }
+      function addPick(pick) {
+        if (sharedSnapshot) return;
+        if (library.some(m => m.title.toLowerCase() === pick.title.toLowerCase())) { toast("That film is already in your collection."); return; }
+        library.unshift(normalizeMovie({ ...pick, id: crypto.randomUUID(), status: "watchlist", createdAt: new Date().toISOString() })); persist(); render(); toast(`${pick.title} added to your watchlist.`);
+      }
+      function handleSave(event) {
+        event.preventDefault(); if (sharedSnapshot) return;
+        const form = new FormData(event.currentTarget); const title = safeString(form.get("title"), 100); const year = form.get("year");
+        const rawPoster = safeString(form.get("poster"), 500); const poster = rawPoster ? validPoster(rawPoster) : "";
+        if (rawPoster && !poster) { toast("Poster links must use https://"); $("#moviePoster").focus(); return; }
+        const status = form.get("status") === "watched" ? "watched" : "watchlist";
+        const id = safeString(form.get("id"), 80); const existing = id ? library.find(m => m.id === id) : null;
+        const movie = normalizeMovie({
+          id: id || crypto.randomUUID(), title, year, genres: $$(".genre-option input:checked", $("#genreOptions")).map(input => input.value), status,
+          favorite: $("#movieFavorite").checked, reason: form.get("reason"), rating: form.get("rating"), watchedAt: form.get("watchedAt") || (status === "watched" && !existing?.watchedAt ? new Date().toISOString().slice(0,10) : existing?.watchedAt),
+          poster, createdAt: existing?.createdAt || new Date().toISOString()
+        });
+        if (!movie) return;
+        if (existing) library = library.map(item => item.id === id ? movie : item); else library.unshift(movie);
+        persist(); render(); closeDialog("movieDialog"); toast(existing ? "Your film details were saved." : "Film added to your collection.");
+      }
+      function deleteMovie(id) {
+        if (sharedSnapshot || !id) return;
+        const movie = library.find(m => m.id === id); if (!movie) return;
+        if (!window.confirm(`Remove “${movie.title}” from your collection?`)) return;
+        library = library.filter(m => m.id !== id); persist(); render(); closeDialog("movieDialog"); toast("Film removed from your collection.");
+      }
+      function encodeBase64Url(value) {
+        const bytes = new TextEncoder().encode(value); let binary = "";
+        for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+        return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/g, "");
+      }
+      function decodeBase64Url(value) {
+        const normalized = value.replaceAll("-", "+").replaceAll("_", "/"); const padded = normalized + "=".repeat((4 - normalized.length % 4) % 4);
+        const binary = atob(padded); const bytes = Uint8Array.from(binary, char => char.charCodeAt(0)); return new TextDecoder().decode(bytes);
+      }
+      function shareUrlFor(items = library) {
+        const snapshot = items.map(({ id, title, year, genres, status, favorite, reason, rating, watchedAt, poster, createdAt }) => ({ id, title, year, genres, status, favorite, reason, rating, watchedAt, poster, createdAt }));
+        return `${location.href.split("#")[0]}#share=${encodeBase64Url(JSON.stringify(snapshot))}`;
+      }
+      function setShareUI() {
+        const watched = library.filter(m => m.status === "watched").length;
+        $("#shareTotal").textContent = library.length; $("#shareWatched").textContent = watched; $("#shareFavorites").textContent = library.filter(m => m.favorite).length;
+        try { $("#shareLink").value = shareUrlFor(); } catch { $("#shareLink").value = "This collection is too large to share as one link."; }
+      }
+      function parseSharedView() {
+        const match = location.hash.match(/^#share=([A-Za-z0-9_-]+)$/);
+        if (!match) return;
+        try {
+          const decoded = JSON.parse(decodeBase64Url(match[1]));
+          if (!Array.isArray(decoded) || decoded.length > 500) throw new Error("Invalid shared shelf");
+          sharedSnapshot = decoded.map(normalizeMovie).filter(Boolean); library = sharedSnapshot;
+          document.body.classList.add("shared-mode"); $("#sharedBanner").classList.remove("hidden");
+          $("#collection-title").textContent = "A shared shelf"; $("#addMovieButton").classList.add("hidden"); $("#exportButton").classList.add("hidden"); $("#importButton").classList.add("hidden"); $("#discover").classList.add("hidden");
+          $(".library-toolbar").classList.add("hidden"); $("#collectionCount").textContent = `${library.length} films`;
+        } catch { toast("This share link looks incomplete or invalid."); }
+      }
+      async function copyText(value) {
+        try { await navigator.clipboard.writeText(value); toast("Link copied. Anyone with it can see this snapshot."); }
+        catch { $("#shareLink").focus(); $("#shareLink").select(); document.execCommand("copy"); toast("Link copied. Anyone with it can see this snapshot."); }
+      }
+      function downloadFile(name, content, type) {
+        const blob = new Blob([content], { type }); const url = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = url; anchor.download = name; document.body.append(anchor); anchor.click(); anchor.remove(); URL.revokeObjectURL(url);
+      }
+      function exportBackup() { downloadFile("frame-film-journal.json", JSON.stringify({ app: "Frame film journal", version: 1, exportedAt: new Date().toISOString(), movies: library }, null, 2), "application/json"); toast("Your backup file is ready."); }
+      async function importBackup(file) {
+        try {
+          const raw = JSON.parse(await file.text()); const rows = Array.isArray(raw) ? raw : raw.movies;
+          if (!Array.isArray(rows) || rows.length > 500) throw new Error("The backup file doesn’t contain a valid movie list.");
+          const imported = rows.map(normalizeMovie).filter(Boolean);
+          if (!imported.length && rows.length) throw new Error("No usable film entries were found in that file.");
+          if (library.length && !window.confirm(`Replace your current ${library.length}-film collection with ${imported.length} films from this backup?`)) return;
+          library = imported; persist(); render(); toast(`${imported.length} films restored.`);
+        } catch (error) { toast(error.message || "Couldn’t read that backup file."); }
+        finally { $("#importFile").value = ""; }
+      }
+      function buildGenreOptions() {
+        const root = $("#genreOptions");
+        GENRES.forEach(genre => { const label = document.createElement("label"); label.className = "genre-option"; const input = document.createElement("input"); input.type = "checkbox"; input.name = "genres"; input.value = genre; const text = document.createElement("span"); text.textContent = genre; label.append(input, text); root.append(label); });
+      }
+      function init() {
+        buildGenreOptions(); parseSharedView(); render();
+        $$(".filter-chip").forEach(button => button.addEventListener("click", () => { filter = button.dataset.filter; $$(".filter-chip").forEach(chip => { const active = chip === button; chip.classList.toggle("active", active); chip.setAttribute("aria-pressed", String(active)); }); renderCollection(); }));
+        $("#searchInput").addEventListener("input", event => { searchTerm = event.target.value.trim(); renderCollection(); });
+        $("#sortSelect").addEventListener("change", renderCollection);
+        $("#addMovieButton").addEventListener("click", () => openEditor());
+        $("#movieForm").addEventListener("submit", handleSave);
+        $("#deleteMovieButton").addEventListener("click", event => deleteMovie(event.currentTarget.dataset.id));
+        $$("[data-close]").forEach(button => button.addEventListener("click", () => closeDialog(button.dataset.close)));
+        [genreDialog, shareDialog].forEach(dialog => dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); }));
+        $("#shareButton").addEventListener("click", () => { if (!library.length) { toast("Add a film first, then you can share your shelf."); return; } setShareUI(); shareDialog.showModal(); });
+        $("#copySharedLinkButton").addEventListener("click", () => { try { copyText(shareUrlFor()); } catch { toast("This shelf is too large to share as one link."); } });
+        $("#copyShareButton").addEventListener("click", () => { const value = $("#shareLink").value; if (value.startsWith("http")) copyText(value); else toast(value); });
+        $("#exportButton").addEventListener("click", exportBackup);
+        $("#importButton").addEventListener("click", () => $("#importFile").click());
+        $("#importFile").addEventListener("change", event => { const file = event.target.files?.[0]; if (file) importBackup(file); });
+        $("#refreshPicksButton").addEventListener("click", () => { pickOffset += 6; renderPicks(); });
+      }
+      init();
+    })();
+  </script>
+</body>
+</html>
