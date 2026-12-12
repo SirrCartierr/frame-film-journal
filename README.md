@@ -4,7 +4,7 @@ Frame is a responsive movie discovery shelf and personal film journal. It uses a
 
 ## Features
 
-- Browse 60 curated films with poster art, search, and genre and collection filters.
+- Browse 64 curated films with poster art, search, and genre and collection filters.
 - Add, edit, remove, search, filter, and sort films in your personal shelf.
 - Mark films watched, add favourites and ratings, record the date watched, and write a personal note.
 - Compare watched films by genre and release era.
@@ -23,4 +23,4 @@ In the repository, open **Settings → Pages**, choose **Deploy from a branch**,
 
 The share feature encodes a snapshot in the link itself. It is not password-protected; anyone who receives it can view its titles and notes. Shared snapshots do not update when the original collection changes.
 
-Movie poster images are served by TMDB. Users may also add their own HTTPS poster image links to personal entries. This app is not endorsed or certified by TMDB.
+Most movie poster images are served by TMDB; In Bruges and The Apartment use Wikipedia image links. Users may also add their own HTTPS poster image links to personal entries. This app is not endorsed or certified by TMDB.
