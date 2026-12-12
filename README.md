@@ -19,7 +19,7 @@ Create a TMDB account, request API access, and copy the **API Read Access Token*
 
 Frame is hosted as a static GitHub Pages app, so it has no private server to hide an API token. The token is stored in this browser only, sent directly to TMDB when loading movie data, and is not included in GitHub, collection backups, or share links. Use your own token on a device you trust. Disconnect it anytime from **TMDB settings**.
 
-IMDb ratings use an optional OMDb key saved in the browser’s **Connect TMDB** settings. Rotten Tomatoes scores may be missing; Popcornmeter access requires a separate Rotten Tomatoes data license. Trailer links come from TMDB’s YouTube videos when available, with a YouTube search link as a fallback.
+IMDb ratings use an optional OMDb key saved in the browser’s **Connect TMDB** settings. Rotten Tomatoes scores may be missing; Popcornmeter access requires a separate Rotten Tomatoes data license. TMDB YouTube trailers play inline on the movie page when available.
 
 ## Run locally
 
