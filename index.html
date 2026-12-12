@@ -452,6 +452,76 @@
       .pick-poster { min-height: 165px; }
       .pick-title { font-size: 12px !important; }
     }
+    /* A printed film-journal cover replaces the floating-orbit hero. */
+    :root { --accent: #842536; --accent-dark: #5c1724; --rose: #a85a64; }
+    body { background: radial-gradient(ellipse at 8% 8%,rgba(75,24,32,.17),transparent 30%),radial-gradient(ellipse at 92% 18%,rgba(57,25,31,.12),transparent 31%),linear-gradient(145deg,#111011 0%,#191617 48%,#121112 100%); }
+    .button:focus-visible, .nav-link:focus-visible, .browse-mode:focus-visible, .genre-tab:focus-visible { outline-color: rgba(141,44,57,.7); }
+    .button-primary { border-color: rgba(188,107,117,.24); background: linear-gradient(135deg,#76202e,#51131f 72%,#3d111a); box-shadow: 0 8px 24px rgba(61,13,23,.34),inset 0 1px 0 rgba(255,255,255,.1); }
+    .button-primary:hover { background: linear-gradient(135deg,#8a2636,#641a27 72%,#48131e); box-shadow: 0 10px 26px rgba(68,13,25,.42),inset 0 1px 0 rgba(255,255,255,.12); }
+    .nav-link.active { background: linear-gradient(130deg,rgba(107,30,43,.32),rgba(62,22,29,.18)); box-shadow: inset 0 0 0 1px rgba(137,51,64,.25),0 5px 15px rgba(0,0,0,.17); }
+    .nav-link.active span, .section-kicker, .eyebrow { color: #a45b63; }
+    .eyebrow-dot { background: #8f2b3c; box-shadow: 0 0 0 4px rgba(126,36,51,.15); }
+    .filter-chip.active, .browse-mode.active { border-color: rgba(143,48,62,.3); background: rgba(102,29,42,.23); color: #cf9298; }
+    .genre-tab:hover { border-color: rgba(128,40,54,.32); }
+    .genre-tab.active { border-color: rgba(139,44,59,.4); background: rgba(92,25,38,.29); color: #d49aa0; }
+    .movie-card:hover, .pick-card:hover { border-color: rgba(130,44,56,.36); box-shadow: 0 18px 34px rgba(0,0,0,.32),0 0 24px rgba(84,22,33,.11); }
+    .card-action:hover, .pick-add:hover, .icon-button:hover { border-color: rgba(132,44,58,.32); background: rgba(83,24,36,.26); color: #d29aa0; }
+    .era-bar { background: linear-gradient(90deg,#a35b64,#782332 58%,#531823); }
+    .genre-option input:checked + span { border-color: rgba(137,46,61,.38); background: rgba(91,26,39,.25); color: #d3999f; }
+    .account-config-actions a, .account-footnote a { color: #bd7a82; }
+    .status-light { background: #a16a4f; box-shadow: 0 0 0 4px rgba(161,106,79,.1); }
+    .account-status.is-error .status-light { background: #a53e49; box-shadow: 0 0 0 4px rgba(165,62,73,.12); }
+    .feature-hero { position: relative; display: grid; grid-template-columns: minmax(0,1.08fr) minmax(310px,.92fr); align-items: stretch; gap: clamp(18px,3vw,42px); min-height: 452px; margin-top: 22px; padding: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,.075); border-left: 3px solid #541722; border-radius: 4px 22px 4px 22px; background: linear-gradient(115deg,#1d191a 0%,#1b1718 53%,#221719 100%); box-shadow: 0 30px 80px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.025); }
+    .feature-hero::before, .feature-hero::after { display: none; }
+    .feature-hero .hero-copy { display: flex; min-width: 0; flex-direction: column; padding: 5px 0 3px 9px; }
+    .hero-masthead { display: flex; justify-content: space-between; gap: 10px; padding: 4px 2px 13px; border-bottom: 1px solid rgba(255,255,255,.085); color: #958a8c; font-family: ui-monospace,SFMono-Regular,Menlo,monospace; font-size: 9px; font-weight: 650; letter-spacing: .12em; }
+    .feature-hero .eyebrow { gap: 10px; margin: 33px 0 14px; color: #aa6269; font-family: ui-monospace,SFMono-Regular,Menlo,monospace; font-size: 9px; letter-spacing: .12em; }
+    .feature-hero .eyebrow-dot { width: 6px; height: 6px; flex: none; background: #8b2a3a; box-shadow: 0 0 0 3px rgba(118,35,49,.17); }
+    .feature-hero h1 { max-width: 740px; color: #f0e9e7; font-size: clamp(46px,6.3vw,82px); font-weight: 650; letter-spacing: -.075em; line-height: .96; }
+    .feature-hero h1 span { color: #9a3c48; }
+    .feature-hero .hero-description { max-width: 525px; margin-top: 18px; color: #a99fa0; font-size: 14px; line-height: 1.8; }
+    .feature-hero .hero-actions { position: static; gap: 10px; margin-top: 28px; }
+    .feature-hero .hero-actions .button { min-height: 43px; padding-inline: 16px; font-size: 11px; }
+    .feature-hero .hero-secondary { border-color: rgba(255,255,255,.1); background: rgba(255,255,255,.025); color: #c2b8b8; }
+    .hero-endnote { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 9px; margin-top: auto; padding: 15px 2px 0; border-top: 1px solid rgba(255,255,255,.085); color: #817779; font-family: ui-monospace,SFMono-Regular,Menlo,monospace; font-size: 8px; letter-spacing: .11em; }
+    .hero-feature { position: relative; display: flex; min-height: 405px; flex-direction: column; justify-content: space-between; overflow: hidden; border: 1px solid rgba(171,87,96,.21); border-radius: 3px 17px 3px 17px; background: linear-gradient(145deg,#4a1720,#281316 72%); isolation: isolate; }
+    .hero-feature::after { position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg,rgba(11,8,9,.22) 0%,rgba(14,9,10,.04) 32%,rgba(11,7,8,.25) 55%,rgba(11,7,8,.94) 100%); content: ""; }
+    .hero-feature-poster { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 24%; filter: saturate(.78) brightness(.78); transition: transform .8s cubic-bezier(.2,.7,.2,1),filter .5s; }
+    .hero-feature:hover .hero-feature-poster { transform: scale(1.035); filter: saturate(.92) brightness(.83); }
+    .hero-feature-top { display: flex; justify-content: space-between; gap: 10px; padding: 14px 15px; color: rgba(255,245,242,.83); font-family: ui-monospace,SFMono-Regular,Menlo,monospace; font-size: 8px; font-weight: 700; letter-spacing: .1em; text-shadow: 0 1px 9px rgba(0,0,0,.7); }
+    .hero-feature-caption { z-index: 1; display: flex; align-items: end; justify-content: space-between; gap: 15px; padding: 18px 18px 17px; border-top: 1px solid rgba(255,255,255,.15); background: linear-gradient(120deg,rgba(19,12,13,.87),rgba(24,12,15,.73)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    .hero-feature-caption p { margin: 0 0 7px; color: #b17278; font-family: ui-monospace,SFMono-Regular,Menlo,monospace; font-size: 8px; letter-spacing: .12em; }
+    .hero-feature-caption h2 { margin: 0; color: #f6efed; font-size: 23px; font-weight: 650; letter-spacing: -.045em; }
+    .hero-feature-caption span { display: block; margin-top: 5px; color: #b1a3a4; font-size: 10px; }
+    .feature-add { display: grid; width: 39px; height: 39px; flex: none; place-items: center; border: 1px solid rgba(232,188,189,.35); border-radius: 50%; background: rgba(83,22,33,.72); color: #ead9d8; cursor: pointer; transition: transform .22s ease,background .22s ease,border-color .22s ease; }
+    .feature-add:hover { transform: rotate(90deg); border-color: rgba(245,210,210,.6); background: #68202d; }
+    .feature-add:disabled { cursor: default; }
+    .feature-add.is-added { border-color: rgba(131,173,150,.35); background: rgba(35,66,52,.72); color: #c2d8ca; }
+    .feature-add svg { width: 17px; height: 17px; }
+    .hero-feature-edge { position: absolute; z-index: 1; top: 50%; left: 11px; color: rgba(255,245,242,.6); font-family: ui-monospace,SFMono-Regular,Menlo,monospace; font-size: 7px; letter-spacing: .15em; writing-mode: vertical-rl; transform: rotate(180deg) translateY(50%); }
+    @media (max-width: 1100px) {
+      .feature-hero { min-height: 395px; grid-template-columns: minmax(0,1.04fr) minmax(285px,.96fr); }
+      .hero-feature { min-height: 350px; }
+      .feature-hero h1 { font-size: clamp(43px,6vw,68px); }
+    }
+    @media (max-width: 760px) {
+      .feature-hero { grid-template-columns: 1fr; gap: 17px; min-height: 0; margin-top: 15px; padding: 14px; border-radius: 4px 18px 4px 18px; }
+      .feature-hero .hero-copy { padding: 3px 5px 0; }
+      .hero-masthead { font-size: 8px; }
+      .feature-hero .eyebrow { margin: 26px 0 12px; }
+      .feature-hero h1 { font-size: clamp(43px,11vw,64px); }
+      .feature-hero .hero-description { max-width: 510px; font-size: 12px; }
+      .feature-hero .hero-actions { position: static; margin-top: 20px; }
+      .feature-hero .hero-actions .button { min-height: 39px; padding-inline: 12px; font-size: 10px; }
+      .hero-endnote { margin-top: 25px; padding-top: 12px; font-size: 7px; }
+      .hero-feature { min-height: 315px; }
+    }
+    @media (max-width: 410px) {
+      .hero-masthead { flex-direction: column; gap: 6px; }
+      .feature-hero h1 { font-size: 43px; }
+      .hero-feature { min-height: 280px; }
+      .hero-feature-caption { padding: 14px; }
+    }
   </style>
 </head>
 <body>
@@ -475,21 +545,24 @@
     </header>
 
     <main id="top">
-      <section class="hero glass" aria-labelledby="hero-title">
+      <section class="hero glass feature-hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> The next frame is yours</p>
-          <h1 id="hero-title">Find a film.<br><span>Feel something.</span></h1>
-          <p class="hero-description">A personal cinema journal for choosing your next watch, keeping the ones you love, and remembering why they mattered.</p>
+          <div class="hero-masthead"><span>FRAME / FILM JOURNAL</span><span>VOL. 01&nbsp; · &nbsp;OPENING SCENE</span></div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A personal index of what moves you</p>
+          <h1 id="hero-title">The lights go down.<br><span>The list stays.</span></h1>
+          <p class="hero-description">Start with a film you haven’t met yet. Keep the ones that stay, and leave a note for the person you’ll be when the credits roll.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#discover">Explore the collection <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <a class="button" href="#collection">Open my shelf</a>
+            <a class="button button-primary" href="#discover">Browse the film index <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="button hero-secondary" href="#collection">My shelf</a>
           </div>
+          <div class="hero-endnote"><span>30 titles to begin with</span><span>WATCH&nbsp; · &nbsp;KEEP&nbsp; · &nbsp;REMEMBER</span></div>
         </div>
-        <div class="hero-orbit" aria-hidden="true">
-          <div class="orbit-ring"></div>
-          <div class="orbit-center"><svg viewBox="0 0 56 56" fill="none"><rect x="9" y="8" width="38" height="40" rx="9" stroke="currentColor" stroke-width="2.2"/><path d="M9 19h38M9 37h38M19 8l-5 11m18-11-5 11m18-11-5 11M19 48l-5-11m18 11-5-11m18 11-5-11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
-          <span class="orbit-label">Your stories, in frames</span>
-        </div>
+        <article class="hero-feature" aria-label="Featured film: Spirited Away">
+          <img class="hero-feature-poster" id="featurePoster" src="https://image.tmdb.org/t/p/w500/39wmItIWsg5sclIeL6BydRtzJFl.jpg" alt="Spirited Away movie poster" fetchpriority="high">
+          <div class="hero-feature-top"><span>FRAME SELECTION</span><span>NO. 001&nbsp; / &nbsp;2001</span></div>
+          <div class="hero-feature-caption"><div><p>THE FIRST FILM ON THE SHELF</p><h2>Spirited Away</h2><span>Animation&nbsp; / &nbsp;Fantasy</span></div><button class="feature-add" id="featureAdd" type="button" aria-label="Add Spirited Away to your watchlist" title="Add Spirited Away to your watchlist"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
+          <span class="hero-feature-edge" aria-hidden="true">F&nbsp; 001&nbsp; /&nbsp; A FILM TO KEEP</span>
+        </article>
       </section>
 
       <div id="sharedBanner" class="shared-banner hidden"><span><strong>Shared collection</strong> · You’re viewing a read-only snapshot.</span><button class="button button-small" id="copySharedLinkButton" type="button">Share this shelf</button></div>
@@ -877,7 +950,15 @@
           button.addEventListener("click", () => { pickGenre = genre; $$(".genre-tab").forEach(tab => { const active = tab === button; tab.classList.toggle("active", active); tab.setAttribute("aria-pressed", String(active)); }); renderPicks(); }); root.append(button);
         });
       }
-      function render() { renderCollection(); updateStats(); updateCharts(); renderPicks(); }
+      function render() { renderCollection(); updateStats(); updateCharts(); renderPicks(); renderFeaturePick(); }
+      function renderFeaturePick() {
+        const button = $("#featureAdd"); if (!button) return;
+        const saved = activeLibrary().some(movie => movie.title.toLowerCase() === "spirited away");
+        button.disabled = saved; button.classList.toggle("is-added", saved);
+        button.setAttribute("aria-label", saved ? "Spirited Away is on your watchlist" : "Add Spirited Away to your watchlist");
+        button.title = saved ? "Already on your watchlist" : "Add Spirited Away to your watchlist";
+        button.replaceChildren(svgIcon(saved ? "check" : "plus"));
+      }
       function setAccountStatus(message, kind = "local") {
         const status = $("#accountStatus"); status.classList.toggle("is-connected", kind === "connected"); status.classList.toggle("is-error", kind === "error");
         status.lastElementChild.textContent = message;
@@ -1119,6 +1200,8 @@
         $("#signInButton").addEventListener("click", signIn);
         $("#signOutButton").addEventListener("click", async () => { if (!supabaseClient) return; const { error } = await supabaseClient.auth.signOut(); if (error) toast(error.message); else { toast("You’re signed out. Your local shelf is ready."); closeDialog("accountDialog"); } });
         $("#addMovieButton").addEventListener("click", () => openEditor());
+        $("#featureAdd").addEventListener("click", () => { const pick = PICKS.find(movie => movie.title === "Spirited Away"); if (pick) addPick(pick); });
+        $("#featurePoster").addEventListener("error", event => { event.currentTarget.hidden = true; }, { once: true });
         $("#movieForm").addEventListener("submit", handleSave);
         $("#deleteMovieButton").addEventListener("click", event => deleteMovie(event.currentTarget.dataset.id));
         $$("[data-close]").forEach(button => button.addEventListener("click", () => closeDialog(button.dataset.close)));
