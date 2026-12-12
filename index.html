@@ -641,6 +641,12 @@
     .cast-name { color:#e9dfe0; font-size:11px; font-weight:650; }
     .cast-character { margin-top:4px; color:#92888a; font-size:10px; }
     .detail-cast-empty { margin:15px 0 0; color:#988d90; font-size:12px; }
+    .trailer-panel { margin-top:14px; padding:17px 19px; border:1px solid rgba(255,255,255,.1); border-radius:4px 17px 4px 17px; background:rgba(25,21,23,.52); box-shadow:0 18px 48px rgba(0,0,0,.28); -webkit-backdrop-filter:blur(24px); backdrop-filter:blur(24px); animation:detail-in .28s ease both; }
+    .trailer-panel-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+    .trailer-panel-head h2 { margin:0; color:#e9dfe0; font-size:14px; font-weight:650; }
+    .trailer-frame { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; border:1px solid rgba(255,255,255,.12); border-radius:4px 13px 4px 13px; background:#080708; }
+    .trailer-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    #detailTrailerButton:disabled { cursor:not-allowed; opacity:.62; }
     .detail-panel { min-height:120px; padding:19px 21px; border:1px solid rgba(255,255,255,.09); border-radius:4px 17px 4px 17px; background:rgba(25,21,23,.4); }
     .detail-panel h2 { margin:0; color:#e9dfe0; font-size:14px; font-weight:650; }
     .detail-panel p { margin:10px 0 0; color:#a99ea1; font-size:13px; line-height:1.65; white-space:pre-wrap; }
@@ -759,8 +765,12 @@
       <button class="detail-back" id="detailBackButton" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m12.5 4.5-5.5 5.5 5.5 5.5M7.5 10h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
       <article class="detail-hero">
         <div class="detail-poster-wrap"><img class="detail-poster hidden" id="detailPoster" alt=""><span class="detail-poster-fallback" id="detailPosterFallback" aria-hidden="true"></span></div>
-        <div class="detail-copy"><p class="detail-eyebrow" id="detailEyebrow">MOVIE DETAILS</p><h1 id="detailTitle">Movie</h1><div class="detail-meta" id="detailMeta"></div><p class="detail-overview" id="detailOverview"></p><div class="detail-actions"><button class="button button-primary" id="detailWatchButton" type="button">Add to watchlist</button><button class="button" id="detailFavoriteButton" type="button">Add favourite</button><button class="button hidden" id="detailEditButton" type="button">Edit</button><a class="button" id="detailTrailerButton" href="https://www.youtube.com/results?search_query=movie+trailer" target="_blank" rel="noreferrer">Watch trailer ↗</a></div><p class="detail-error hidden" id="detailError" role="status"></p></div>
+        <div class="detail-copy"><p class="detail-eyebrow" id="detailEyebrow">MOVIE DETAILS</p><h1 id="detailTitle">Movie</h1><div class="detail-meta" id="detailMeta"></div><p class="detail-overview" id="detailOverview"></p><div class="detail-actions"><button class="button button-primary" id="detailWatchButton" type="button">Add to watchlist</button><button class="button" id="detailFavoriteButton" type="button">Add favourite</button><button class="button hidden" id="detailEditButton" type="button">Edit</button><button class="button" id="detailTrailerButton" type="button" disabled>No trailer found</button></div><p class="detail-error hidden" id="detailError" role="status"></p></div>
       </article>
+      <section class="trailer-panel hidden" id="detailTrailerPanel" aria-label="Movie trailer">
+        <div class="trailer-panel-head"><h2>Trailer</h2><button class="button button-small" id="closeTrailerButton" type="button">Close</button></div>
+        <div class="trailer-frame"><iframe id="detailTrailerFrame" title="Movie trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      </section>
       <section class="detail-scores" aria-label="Movie ratings">
         <article class="detail-score"><span>IMDb</span><strong id="imdbScore">—</strong><a id="imdbScoreLink" href="#" target="_blank" rel="noreferrer">IMDb ↗</a></article>
         <article class="detail-score"><span>Rotten Tomatoes</span><strong id="tomatometerScore">—</strong><a id="tomatometerLink" href="#" target="_blank" rel="noreferrer">Tomatometer ↗</a></article>
@@ -1127,19 +1137,34 @@
         $("#detailError").classList.add("hidden"); $("#detailError").textContent = "";
         $("#detailWatchButton").dataset.id = saved?.id || routeId || "";
         document.title = hasMovie ? movie.title + " · Frame" : "Movie details · Frame";
-        $("#detailTrailerButton").href = "https://www.youtube.com/results?search_query=" + encodeURIComponent((movie?.title || "movie") + " official trailer");
-        $("#detailTrailerButton").textContent = "Find trailer on YouTube ↗";
+        closeTrailer();
+        $("#detailTrailerButton").dataset.videoKey = "";
+        $("#detailTrailerButton").disabled = true;
+        $("#detailTrailerButton").textContent = "No trailer found";
         $("#imdbScore").textContent = "—"; $("#tomatometerScore").textContent = "—"; $("#popcornmeterScore").textContent = "—";
         $("#imdbScoreLink").href = "#"; $("#tomatometerLink").href = "#"; $("#popcornmeterLink").href = "#";
         $("#ratingSourceNote").textContent = omdbToken ? "Ratings load when available." : "Add an OMDb key in settings for IMDb.";
       }
-      function renderTrailer(videos, movie) {
+      function renderTrailer(videos) {
         const trailer = (Array.isArray(videos) ? videos : [])
-          .filter(video => video.site === "YouTube" && video.key)
+          .filter(video => video.site === "YouTube" && /^[A-Za-z0-9_-]{6,}$/.test(video.key || ""))
           .sort((a, b) => Number(b.type === "Trailer") - Number(a.type === "Trailer") || Number(b.official) - Number(a.official))[0];
         const button = $("#detailTrailerButton");
-        if (trailer) { button.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(trailer.key); button.textContent = "Watch trailer ↗"; }
-        else { button.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent((movie?.title || "movie") + " official trailer"); button.textContent = "Find trailer on YouTube ↗"; }
+        button.dataset.videoKey = trailer?.key || "";
+        button.disabled = !trailer;
+        button.textContent = trailer ? "Watch trailer" : "No trailer found";
+      }
+      function openTrailer() {
+        const key = $("#detailTrailerButton").dataset.videoKey;
+        if (!key || !/^[A-Za-z0-9_-]{6,}$/.test(key)) return;
+        $("#detailTrailerFrame").src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(key) + "?autoplay=1&rel=0";
+        $("#detailTrailerPanel").classList.remove("hidden");
+        $("#detailTrailerPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      function closeTrailer() {
+        const frame = $("#detailTrailerFrame");
+        if (frame) frame.removeAttribute("src");
+        $("#detailTrailerPanel")?.classList.add("hidden");
       }
       function renderCast(cast) {
         const root = $("#detailCast"); root.replaceChildren();
@@ -1214,7 +1239,7 @@
         if (requestId !== detailRequestId) return;
         renderMovieDetails(movie, key);
         renderCast(rawDetails?.credits?.cast);
-        renderTrailer(rawDetails?.videos?.results, movie);
+        renderTrailer(rawDetails?.videos?.results);
         const imdbId = rawDetails?.external_ids?.imdb_id || "";
         if (omdbToken && imdbId) {
           $("#ratingSourceNote").textContent = "Loading ratings…";
@@ -1249,7 +1274,7 @@
           document.title = (detailMovieCache.get(id)?.title || activeLibrary().find(movie => movie.id === id)?.title || "Movie details") + " · Frame";
           showMovieRoute(id);
           window.scrollTo({ top: 0, behavior: "smooth" });
-        } else { detailRequestId++; document.title = "Frame — Movie Journal"; }
+        } else { detailRequestId++; closeTrailer(); document.title = "Frame — Movie Journal"; }
       }
       function refreshCurrentDetail() {
         const match = location.hash.match(/^#movie=(.+)$/);
@@ -1584,6 +1609,8 @@
         $("#sortSelect").addEventListener("change", renderCollection);
         $("#addMovieButton").addEventListener("click", () => openEditor());
         $("#detailBackButton").addEventListener("click", () => { location.hash = detailReturnHash || "#discover"; });
+        $("#detailTrailerButton").addEventListener("click", openTrailer);
+        $("#closeTrailerButton").addEventListener("click", closeTrailer);
         $(".hero-feature").addEventListener("click", event => {
           if (event.target.closest("button")) return;
           if (featuredMovie) openMovieDetails(featuredMovie); else openTmdbDialog();
