@@ -459,7 +459,6 @@
     .era-bar { background: linear-gradient(90deg,#a35b64,#782332 58%,#531823); }
     .genre-option input:checked + span { border-color: rgba(137,46,61,.38); background: rgba(91,26,39,.25); color: #d3999f; }
     .status-light { background: #a16a4f; box-shadow: 0 0 0 4px rgba(161,106,79,.1); }
-    .account-status.is-error .status-light { background: #a53e49; box-shadow: 0 0 0 4px rgba(165,62,73,.12); }
     .feature-hero { position: relative; display: grid; grid-template-columns: minmax(0,1.08fr) minmax(310px,.92fr); align-items: stretch; gap: clamp(18px,3vw,42px); min-height: 452px; margin-top: 22px; padding: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,.075); border-left: 3px solid #541722; border-radius: 4px 22px 4px 22px; background: linear-gradient(115deg,#1d191a 0%,#1b1718 53%,#221719 100%); box-shadow: 0 30px 80px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.025); }
     .feature-hero::before, .feature-hero::after { display: none; }
     .feature-hero .hero-copy { display: flex; min-width: 0; flex-direction: column; padding: 5px 0 3px 9px; }
@@ -702,7 +701,7 @@
   </dialog>
 
 
-  <div class="credits-note"><span>Movie poster images via <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">TMDB</a> · This app is not endorsed or certified by TMDB.</span></div>
+  <div class="credits-note"><span>Movie poster images via <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">TMDB</a> and <a href="https://en.wikipedia.org/" target="_blank" rel="noreferrer">Wikipedia</a> · This app is not endorsed or certified by TMDB.</span></div>
 
   <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
 
@@ -1116,7 +1115,6 @@
       }
       function init() {
         buildGenreOptions(); buildBrowseGenres(); parseSharedView(); render();
-        localStorage.removeItem("frame-film-journal-supabase-config-v1");
         $("#syncSummary").textContent = "Saved in this browser";
         $$(".filter-chip").forEach(button => button.addEventListener("click", () => { filter = button.dataset.filter; $$(".filter-chip").forEach(chip => { const active = chip === button; chip.classList.toggle("active", active); chip.setAttribute("aria-pressed", String(active)); }); renderCollection(); }));
         $("#searchInput").addEventListener("input", event => { searchTerm = event.target.value.trim(); renderCollection(); });
@@ -1127,4 +1125,20 @@
         $("#featureAdd").addEventListener("click", () => { const pick = PICKS.find(movie => movie.title === "Spirited Away"); if (pick) addPick(pick); });
         $("#featurePoster").addEventListener("error", event => { event.currentTarget.hidden = true; }, { once: true });
         $("#movieForm").addEventListener("submit", handleSave);
-        $("#deleteMovieButton").addEventListener("click", event => deleteMovie(event.
+        $("#deleteMovieButton").addEventListener("click", event => deleteMovie(event.currentTarget.dataset.id));
+        $$("[data-close]").forEach(button => button.addEventListener("click", () => closeDialog(button.dataset.close)));
+        [genreDialog, shareDialog].forEach(dialog => dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); }));
+        $("#shareButton").addEventListener("click", () => { if (!activeLibrary().length) { toast("Add a film first, then you can share your shelf."); return; } setShareUI(); shareDialog.showModal(); });
+        $("#copySharedLinkButton").addEventListener("click", () => { try { copyText(shareUrlFor()); } catch { toast("This shelf is too large to share as one link."); } });
+        $("#copyShareButton").addEventListener("click", () => { const value = $("#shareLink").value; if (value.startsWith("http")) copyText(value); else toast(value); });
+        $("#exportButton").addEventListener("click", exportBackup);
+        $("#importButton").addEventListener("click", () => $("#importFile").click());
+        $("#importFile").addEventListener("change", event => { const file = event.target.files?.[0]; if (file) importBackup(file); });
+        $("#refreshPicksButton").addEventListener("click", () => { pickOffset += 6; renderPicks(); });
+        $$(".nav-link").forEach(link => link.addEventListener("click", () => { $$(".nav-link").forEach(item => item.classList.toggle("active", item === link)); }));
+      }
+      init();
+    })();
+  </script>
+</body>
+</html>
