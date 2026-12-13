@@ -64,6 +64,8 @@
     .nav-link:hover { background: rgba(255,255,255,.58); color: var(--ink); }
     .top-actions { display: flex; align-items: center; gap: 8px; }
     .account-email { margin: 0 0 16px; color: #e2cfd1; font-size: 13px; font-weight: 620; }
+    .account-setup-link { display: inline-flex; margin: -4px 0 16px; color: #d18c96; font-size: 12px; font-weight: 650; text-decoration: none; }
+    .account-setup-link:hover { color: #f0b6be; text-decoration: underline; }
     .button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 8px; padding: 0 15px; border: 1px solid rgba(255,255,255,.78); border-radius: 999px; background: rgba(255,255,255,.46); box-shadow: inset 0 1px 0 rgba(255,255,255,.75); color: #424957; cursor: pointer; font-size: 12px; font-weight: 680; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
     .button:hover { transform: translateY(-1px); background: rgba(255,255,255,.82); box-shadow: 0 7px 20px rgba(61,72,106,.1), inset 0 1px 0 white; }
     .button-primary { border-color: rgba(255,255,255,.28); background: linear-gradient(140deg, #7180ff, #5668eb 65%, #4f60dc); box-shadow: 0 8px 19px rgba(83,99,230,.23), inset 0 1px 0 rgba(255,255,255,.38); color: #fff; }
@@ -850,6 +852,7 @@
       <div class="dialog-heading"><div><h2 id="accountDialogTitle">Save your shelf</h2><p id="accountDialogMessage">Sign in to keep your movies in sync across devices.</p></div><button class="icon-button" type="button" data-close="accountDialog" aria-label="Close"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
       <p id="accountEmail" class="account-email hidden"></p>
       <p id="accountSetupNote" class="tmdb-dialog-note hidden"></p>
+      <a id="accountSetupLink" class="account-setup-link hidden" href="https://github.com/SirrCartierr/frame-film-journal/blob/main/README.md#setup-google-sign-in-and-cloud-sync" target="_blank" rel="noreferrer">Setup guide ↗</a>
       <div class="dialog-actions"><button class="button hidden" id="signOutButton" type="button">Sign out</button><div class="dialog-actions-right"><button class="button" type="button" data-close="accountDialog">Close</button><button class="button button-primary" id="googleSignInButton" type="button">Continue with Google</button></div></div>
     </div>
   </dialog>
@@ -997,7 +1000,7 @@
           $("#accountDialogMessage").textContent = "Your movie shelf syncs across devices.";
           email.textContent = currentUser.email || "Signed in with Google"; email.classList.remove("hidden");
           setupNote.textContent = "Your movies and notes are private to your account unless you choose to share a shelf."; setupNote.classList.remove("hidden");
-          googleButton.classList.add("hidden"); signOutButton.classList.remove("hidden");
+          $("#accountSetupLink").classList.add("hidden"); googleButton.classList.add("hidden"); signOutButton.classList.remove("hidden");
           $("#syncSummary").textContent = syncState === "syncing" || syncState === "pending" ? "Syncing your shelf…" : syncState === "error" ? "Sync paused · saved on this device" : "Synced to your account";
           return;
         }
@@ -1007,10 +1010,10 @@
         email.textContent = ""; email.classList.add("hidden"); signOutButton.classList.add("hidden");
         if (supabaseClient) {
           setupNote.textContent = "Your current browser shelf will be merged into your account when you sign in.";
-          setupNote.classList.remove("hidden"); googleButton.classList.remove("hidden");
+          setupNote.classList.remove("hidden"); $("#accountSetupLink").classList.add("hidden"); googleButton.classList.remove("hidden");
         } else {
-          setupNote.textContent = "Account sync needs a Supabase project URL and publishable key, plus Google sign-in enabled for the project.";
-          setupNote.classList.remove("hidden"); googleButton.classList.add("hidden");
+          setupNote.textContent = "Cloud sync isn’t connected yet. Your movies are still saved on this device.";
+          setupNote.classList.remove("hidden"); $("#accountSetupLink").classList.remove("hidden"); googleButton.classList.add("hidden");
         }
         $("#syncSummary").textContent = "Saved on this device";
       }
