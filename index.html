@@ -491,7 +491,7 @@
     .status-light { background: #a16a4f; box-shadow: 0 0 0 4px rgba(161,106,79,.1); }
     .feature-hero { position: relative; display: grid; grid-template-columns: minmax(0,1.08fr) minmax(310px,.92fr); align-items: stretch; gap: clamp(18px,3vw,42px); min-height: 452px; margin-top: 22px; padding: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,.075); border-left: 3px solid #541722; border-radius: 4px 22px 4px 22px; background: linear-gradient(115deg,#1d191a 0%,#1b1718 53%,#221719 100%); box-shadow: 0 30px 80px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.025); }
     .feature-hero::before, .feature-hero::after { display: none; }
-    .feature-hero .hero-copy { display: flex; min-width: 0; flex-direction: column; padding: 5px 0 3px 9px; }
+    .feature-hero .hero-copy { display: flex; min-width: 0; flex-direction: column; justify-content: center; padding: 5px 0 3px 9px; }
     .hero-masthead { display: flex; justify-content: space-between; gap: 10px; padding: 4px 2px 13px; border-bottom: 1px solid rgba(255,255,255,.085); color: #958a8c; font-family: ui-monospace,SFMono-Regular,Menlo,monospace; font-size: 9px; font-weight: 650; letter-spacing: .12em; }
     .feature-hero .eyebrow { gap: 10px; margin: 33px 0 14px; color: #aa6269; font-family: ui-monospace,SFMono-Regular,Menlo,monospace; font-size: 9px; letter-spacing: .12em; }
     .feature-hero .eyebrow-dot { width: 6px; height: 6px; flex: none; background: #8b2a3a; box-shadow: 0 0 0 3px rgba(118,35,49,.17); }
@@ -665,7 +665,7 @@
     <header class="topbar glass">
       <a class="brand" href="#top" aria-label="Frame home">
         <img class="brand-mark-image" src="./frame-mark.svg" alt="" aria-hidden="true">
-        <span><span class="brand-name">frame</span><span class="brand-caption">your film journal</span></span>
+        <span class="brand-name">frame</span>
       </a>
       <nav class="topnav" aria-label="Main navigation">
         <a class="nav-link active" href="#discover">Discover</a>
@@ -682,21 +682,15 @@
     <main id="top">
       <section class="hero glass feature-hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <div class="hero-masthead"><span>FRAME / MOVIES</span><span>YOUR WATCHLIST</span></div>
-          <p class="eyebrow"><span class="eyebrow-dot"></span> MOVIE NIGHT</p>
-          <h1 id="hero-title">Find your next<br><span>great movie.</span></h1>
-          <p class="hero-description">Browse movies. Save what you like. Keep a note after you watch.</p>
+          <h1 id="hero-title">Find a<br><span>movie.</span></h1>
           <div class="hero-actions">
             <a class="button button-primary" href="#discover">Browse movies <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <a class="button hero-secondary" href="#collection">My list</a>
           </div>
-          <div class="hero-endnote"><span>Movies for later. Notes for after.</span><span>DISCOVER · SAVE · WATCH</span></div>
         </div>
         <article class="hero-feature poster-art-fallback" aria-label="Tonight’s featured film">
           <img class="hero-feature-poster" id="featurePoster" alt="Featured movie poster" fetchpriority="high" hidden>
-          <div class="hero-feature-top"><span>FRAME SELECTION</span><span id="featureOrdinal">TONIGHT’S PICK</span></div>
-          <div class="hero-feature-caption"><div><p id="featureKicker">A LIVING FILM INDEX</p><h2 id="featureTitle">A film worth finding</h2><span id="featureMeta">Connect to explore live cinema</span></div><button class="feature-add" id="featureAdd" type="button" aria-label="Connect to discover films" title="Connect to discover films" disabled><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
-          <span class="hero-feature-edge" aria-hidden="true">F&nbsp; 001&nbsp; /&nbsp; A FILM TO KEEP</span>
+          <div class="hero-feature-caption"><div><h2 id="featureTitle">Your next movie</h2><span id="featureMeta"></span></div><button class="feature-add" id="featureAdd" type="button" aria-label="Connect to discover films" title="Connect to discover films" disabled><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
         </article>
       </section>
 
@@ -712,7 +706,7 @@
       <div class="main-grid">
         <section class="panel library-panel glass" id="collection" aria-labelledby="collection-title">
           <div class="section-heading">
-            <div><p class="section-kicker">MY LIST</p><h2 id="collection-title">My movies <span id="collectionCount" class="section-note"></span></h2><p class="section-note">Watchlist and history.</p></div>
+            <div><h2 id="collection-title">My movies <span id="collectionCount" class="section-note"></span></h2></div>
             <button class="button button-small" id="importButton" type="button" title="Import a backup"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 12.5v-8m0 0 3 3m-3-3-3 3M4 12.5V16h12v-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Import</button>
             <input class="hidden" id="importFile" type="file" accept="application/json,.json">
           </div>
@@ -733,13 +727,12 @@
 
         <aside class="side-column" id="insights" aria-label="Film taste insights">
           <section class="panel insight-card glass" aria-labelledby="genre-title">
-            <div class="insight-title-row"><div><h3 id="genre-title">Genres</h3><p>Your watched movies</p></div><span class="insight-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3a7 7 0 1 0 7 7h-7V3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12.5 3.5v4h4A7 7 0 0 0 12.5 3.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span></div>
+            <div class="insight-title-row"><div><h3 id="genre-title">Genres</h3></div><span class="insight-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3a7 7 0 1 0 7 7h-7V3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M12.5 3.5v4h4A7 7 0 0 0 12.5 3.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span></div>
             <div class="chart-wrap"><svg class="donut-chart" id="genreChart" viewBox="0 0 120 120" role="img" aria-label="Watched movies by genre"><circle class="donut-track" cx="60" cy="60" r="40"></circle><g id="genreSegments"></g></svg><div class="chart-center"><strong id="genreChartTotal">0</strong><span>watched</span></div><div id="genreEmpty" class="chart-empty">No data yet</div></div>
             <ul class="legend-list" id="genreLegend" aria-label="Genre counts"></ul>
-            <p class="insight-foot">By genre</p>
           </section>
           <section class="panel insight-card glass" aria-labelledby="era-title">
-            <div class="insight-title-row"><div><h3 id="era-title">Movie eras</h3><p>Release decade</p></div><span class="insight-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 16V9.5h3V16m3 0V4h3v12m3 0v-8h3v8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <div class="insight-title-row"><div><h3 id="era-title">Movie eras</h3></div><span class="insight-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 16V9.5h3V16m3 0V4h3v12m3 0v-8h3v8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
             <div class="era-chart" id="eraChart" role="img" aria-label="Watched films by release era"></div>
             <p class="insight-foot" id="eraFoot">No data yet</p>
           </section>
@@ -747,7 +740,7 @@
       </div>
 
       <section class="discover-section glass" id="discover" aria-labelledby="discover-title">
-        <div class="section-heading discover-heading"><div><p class="section-kicker">DISCOVER</p><h2 id="discover-title">Movies</h2><p class="section-note">Search, filter, and save.</p></div><div class="discover-heading-actions"><button class="button button-small" id="tmdbSettingsButton" type="button">Connect TMDB</button><button class="button button-small button-primary" id="refreshPicksButton" type="button" title="Pick a random movie"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.2 8A6.5 6.5 0 0 0 5 5.2L3.5 6.7M3.8 12A6.5 6.5 0 0 0 15 14.8l1.5-1.5M3.5 3.8v2.9h2.9m10.1 9.5v-2.9h-2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Random pick</button></div></div>
+        <div class="section-heading discover-heading"><div><h2 id="discover-title">Movies</h2></div><div class="discover-heading-actions"><button class="button button-small" id="tmdbSettingsButton" type="button">Connect TMDB</button><button class="button button-small button-primary" id="refreshPicksButton" type="button" title="Pick a random movie"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.2 8A6.5 6.5 0 0 0 5 5.2L3.5 6.7M3.8 12A6.5 6.5 0 0 0 15 14.8l1.5-1.5M3.5 3.8v2.9h2.9m10.1 9.5v-2.9h-2.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Random pick</button></div></div>
         <div class="browse-tools">
           <label class="search-wrap browse-search"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.7" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 4 4m-4-4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input class="search-input" id="pickSearch" type="search" placeholder="Search movies" aria-label="Search movies"></label>
           <div class="browse-controls">
@@ -769,7 +762,7 @@
       <button class="detail-back" id="detailBackButton" type="button"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m12.5 4.5-5.5 5.5 5.5 5.5M7.5 10h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
       <article class="detail-hero">
         <div class="detail-poster-wrap"><img class="detail-poster hidden" id="detailPoster" alt=""><span class="detail-poster-fallback" id="detailPosterFallback" aria-hidden="true"></span></div>
-        <div class="detail-copy"><p class="detail-eyebrow" id="detailEyebrow">MOVIE DETAILS</p><h1 id="detailTitle">Movie</h1><div class="detail-meta" id="detailMeta"></div><p class="detail-overview" id="detailOverview"></p><div class="detail-actions"><button class="button button-primary" id="detailWatchButton" type="button">Add to watchlist</button><button class="button" id="detailFavoriteButton" type="button">Add favourite</button><button class="button hidden" id="detailEditButton" type="button">Edit</button><button class="button" id="detailTrailerButton" type="button" disabled>No trailer found</button></div><p class="detail-error hidden" id="detailError" role="status"></p></div>
+        <div class="detail-copy"><h1 id="detailTitle">Movie</h1><div class="detail-meta" id="detailMeta"></div><p class="detail-overview" id="detailOverview"></p><div class="detail-actions"><button class="button button-primary" id="detailWatchButton" type="button">Add to watchlist</button><button class="button" id="detailFavoriteButton" type="button">Add favourite</button><button class="button hidden" id="detailEditButton" type="button">Edit</button><button class="button" id="detailTrailerButton" type="button" disabled>No trailer found</button></div><p class="detail-error hidden" id="detailError" role="status"></p></div>
       </article>
       <section class="trailer-panel hidden" id="detailTrailerPanel" aria-label="Movie trailer">
         <div class="trailer-panel-head"><h2>Trailer</h2><button class="button button-small" id="closeTrailerButton" type="button">Close</button></div>
@@ -1122,8 +1115,7 @@
         if (movie?.poster) { poster.src = movie.poster; poster.alt = "Poster for " + movie.title; poster.classList.remove("hidden"); $("#detailPosterFallback").classList.add("hidden"); }
         else { poster.removeAttribute("src"); poster.classList.add("hidden"); $("#detailPosterFallback").classList.remove("hidden"); }
         poster.onerror = () => { poster.classList.add("hidden"); $("#detailPosterFallback").classList.remove("hidden"); };
-        $("#detailTitle").textContent = movie?.title || "Movie details";
-        $("#detailEyebrow").textContent = saved ? (saved.status === "watched" ? "WATCHED" : "IN YOUR LIST") : "MOVIE DETAILS";
+        $("#detailTitle").textContent = movie?.title || "Movie";
         $("#detailMeta").replaceChildren();
         const metaItems = [movie?.year, movie?.genres?.join(" · "), movie?.voteAverage ? "★ " + Number(movie.voteAverage).toFixed(1) : ""].filter(Boolean);
         metaItems.forEach(label => { const item = document.createElement("span"); item.textContent = label; $("#detailMeta").append(item); });
@@ -1140,7 +1132,7 @@
         $("#detailEditButton").dataset.id = saved?.id || "";
         $("#detailError").classList.add("hidden"); $("#detailError").textContent = "";
         $("#detailWatchButton").dataset.id = saved?.id || routeId || "";
-        document.title = hasMovie ? movie.title + " · Frame" : "Movie details · Frame";
+        document.title = hasMovie ? movie.title + " · Frame" : "Movie · Frame";
         closeTrailer();
         $("#detailTrailerButton").dataset.videoKey = "";
         $("#detailTrailerButton").disabled = true;
@@ -1275,7 +1267,7 @@
           let id = match[1];
           try { id = decodeURIComponent(id); } catch {}
           detailReturnHash = detailReturnHash || "#discover";
-          document.title = (detailMovieCache.get(id)?.title || activeLibrary().find(movie => movie.id === id)?.title || "Movie details") + " · Frame";
+          document.title = (detailMovieCache.get(id)?.title || activeLibrary().find(movie => movie.id === id)?.title || "Movie") + " · Frame";
           showMovieRoute(id);
           window.scrollTo({ top: 0, behavior: "smooth" });
         } else { detailRequestId++; closeTrailer(); document.title = "Frame — Movie Journal"; }
@@ -1407,18 +1399,14 @@
         feature.classList.toggle("poster-art-fallback", !featuredMovie);
         if (!featuredMovie) {
           poster.hidden = true; poster.removeAttribute("src");
-          $("#featureTitle").textContent = tmdbToken ? "A film worth finding" : "A film worth finding";
-          $("#featureMeta").textContent = tmdbToken ? "Search or choose a genre below" : "Connect to explore live cinema";
-          $("#featureKicker").textContent = "A LIVING FILM INDEX";
-          $("#featureOrdinal").textContent = "TONIGHT’S PICK";
+          $("#featureTitle").textContent = "Your next movie";
+          $("#featureMeta").textContent = "";
           button.disabled = false; button.setAttribute("aria-label", "Connect to discover films"); button.title = "Connect to discover films"; button.replaceChildren(svgIcon("plus"));
           return;
         }
         poster.src = featuredMovie.poster; poster.alt = `Movie poster for ${featuredMovie.title}`; poster.hidden = false;
         $("#featureTitle").textContent = featuredMovie.title;
-        $("#featureMeta").textContent = [featuredMovie.year, featuredMovie.genres.slice(0, 2).join(" / ")].filter(Boolean).join(" · ") || "A film from TMDB";
-        $("#featureKicker").textContent = featuredMovie.voteAverage ? `TMDB RATING · ${featuredMovie.voteAverage.toFixed(1)}` : "FOUND IN THE FILM INDEX";
-        $("#featureOrdinal").textContent = featuredMovie.year ? `FRAME / ${featuredMovie.year}` : "FRAME SELECTION";
+        $("#featureMeta").textContent = [featuredMovie.year, featuredMovie.genres.slice(0, 2).join(" / ")].filter(Boolean).join(" · ");
         const saved = activeLibrary().some(movie => movie.id === featuredMovie.id || movie.title.toLowerCase() === featuredMovie.title.toLowerCase());
         button.disabled = saved; button.classList.toggle("is-added", saved);
         button.setAttribute("aria-label", saved ? `${featuredMovie.title} is on your shelf` : `Add ${featuredMovie.title} to your watchlist`);
