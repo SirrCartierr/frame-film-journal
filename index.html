@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#171516">
   <meta name="description" content="A personal film journal for the movies you want to watch, the ones you love, and why they stay with you.">
   <title>Frame — your personal film journal</title>
+  <link rel="icon" type="image/svg+xml" href="./frame-mark.svg">
   <style>
     :root {
       color-scheme: light;
@@ -53,6 +54,9 @@
     .topbar { position: sticky; z-index: 10; top: 12px; display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 18px; padding: 10px 14px 10px 20px; border-radius: 23px; }
     .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
     .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgba(255,255,255,.9); border-radius: 13px; background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(217,224,255,.68)); box-shadow: 0 5px 15px rgba(82,95,180,.13), inset 0 1px 0 white; color: var(--accent); font-size: 18px; font-weight: 750; letter-spacing: -.08em; }
+    .brand-mark-image { display:block; width:38px; height:38px; flex:none; filter:drop-shadow(0 5px 13px rgba(105,22,39,.24)); transition:transform .28s cubic-bezier(.2,.7,.2,1),filter .28s ease; }
+    .brand:hover .brand-mark-image { transform:rotate(-3deg) scale(1.04); filter:drop-shadow(0 7px 16px rgba(150,31,51,.38)); }
+    @media (prefers-reduced-motion: reduce) { .brand-mark-image { transition:none; } .brand:hover .brand-mark-image { transform:none; } }
     .brand-name { display: block; font-size: 15px; font-weight: 760; letter-spacing: -.04em; }
     .brand-caption { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; font-weight: 570; letter-spacing: .11em; text-transform: uppercase; }
     .topnav { display: flex; align-items: center; gap: 9px; }
@@ -660,7 +664,7 @@
   <div class="app-shell">
     <header class="topbar glass">
       <a class="brand" href="#top" aria-label="Frame home">
-        <span class="brand-mark" aria-hidden="true">f.</span>
+        <img class="brand-mark-image" src="./frame-mark.svg" alt="" aria-hidden="true">
         <span><span class="brand-name">frame</span><span class="brand-caption">your film journal</span></span>
       </a>
       <nav class="topnav" aria-label="Main navigation">
